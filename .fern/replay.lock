@@ -154,14 +154,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 6.17.0
-current_generation: b7352bcace7e048a94921d30cff321cf686ce040
+  - commit_sha: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
+    tree_hash: 46fced5364453886c5185f350676201686abe163
+    timestamp: 2026-11-21T16:11:47.249Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 6.17.0
+current_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
 patches:
   - id: patch-dfc12c0a
-    content_hash: sha256:597d95fc19af40f00268e80c46a5ea97d3b7613be8d15bac239256cbf538e4ea
+    content_hash: sha256:b3b2fc1c0e06971f52c3c641d35d9b917ba87ba3f9904273e1a7cc48e3cdd27d
     original_commit: dfc12c0a7350b8f9b13312b9009ba99c34d071a0
     original_message: Preserve SDK contract fixes and standalone package checks
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - pyproject.toml
       - src/harbor_client/api_keys/client.py
@@ -276,10 +282,10 @@ patches:
            additional_headers: typing.Dict[str, typing.Any]
            additional_query_parameters: typing.Dict[str, typing.Any]
       diff --git a/src/harbor_client/jobs/client.py b/src/harbor_client/jobs/client.py
-      index 1acb295..7039180 100644
+      index 355e651..3279297 100644
       --- a/src/harbor_client/jobs/client.py
       +++ b/src/harbor_client/jobs/client.py
-      @@ -1177,6 +1177,7 @@ class JobsClient(BaseService):
+      @@ -1195,6 +1195,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobSummary]
                """
@@ -287,7 +293,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_optional().validate(state, "state")
-      @@ -1245,9 +1246,6 @@ class JobsClient(BaseService):
+      @@ -1263,9 +1264,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -297,7 +303,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1429,6 +1427,7 @@ class JobsClient(BaseService):
+      @@ -1447,6 +1445,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobTaskSummary]
                """
@@ -305,7 +311,7 @@ patches:
        
                Validator(str).validate(job_id, "job_id")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1485,9 +1484,6 @@ class JobsClient(BaseService):
+      @@ -1503,9 +1502,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -315,7 +321,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -2403,7 +2399,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2582,7 +2578,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -328,7 +334,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2493,7 +2493,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2672,7 +2672,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -1339,6 +1345,9 @@ patches:
         from ..types.jobs_list_tasks_bad_request_response import (
             JobsListTasksBadRequestResponse_adapter,
         )
+        from ..types.jobs_list_outcomes_bad_request_response import (
+            JobsListOutcomesBadRequestResponse_adapter,
+        )
         from ..types.jobs_list_bad_request_response import JobsListBadRequestResponse_adapter
         from ..types import (
             BadRequestEncoded,
@@ -1360,6 +1369,10 @@ patches:
             JobsGetOverviewRequestForceCombined,
             JobSharing,
             JobsListBadRequestResponse,
+            JobsListOutcomesBadRequestResponse,
+            JobsListOutcomesRequestMetric,
+            JobsListOutcomesResponse,
+            JobsListOutcomesResponseItemsItem,
             JobsListRequestSort,
             JobsListTasksBadRequestResponse,
             JobsListTasksRequestSortBy,
@@ -1430,6 +1443,7 @@ patches:
                 self._get_filters_config: SdkConfig = {}
                 self._list_tasks_config: SdkConfig = {}
                 self._import_results_config: SdkConfig = {}
+                self._list_outcomes_config: SdkConfig = {}
                 self._get_overview_config: SdkConfig = {}
                 self._get_comparison_config: SdkConfig = {}
 
@@ -1601,6 +1615,16 @@ patches:
                 :return: The service instance for method chaining.
                 """
                 self._import_results_config = config
+                return self
+
+            def set_list_outcomes_config(self, config: SdkConfig):
+                """
+                Sets method-level configuration for list_outcomes.
+
+                :param SdkConfig config: Configuration dictionary to override service-level defaults.
+                :return: The service instance for method chaining.
+                """
+                self._list_outcomes_config = config
                 return self
 
             def set_get_overview_config(self, config: SdkConfig):
@@ -2901,6 +2925,126 @@ patches:
                 )
 
             @cast_models
+            def list_outcomes(
+                self,
+                *,
+                job_ids: str,
+                page_size: str = SENTINEL,
+                cursor: str = SENTINEL,
+                page: str = SENTINEL,
+                row_groups: str = SENTINEL,
+                metric: JobsListOutcomesRequestMetric = SENTINEL,
+                reward: str = SENTINEL,
+                legend: str = SENTINEL,
+                values: str = SENTINEL,
+                min: str = SENTINEL,
+                max: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> SyncPager[JobsListOutcomesResponseItemsItem]:
+                """Returns complete matching rows with a soft target of 1000 trials per page. page_size caps rows (default 50, maximum 100). At least one whole row is returned when results remain, including rows exceeding the trial target. Continuation advances by rows actually returned and supports changing page_size. Optional page enables numbered navigation with exact pagination metadata in the same request; omit page when following a cursor. The authoritative database read has an eight-second execution budget scoped to this operation.
+
+                :param job_ids: job_ids
+                :type job_ids: str
+                :param page_size: page_size, defaults to None
+                :type page_size: str, optional
+                :param cursor: cursor, defaults to None
+                :type cursor: str, optional
+                :param page: page, defaults to None
+                :type page: str, optional
+                :param row_groups: row_groups, defaults to None
+                :type row_groups: str, optional
+                :param metric: metric, defaults to None
+                :type metric: JobsListOutcomesRequestMetric, optional
+                :param reward: reward, defaults to None
+                :type reward: str, optional
+                :param legend: legend, defaults to None
+                :type legend: str, optional
+                :param values: values, defaults to None
+                :type values: str, optional
+                :param min: min, defaults to None
+                :type min: str, optional
+                :param max: max, defaults to None
+                :type max: str, optional
+                ...
+                :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+                ...
+                :return: The parsed response data.
+                :rtype: SyncPager[JobsListOutcomesResponseItemsItem]
+                """
+
+                Validator(str).validate(job_ids, "job_ids")
+                Validator(str).is_optional().validate(page_size, "page_size")
+                Validator(str).is_optional().validate(cursor, "cursor")
+                Validator(str).is_optional().validate(page, "page")
+                Validator(str).is_optional().validate(row_groups, "row_groups")
+                Validator(JobsListOutcomesRequestMetric).is_optional().validate(
+                    metric, "metric"
+                )
+                Validator(str).is_optional().validate(reward, "reward")
+                Validator(str).is_optional().validate(legend, "legend")
+                Validator(str).is_optional().validate(values, "values")
+                Validator(str).is_optional().validate(min, "min")
+                Validator(str).is_optional().validate(max, "max")
+
+                resolved_config = self._get_resolved_config(
+                    self._list_outcomes_config, request_options
+                )
+
+                def _paginate() -> Generator[
+                    List[JobsListOutcomesResponseItemsItem], None, None
+                ]:
+                    nonlocal cursor
+                    while True:
+                        serialized_request = (
+                            Serializer(
+                                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/jobs/outcomes",
+                                [self.get_access_token(resolved_config)],
+                                resolved_config,
+                            )
+                            .add_header(
+                                "Harbor-API-Version",
+                                self._global_headers.get("Harbor-API-Version"),
+                            )
+                            .add_query("job_ids", job_ids)
+                            .add_query("page_size", page_size)
+                            .add_query("cursor", cursor)
+                            .add_query("page", page)
+                            .add_query("row_groups", row_groups)
+                            .add_query("metric", metric)
+                            .add_query("reward", reward)
+                            .add_query("legend", legend)
+                            .add_query("values", values)
+                            .add_query("min", min)
+                            .add_query("max", max)
+                            .add_error(401, UnauthorizedEncoded)
+                            .add_error(403, ForbiddenEncoded)
+                            .add_error(404, NotFoundEncoded)
+                            .add_error(500, InternalServerErrorEncoded)
+                            .serialize()
+                            .set_method("GET")
+                        )
+                        response, status, content = self.send_request(serialized_request)
+                        parsed_response = (
+                            JobsListOutcomesResponse.model_validate(response)
+                            if should_validate_response(resolved_config)
+                            else construct_lenient(JobsListOutcomesResponse, response)
+                        )
+                        current_page = parsed_response.items
+
+                        if not current_page:
+                            break
+
+                        yield current_page
+
+                        next_cursor = parsed_response.next_cursor
+                        if not next_cursor:
+                            break
+
+                        cursor = next_cursor
+
+                return SyncPager(_paginate(), lambda: self._last_response)
+
+            @cast_models
             def get_overview(
                 self,
                 *,
@@ -3431,6 +3575,47 @@ patches:
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
+            def list_outcomes(
+                self,
+                *,
+                job_ids: str,
+                page_size: str = SENTINEL,
+                cursor: str = SENTINEL,
+                page: str = SENTINEL,
+                row_groups: str = SENTINEL,
+                metric: JobsListOutcomesRequestMetric = SENTINEL,
+                reward: str = SENTINEL,
+                legend: str = SENTINEL,
+                values: str = SENTINEL,
+                min: str = SENTINEL,
+                max: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[SyncPager[JobsListOutcomesResponseItemsItem]]:
+                data = JobsClient.list_outcomes(
+                    self._client,
+                    job_ids=job_ids,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "page_size": page_size,
+                                "cursor": cursor,
+                                "page": page,
+                                "row_groups": row_groups,
+                                "metric": metric,
+                                "reward": reward,
+                                "legend": legend,
+                                "values": values,
+                                "min": min,
+                                "max": max,
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+                return HttpResponse(data=data, response_source=lambda: data.last_response)
+
             def get_overview(
                 self,
                 *,
@@ -3863,6 +4048,51 @@ patches:
                     ),
                     request_options=request_options,
                 )
+
+            def list_outcomes(
+                self,
+                *,
+                job_ids: str,
+                page_size: str = SENTINEL,
+                cursor: str = SENTINEL,
+                page: str = SENTINEL,
+                row_groups: str = SENTINEL,
+                metric: JobsListOutcomesRequestMetric = SENTINEL,
+                reward: str = SENTINEL,
+                legend: str = SENTINEL,
+                values: str = SENTINEL,
+                min: str = SENTINEL,
+                max: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> AsyncPager[JobsListOutcomesResponseItemsItem]:  # type: ignore[override]
+                sync_pager = super().list_outcomes(
+                    job_ids=job_ids,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "page_size": page_size,
+                                "cursor": cursor,
+                                "page": page,
+                                "row_groups": row_groups,
+                                "metric": metric,
+                                "reward": reward,
+                                "legend": legend,
+                                "values": values,
+                                "min": min,
+                                "max": max,
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+
+                async def _paginate():
+                    for page in sync_pager.iter_pages():
+                        yield page
+
+                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
 
             def get_overview(
                 self,
@@ -4308,6 +4538,47 @@ patches:
                     request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
+
+            def list_outcomes(
+                self,
+                *,
+                job_ids: str,
+                page_size: str = SENTINEL,
+                cursor: str = SENTINEL,
+                page: str = SENTINEL,
+                row_groups: str = SENTINEL,
+                metric: JobsListOutcomesRequestMetric = SENTINEL,
+                reward: str = SENTINEL,
+                legend: str = SENTINEL,
+                values: str = SENTINEL,
+                min: str = SENTINEL,
+                max: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[AsyncPager[JobsListOutcomesResponseItemsItem]]:
+                data = AsyncJobsClient.list_outcomes(
+                    self._client,
+                    job_ids=job_ids,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "page_size": page_size,
+                                "cursor": cursor,
+                                "page": page,
+                                "row_groups": row_groups,
+                                "metric": metric,
+                                "reward": reward,
+                                "legend": legend,
+                                "values": values,
+                                "min": min,
+                                "max": max,
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+                return HttpResponse(data=data, response_source=lambda: data.last_response)
 
             async def get_overview(
                 self,
@@ -13148,7 +13419,7 @@ patches:
     original_commit: 54e30fcc2e70a5a25ca8ce220dff7fec9d3ac537
     original_message: Align typed execution controls and rollout cursor behavior
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/types/jobs_submit_response.py
@@ -14761,7 +15032,7 @@ patches:
     original_commit: 7c950c27c3f8157028cedf5326ca844a31a54e66
     original_message: Preserve nullable reward-map entries in execution responses
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/types/trial_detail.py
       - src/harbor_client/types/trial_summary.py
@@ -15004,7 +15275,7 @@ patches:
     original_commit: 081259ba6a8b25cae8c12b2fec964f9eaacab618
     original_message: Preserve nullable RewardValue exports and package typing marker
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/types/reward_value.py
     patch_content: |
@@ -15024,21 +15295,21 @@ patches:
         RewardValue = Optional[float]
     user_owned: true
   - id: patch-bcfdf292
-    content_hash: sha256:9dba054e504d8bfe71cc394b33c31d11befe30262ecbe67c02335af8fbb8d986
+    content_hash: sha256:9ce973197abd0c9e1a33fd26ff2ef5f3d371f059913ff37c50db3409f5556820
     original_commit: bcfdf29264deb0ec4b0f35fdda0a397f93913e94
     original_message: Keep native service ordering and limit Replay edits to pager fixes
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/jobs/client.py
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/trials/client.py
     patch_content: |
       diff --git a/src/harbor_client/jobs/client.py b/src/harbor_client/jobs/client.py
-      index 1acb295..7039180 100644
+      index 355e651..3279297 100644
       --- a/src/harbor_client/jobs/client.py
       +++ b/src/harbor_client/jobs/client.py
-      @@ -1177,6 +1177,7 @@ class JobsClient(BaseService):
+      @@ -1195,6 +1195,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobSummary]
                """
@@ -15046,7 +15317,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_optional().validate(state, "state")
-      @@ -1245,9 +1246,6 @@ class JobsClient(BaseService):
+      @@ -1263,9 +1264,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -15056,7 +15327,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1429,6 +1427,7 @@ class JobsClient(BaseService):
+      @@ -1447,6 +1445,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobTaskSummary]
                """
@@ -15064,7 +15335,7 @@ patches:
        
                Validator(str).validate(job_id, "job_id")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1485,9 +1484,6 @@ class JobsClient(BaseService):
+      @@ -1503,9 +1502,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -15074,7 +15345,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -2403,7 +2399,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2582,7 +2578,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -15087,7 +15358,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2493,7 +2493,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2672,7 +2672,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -15182,6 +15453,9 @@ patches:
         from ..types.jobs_list_tasks_bad_request_response import (
             JobsListTasksBadRequestResponse_adapter,
         )
+        from ..types.jobs_list_outcomes_bad_request_response import (
+            JobsListOutcomesBadRequestResponse_adapter,
+        )
         from ..types.jobs_list_bad_request_response import JobsListBadRequestResponse_adapter
         from ..types import (
             BadRequestEncoded,
@@ -15203,6 +15477,10 @@ patches:
             JobsGetOverviewRequestForceCombined,
             JobSharing,
             JobsListBadRequestResponse,
+            JobsListOutcomesBadRequestResponse,
+            JobsListOutcomesRequestMetric,
+            JobsListOutcomesResponse,
+            JobsListOutcomesResponseItemsItem,
             JobsListRequestSort,
             JobsListTasksBadRequestResponse,
             JobsListTasksRequestSortBy,
@@ -15273,6 +15551,7 @@ patches:
                 self._get_filters_config: SdkConfig = {}
                 self._list_tasks_config: SdkConfig = {}
                 self._import_results_config: SdkConfig = {}
+                self._list_outcomes_config: SdkConfig = {}
                 self._get_overview_config: SdkConfig = {}
                 self._get_comparison_config: SdkConfig = {}
 
@@ -15444,6 +15723,16 @@ patches:
                 :return: The service instance for method chaining.
                 """
                 self._import_results_config = config
+                return self
+
+            def set_list_outcomes_config(self, config: SdkConfig):
+                """
+                Sets method-level configuration for list_outcomes.
+
+                :param SdkConfig config: Configuration dictionary to override service-level defaults.
+                :return: The service instance for method chaining.
+                """
+                self._list_outcomes_config = config
                 return self
 
             def set_get_overview_config(self, config: SdkConfig):
@@ -16744,6 +17033,126 @@ patches:
                 )
 
             @cast_models
+            def list_outcomes(
+                self,
+                *,
+                job_ids: str,
+                page_size: str = SENTINEL,
+                cursor: str = SENTINEL,
+                page: str = SENTINEL,
+                row_groups: str = SENTINEL,
+                metric: JobsListOutcomesRequestMetric = SENTINEL,
+                reward: str = SENTINEL,
+                legend: str = SENTINEL,
+                values: str = SENTINEL,
+                min: str = SENTINEL,
+                max: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> SyncPager[JobsListOutcomesResponseItemsItem]:
+                """Returns complete matching rows with a soft target of 1000 trials per page. page_size caps rows (default 50, maximum 100). At least one whole row is returned when results remain, including rows exceeding the trial target. Continuation advances by rows actually returned and supports changing page_size. Optional page enables numbered navigation with exact pagination metadata in the same request; omit page when following a cursor. The authoritative database read has an eight-second execution budget scoped to this operation.
+
+                :param job_ids: job_ids
+                :type job_ids: str
+                :param page_size: page_size, defaults to None
+                :type page_size: str, optional
+                :param cursor: cursor, defaults to None
+                :type cursor: str, optional
+                :param page: page, defaults to None
+                :type page: str, optional
+                :param row_groups: row_groups, defaults to None
+                :type row_groups: str, optional
+                :param metric: metric, defaults to None
+                :type metric: JobsListOutcomesRequestMetric, optional
+                :param reward: reward, defaults to None
+                :type reward: str, optional
+                :param legend: legend, defaults to None
+                :type legend: str, optional
+                :param values: values, defaults to None
+                :type values: str, optional
+                :param min: min, defaults to None
+                :type min: str, optional
+                :param max: max, defaults to None
+                :type max: str, optional
+                ...
+                :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+                ...
+                :return: The parsed response data.
+                :rtype: SyncPager[JobsListOutcomesResponseItemsItem]
+                """
+
+                Validator(str).validate(job_ids, "job_ids")
+                Validator(str).is_optional().validate(page_size, "page_size")
+                Validator(str).is_optional().validate(cursor, "cursor")
+                Validator(str).is_optional().validate(page, "page")
+                Validator(str).is_optional().validate(row_groups, "row_groups")
+                Validator(JobsListOutcomesRequestMetric).is_optional().validate(
+                    metric, "metric"
+                )
+                Validator(str).is_optional().validate(reward, "reward")
+                Validator(str).is_optional().validate(legend, "legend")
+                Validator(str).is_optional().validate(values, "values")
+                Validator(str).is_optional().validate(min, "min")
+                Validator(str).is_optional().validate(max, "max")
+
+                resolved_config = self._get_resolved_config(
+                    self._list_outcomes_config, request_options
+                )
+
+                def _paginate() -> Generator[
+                    List[JobsListOutcomesResponseItemsItem], None, None
+                ]:
+                    nonlocal cursor
+                    while True:
+                        serialized_request = (
+                            Serializer(
+                                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/jobs/outcomes",
+                                [self.get_access_token(resolved_config)],
+                                resolved_config,
+                            )
+                            .add_header(
+                                "Harbor-API-Version",
+                                self._global_headers.get("Harbor-API-Version"),
+                            )
+                            .add_query("job_ids", job_ids)
+                            .add_query("page_size", page_size)
+                            .add_query("cursor", cursor)
+                            .add_query("page", page)
+                            .add_query("row_groups", row_groups)
+                            .add_query("metric", metric)
+                            .add_query("reward", reward)
+                            .add_query("legend", legend)
+                            .add_query("values", values)
+                            .add_query("min", min)
+                            .add_query("max", max)
+                            .add_error(401, UnauthorizedEncoded)
+                            .add_error(403, ForbiddenEncoded)
+                            .add_error(404, NotFoundEncoded)
+                            .add_error(500, InternalServerErrorEncoded)
+                            .serialize()
+                            .set_method("GET")
+                        )
+                        response, status, content = self.send_request(serialized_request)
+                        parsed_response = (
+                            JobsListOutcomesResponse.model_validate(response)
+                            if should_validate_response(resolved_config)
+                            else construct_lenient(JobsListOutcomesResponse, response)
+                        )
+                        current_page = parsed_response.items
+
+                        if not current_page:
+                            break
+
+                        yield current_page
+
+                        next_cursor = parsed_response.next_cursor
+                        if not next_cursor:
+                            break
+
+                        cursor = next_cursor
+
+                return SyncPager(_paginate(), lambda: self._last_response)
+
+            @cast_models
             def get_overview(
                 self,
                 *,
@@ -17274,6 +17683,47 @@ patches:
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
+            def list_outcomes(
+                self,
+                *,
+                job_ids: str,
+                page_size: str = SENTINEL,
+                cursor: str = SENTINEL,
+                page: str = SENTINEL,
+                row_groups: str = SENTINEL,
+                metric: JobsListOutcomesRequestMetric = SENTINEL,
+                reward: str = SENTINEL,
+                legend: str = SENTINEL,
+                values: str = SENTINEL,
+                min: str = SENTINEL,
+                max: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[SyncPager[JobsListOutcomesResponseItemsItem]]:
+                data = JobsClient.list_outcomes(
+                    self._client,
+                    job_ids=job_ids,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "page_size": page_size,
+                                "cursor": cursor,
+                                "page": page,
+                                "row_groups": row_groups,
+                                "metric": metric,
+                                "reward": reward,
+                                "legend": legend,
+                                "values": values,
+                                "min": min,
+                                "max": max,
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+                return HttpResponse(data=data, response_source=lambda: data.last_response)
+
             def get_overview(
                 self,
                 *,
@@ -17706,6 +18156,51 @@ patches:
                     ),
                     request_options=request_options,
                 )
+
+            def list_outcomes(
+                self,
+                *,
+                job_ids: str,
+                page_size: str = SENTINEL,
+                cursor: str = SENTINEL,
+                page: str = SENTINEL,
+                row_groups: str = SENTINEL,
+                metric: JobsListOutcomesRequestMetric = SENTINEL,
+                reward: str = SENTINEL,
+                legend: str = SENTINEL,
+                values: str = SENTINEL,
+                min: str = SENTINEL,
+                max: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> AsyncPager[JobsListOutcomesResponseItemsItem]:  # type: ignore[override]
+                sync_pager = super().list_outcomes(
+                    job_ids=job_ids,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "page_size": page_size,
+                                "cursor": cursor,
+                                "page": page,
+                                "row_groups": row_groups,
+                                "metric": metric,
+                                "reward": reward,
+                                "legend": legend,
+                                "values": values,
+                                "min": min,
+                                "max": max,
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+
+                async def _paginate():
+                    for page in sync_pager.iter_pages():
+                        yield page
+
+                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
 
             def get_overview(
                 self,
@@ -18151,6 +18646,47 @@ patches:
                     request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
+
+            def list_outcomes(
+                self,
+                *,
+                job_ids: str,
+                page_size: str = SENTINEL,
+                cursor: str = SENTINEL,
+                page: str = SENTINEL,
+                row_groups: str = SENTINEL,
+                metric: JobsListOutcomesRequestMetric = SENTINEL,
+                reward: str = SENTINEL,
+                legend: str = SENTINEL,
+                values: str = SENTINEL,
+                min: str = SENTINEL,
+                max: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[AsyncPager[JobsListOutcomesResponseItemsItem]]:
+                data = AsyncJobsClient.list_outcomes(
+                    self._client,
+                    job_ids=job_ids,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "page_size": page_size,
+                                "cursor": cursor,
+                                "page": page,
+                                "row_groups": row_groups,
+                                "metric": metric,
+                                "reward": reward,
+                                "legend": legend,
+                                "values": values,
+                                "min": min,
+                                "max": max,
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+                return HttpResponse(data=data, response_source=lambda: data.last_response)
 
             async def get_overview(
                 self,
@@ -21491,7 +22027,7 @@ patches:
     original_commit: ef6bc19ecbf4c7653ccf96b7aa5e569b33b32a0e
     original_message: Keep the native generated example aligned with execution filters
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - examples/sample.py
     patch_content: |
@@ -21547,7 +22083,7 @@ patches:
     original_commit: d332059a9eac2c02fb2fc3b50005cdea1c8b04ad
     original_message: Use one checked public client over Fern generated bases
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/base_client.py
     patch_content: |
@@ -22632,7 +23168,7 @@ patches:
     original_commit: aff4821ec02f05f786650e9cb1c1594b8cb29cb0
     original_message: Preserve public exports and verify both client entry paths
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/__init__.py
       - src/harbor_client/environment.py
@@ -22779,7 +23315,7 @@ patches:
     original_commit: 0aef99d6d3a1dfae76a69853bea5de3c5c30b72b
     original_message: Keep response headers out of ApiError strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/net/transport/api_error.py
     patch_content: |
@@ -22924,7 +23460,7 @@ patches:
     original_commit: 554b6f7e83a0b97433dd5adf9e834ba71bd37e4a
     original_message: Keep credentials out of Request and Response strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/net/transport/request.py
       - src/harbor_client/net/transport/response.py
@@ -23612,7 +24148,7 @@ patches:
     original_commit: a8e5d1c2ba71ee2b477ffd7ff0568a31840cb2ac
     original_message: Show problem detail in typed API error strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/types/utils/base_error.py
     patch_content: |
@@ -23774,7 +24310,7 @@ patches:
     original_commit: e990fe29ca45dcbbbb59479ddefefb19b175fe4a
     original_message: Keep paging past empty batches on the new memberships and tags pagers
     original_author: Amp <amp@ampcode.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -26585,7 +27121,7 @@ patches:
     original_commit: 6455e14b954f8d3650a761ecb1534d8f42e55c44
     original_message: Restore the memberships and tags pager fixes Replay dropped
     original_author: Amp <amp@ampcode.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -29390,12 +29926,13 @@ patches:
                     request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
+    user_owned: true
   - id: patch-eb035e11
     content_hash: sha256:996047a4268c6f59983943175523e7a594e3f692ff5ae9b8dec36fd9b1626113
     original_commit: eb035e11c4b376748ccd2a10e5f2d3efb2506ec8
     original_message: Fix the new registry-credentials pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: b7352bcace7e048a94921d30cff321cf686ce040
+    base_generation: 3d9bfc7f438a9f7b70fe16e2d18a32e0bded96b6
     files:
       - src/harbor_client/secrets/client.py
     patch_content: |
@@ -30831,6 +31368,7 @@ patches:
                     request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
+    user_owned: true
 dismissals:
   - patch_id: patch-1ca0ca5e
     original_commit: 1ca0ca5efc2d21a821fc189acd0fad4c40c5d374
