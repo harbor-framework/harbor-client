@@ -299,6 +299,8 @@ The SDK includes several models that represent the data structures used in API r
 | JobsListTasksRequestSortOrder                     |                                                                                                                               |
 | ResultJobCreate                                   |                                                                                                                               |
 | CreatedResultJob                                  |                                                                                                                               |
+| JobsListOutcomesResponse                          |                                                                                                                               |
+| JobsListOutcomesRequestMetric                     |                                                                                                                               |
 | JobOverview                                       |                                                                                                                               |
 | JobsGetOverviewRequestForceCombined               |                                                                                                                               |
 | EvaluationComparison                              |                                                                                                                               |
@@ -415,6 +417,7 @@ The SDK includes several models that represent the data structures used in API r
 | JobSummary                                        |                                                                                                                               |
 | JobTaskSummary                                    |                                                                                                                               |
 | JobRewardMetricSet                                |                                                                                                                               |
+| EvaluationMetricSet                               |                                                                                                                               |
 | EvaluationJobReference                            |                                                                                                                               |
 | EvaluationSummary                                 |                                                                                                                               |
 | JobManualPauseSummary                             |                                                                                                                               |
@@ -425,7 +428,6 @@ The SDK includes several models that represent the data structures used in API r
 | EvaluationSummaryRow                              |                                                                                                                               |
 | JobPackageRunTarget                               |                                                                                                                               |
 | JobPathRunTarget                                  |                                                                                                                               |
-| EvaluationMetricSet                               |                                                                                                                               |
 | EvaluationComparisonTask                          |                                                                                                                               |
 | EvaluationComparisonAgentModel                    |                                                                                                                               |
 | EvaluationComparisonCell                          |                                                                                                                               |

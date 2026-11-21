@@ -343,6 +343,26 @@
 
 `POST /v1/jobs/import`
 
+### `client.jobs.list_outcomes`
+
+`GET /v1/jobs/outcomes`
+
+Returns complete matching rows with a soft target of 1000 trials per page. page_size caps rows (default 50, maximum 100). At least one whole row is returned when results remain, including rows exceeding the trial target. Continuation advances by rows actually returned and supports changing page_size. Optional page enables numbered navigation with exact pagination metadata in the same request; omit page when following a cursor. The authoritative database read has an eight-second execution budget scoped to this operation.
+
+**Parameters:**
+
+- `job_ids` (required)
+- `page_size`
+- `cursor`
+- `page`
+- `row_groups`
+- `metric`
+- `reward`
+- `legend`
+- `values`
+- `min`
+- `max`
+
 ### `client.jobs.get_overview`
 
 `GET /v1/jobs/overview`
