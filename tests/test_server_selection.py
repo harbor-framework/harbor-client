@@ -101,9 +101,12 @@ async def test_nullable_error_type_rows_decode_with_both_sort_directions(
 async def test_facets_use_server_selection_and_return_typed_counts(
     namespace, asynchronous, flag
 ):
+    schema = SPEC["components"]["schemas"]["TrialFilterValuesResponse"]
+    value = example(schema["properties"]["values"]["items"])
     payload = {
+        **response_fixture(f"/v1/{namespace}/filters"),
         "field": "error_type",
-        "values": [{"value": "RuntimeError", "count": 3}],
+        "values": [{**value, "value": "RuntimeError", "count": 3}],
         "truncated": True,
     }
 

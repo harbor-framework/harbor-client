@@ -162,6 +162,10 @@ def response_fixture(path, method="get"):
     return data
 
 
+# The current contract's empty job page; tests override only the fields they exercise.
+EMPTY_JOBS = {**response_fixture("/v1/jobs"), "items": [], "next_cursor": None}
+
+
 def submit_request(config):
     schema = SPEC["paths"]["/v1/jobs/submit"]["post"]["requestBody"]["content"][
         "application/json"
@@ -247,12 +251,7 @@ def test_checked_reads_send_auth_and_preserve_empty_strings_and_opaque_cursors()
         requests.append(request)
         return httpx.Response(
             200,
-            json={
-                "items": [],
-                "total": 0,
-                "next_cursor": "opaque/+=token",
-                "prev_cursor": None,
-            },
+            json={**EMPTY_JOBS, "next_cursor": "opaque/+=token"},
         )
 
     with sync_client(token="key", transport=httpx.MockTransport(handler)) as client:
@@ -266,13 +265,7 @@ def test_checked_reads_send_auth_and_preserve_empty_strings_and_opaque_cursors()
 
 @pytest.mark.parametrize("total", [True, "0"])
 def test_known_response_types_are_strict_without_rejecting_future_fields(total):
-    payload = {
-        "items": [],
-        "total": total,
-        "next_cursor": None,
-        "prev_cursor": None,
-        "future_field": True,
-    }
+    payload = {**EMPTY_JOBS, "total": total, "future_field": True}
     with sync_client(
         transport=httpx.MockTransport(lambda request: httpx.Response(200, json=payload))
     ) as client:
@@ -328,7 +321,7 @@ def test_one_pool_is_reused_and_closed_even_on_failure(failure):
     pool = Pool(
         lambda request: httpx.Response(
             200,
-            json={"items": [], "total": 0, "next_cursor": None, "prev_cursor": None},
+            json=EMPTY_JOBS,
         )
     )
     try:
@@ -350,7 +343,7 @@ async def test_async_checked_client_reuses_the_same_contract_transport():
         with_requests.append(request)
         return httpx.Response(
             200,
-            json={"items": [], "total": 0, "next_cursor": None, "prev_cursor": None},
+            json=EMPTY_JOBS,
         )
 
     async with async_client(
@@ -372,7 +365,7 @@ async def test_cancelled_async_workflow_waits_for_inflight_request_before_closin
         assert not closed.is_set()
         return httpx.Response(
             200,
-            json={"items": [], "total": 0, "next_cursor": None, "prev_cursor": None},
+            json=EMPTY_JOBS,
         )
 
     class Pool(httpx.MockTransport):
@@ -462,15 +455,7 @@ def test_encoded_slash_remains_one_logical_path_parameter():
         requests.append(request)
         return httpx.Response(
             200,
-            json={
-                "protocol": "http",
-                "method": "GET",
-                "url": "https://storage.example/signed",
-                "headers": {},
-                "expires_at": "2099-01-01T00:00:00Z",
-                "version": "version",
-                "size_bytes": 5,
-            },
+            json=response_fixture("/v1/packages/versions/{version_id}/files/{file}"),
         )
 
     with sync_client(transport=httpx.MockTransport(handler)) as client:
