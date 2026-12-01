@@ -706,7 +706,7 @@ def test_generated_sdk_negotiates_transfers_without_forwarding_harbor_credential
     tmp_path,
 ):
     from harbor_client import HarborAPIClient
-    from harbor_client.validation import ContractTransport
+    from harbor_client.validation import API_VERSION, ContractTransport
 
     resource_id = "00000000-0000-4000-8000-000000000001"
     upload_id = "00000000-0000-4000-8000-000000000002"
@@ -735,7 +735,7 @@ def test_generated_sdk_negotiates_transfers_without_forwarding_harbor_credential
         import json
 
         assert request.headers["authorization"] == "Bearer harbor-test-token"
-        assert request.headers["Harbor-API-Version"] == "2026-09-10.preview"
+        assert request.headers["Harbor-API-Version"] == API_VERSION
         route = request.url.path.removeprefix("/functions/v1/api")
         calls.append(route)
         body = json.loads(request.read()) if request.content else {}
@@ -797,7 +797,7 @@ def test_generated_sdk_negotiates_transfers_without_forwarding_harbor_credential
         transport=ContractTransport(httpx.MockTransport(api_wire))
     ) as http:
         client = HarborAPIClient(
-            harbor_api_version="2026-09-10.preview",
+            harbor_api_version=API_VERSION,
             token="harbor-test-token",
             httpx_client=http,
         )
