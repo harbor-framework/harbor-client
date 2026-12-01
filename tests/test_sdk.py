@@ -16,6 +16,7 @@ from harbor_client.base_client import (
 from harbor_client.net.transport.api_error import ApiError
 from harbor_client.net.transport.pagination import SyncPager, AsyncPager
 from harbor_client.validation import API_VERSION
+from test_contract import EMPTY_JOBS
 from harbor_client.types import (
     HostedAgentConfig,
     SecretsPreflightRequestConfig,
@@ -97,12 +98,7 @@ def test_sync_read_preserves_cursor_and_reuses_caller_session():
         assert request.headers["Harbor-API-Version"] == API_VERSION
         return httpx.Response(
             200,
-            json={
-                "items": [],
-                "total": 0,
-                "next_cursor": "next/+=token",
-                "prev_cursor": None,
-            },
+            json={**EMPTY_JOBS, "next_cursor": "next/+=token"},
         )
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
@@ -157,7 +153,7 @@ async def test_async_resource_wrapper_and_borrowed_pool():
         requests.append(request)
         return httpx.Response(
             200,
-            json={"items": [], "total": 0, "next_cursor": None, "prev_cursor": None},
+            json=EMPTY_JOBS,
         )
 
     # Fern's async resource methods dispatch sync transport work to worker
@@ -175,8 +171,8 @@ async def test_async_resource_wrapper_and_borrowed_pool():
 @pytest.mark.parametrize(
     "payload",
     [
-        {"items": [], "next_cursor": None, "prev_cursor": None},
-        {"items": [], "total": "invalid", "next_cursor": None, "prev_cursor": None},
+        {key: value for key, value in EMPTY_JOBS.items() if key != "total"},
+        {**EMPTY_JOBS, "total": "invalid"},
     ],
 )
 def test_invalid_success_response_is_rejected(payload):
@@ -291,7 +287,7 @@ def test_token_should_reach_identity_dependent_public_reads():
         requests.append(request)
         return httpx.Response(
             200,
-            json={"items": [], "total": 0, "next_cursor": None, "prev_cursor": None},
+            json=EMPTY_JOBS,
         )
 
     with httpx.Client(transport=httpx.MockTransport(handler)) as http:
