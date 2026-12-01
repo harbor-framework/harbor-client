@@ -343,6 +343,26 @@
 
 `POST /v1/jobs/import`
 
+### `client.jobs.list_outcomes`
+
+`GET /v1/jobs/outcomes`
+
+Returns complete matching rows with a soft target of 1000 trials per page. page_size caps rows (default 50, maximum 100). At least one whole row is returned when results remain, including rows exceeding the trial target. Continuation advances by rows actually returned and supports changing page_size. Optional page enables numbered navigation with exact pagination metadata in the same request; omit page when following a cursor. The authoritative database read has an eight-second execution budget scoped to this operation.
+
+**Parameters:**
+
+- `job_ids` (required)
+- `page_size`
+- `cursor`
+- `page`
+- `row_groups`
+- `metric`
+- `reward`
+- `legend`
+- `values`
+- `min`
+- `max`
+
 ### `client.jobs.get_overview`
 
 `GET /v1/jobs/overview`
@@ -378,6 +398,9 @@
 
 - `task`
 - `state`
+- `outcome`
+- `option`
+- `retried`
 - `attempts`
 - `error_type`
 - `failed_only`
@@ -397,6 +420,7 @@
 - `page_size`
 - `cursor`
 - `sort`
+- `reward_key`
 
 ### `client.trials.create`
 
@@ -411,6 +435,40 @@
 - `field` (required)
 - `task`
 - `state`
+- `outcome`
+- `option`
+- `retried`
+- `attempts`
+- `error_type`
+- `failed_only`
+- `terminal`
+- `name`
+- `q`
+- `agent_name`
+- `agent_version`
+- `model_name`
+- `model_provider`
+- `reasoning_effort`
+- `source`
+- `created_after`
+- `created_before`
+- `job_id`
+- `job_ids`
+- `limit`
+
+### `client.trials.get_options`
+
+`GET /v1/trials/options`
+
+The agent option paths the matching trials set and how many trials have each value. Each path's values are counted under every filter except that path's own option selection. Requires job_id or job_ids.
+
+**Parameters:**
+
+- `task`
+- `state`
+- `outcome`
+- `option`
+- `retried`
 - `attempts`
 - `error_type`
 - `failed_only`
@@ -508,6 +566,9 @@ Retry this physical trial. Reusing the same Idempotency-Key does not reapply the
 
 - `task`
 - `state`
+- `outcome`
+- `option`
+- `retried`
 - `attempts`
 - `error_type`
 - `failed_only`
@@ -527,6 +588,7 @@ Retry this physical trial. Reusing the same Idempotency-Key does not reapply the
 - `page_size`
 - `cursor`
 - `sort`
+- `reward_key`
 
 ### `client.rollouts.get_filters`
 
@@ -537,6 +599,38 @@ Retry this physical trial. Reusing the same Idempotency-Key does not reapply the
 - `field` (required)
 - `task`
 - `state`
+- `outcome`
+- `option`
+- `retried`
+- `attempts`
+- `error_type`
+- `failed_only`
+- `terminal`
+- `name`
+- `q`
+- `agent_name`
+- `agent_version`
+- `model_name`
+- `model_provider`
+- `reasoning_effort`
+- `source`
+- `created_after`
+- `created_before`
+- `job_id`
+- `job_ids`
+- `limit`
+
+### `client.rollouts.get_options`
+
+`GET /v1/rollouts/options`
+
+**Parameters:**
+
+- `task`
+- `state`
+- `outcome`
+- `option`
+- `retried`
 - `attempts`
 - `error_type`
 - `failed_only`

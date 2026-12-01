@@ -42,6 +42,12 @@ TrialsListRequestSort = typing.Union[
         "-cost_usd",
         "error_type",
         "-error_type",
+        "reward",
+        "-reward",
+        "duration",
+        "-duration",
+        "progress",
+        "-progress",
     ],
     typing.Any,
 ]
