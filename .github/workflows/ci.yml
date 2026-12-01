@@ -44,7 +44,9 @@ jobs:
           git fetch --no-tags origin "refs/heads/$REPLAY_BASE"
           base=$(git merge-base FETCH_HEAD HEAD)
           patch_ids() { git show "$1:.fern/replay.lock" | sed -n 's/^  - id: //p' | sort; }
-          dropped=$(comm -23 <(patch_ids "$base") <(patch_ids HEAD))
+          # Replay lists patches retired on purpose (forget, or resolve keeping the generated code) under dismissals.
+          dismissed_ids() { git show "$1:.fern/replay.lock" | sed -n 's/^  - patch_id: //p' | sort; }
+          dropped=$(comm -23 <(patch_ids "$base") <(sort -u <(patch_ids HEAD) <(dismissed_ids HEAD)))
           if [[ -n "$dropped" ]]; then
             echo "::error::Replay patches on $REPLAY_BASE are missing from this branch: $(echo $dropped). Restore them, or retire an obsolete patch deliberately with Fern's Replay tools."
             exit 1
