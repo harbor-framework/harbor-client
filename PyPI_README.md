@@ -1,14 +1,14 @@
-# HarborApiClient Python SDK 0.3.0<a id="harborapiclient-python-sdk-030"></a>
+# HarborApiClient Python SDK 0.4.0<a id="harborapiclient-python-sdk-040"></a>
 
 Welcome to the HarborApiClient SDK documentation. This guide will help you get started with integrating and using the HarborApiClient SDK in your project.
 
 ## Versions<a id="versions"></a>
 
-- SDK version: `0.3.0`
+- SDK version: `0.4.0`
 
 ## About the API<a id="about-the-api"></a>
 
-To use this version of the API, send the `Harbor-API-Version: 2026-09-10.preview` header with every request. This is the latest version.
+To use this version of the API, send the `Harbor-API-Version: 2026-12-01` header with every request. This is the latest version.
 
 ## Table of Contents<a id="table-of-contents"></a>
 
@@ -148,7 +148,7 @@ response = client.jobs.list(
     ],
     created_after="created_after",
     created_before="created_before",
-    organization_id="5bb6973f-CD22-d84f-32A9-AAbB79F17F5c",
+    organization_id="Bd5bA92C-b007-2AD9-c4Ab-Ba78d0E2ec71",
     page_size="50",
     cursor="cursor",
     sort="id",
@@ -210,7 +210,7 @@ async def main():
     source=source,
     created_after="created_after",
     created_before="created_before",
-    organization_id="5bb6973f-CD22-d84f-32A9-AAbB79F17F5c",
+    organization_id="Bd5bA92C-b007-2AD9-c4Ab-Ba78d0E2ec71",
     page_size="50",
     cursor="cursor",
     sort="id"

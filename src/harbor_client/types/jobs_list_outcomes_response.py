@@ -73,6 +73,8 @@ class JobsListOutcomesResponseItemsItem(BaseModel):
     :type output_tokens: JobsListOutcomesResponseItemsItemOutputTokens
     :param cache_tokens: cache_tokens
     :type cache_tokens: JobsListOutcomesResponseItemsItemCacheTokens
+    :param cache_write_tokens: cache_write_tokens
+    :type cache_write_tokens: JobsListOutcomesResponseItemsItemCacheWriteTokens
     :param cost_usd: cost_usd
     :type cost_usd: JobsListOutcomesResponseItemsItemCostUsd
     :param error_type: error_type
@@ -122,6 +124,7 @@ class JobsListOutcomesResponseItemsItem(BaseModel):
     input_tokens: Optional[JobsListOutcomesResponseItemsItemInputTokens]
     output_tokens: Optional[JobsListOutcomesResponseItemsItemOutputTokens]
     cache_tokens: Optional[JobsListOutcomesResponseItemsItemCacheTokens]
+    cache_write_tokens: Optional[JobsListOutcomesResponseItemsItemCacheWriteTokens]
     cost_usd: Optional[JobsListOutcomesResponseItemsItemCostUsd]
     error_type: Optional[str]
     started_at: Optional[str]
@@ -206,6 +209,23 @@ from pydantic import TypeAdapter
 
 JobsListOutcomesResponseItemsItemCacheTokens_adapter = TypeAdapter(
     JobsListOutcomesResponseItemsItemCacheTokens
+)
+
+
+JobsListOutcomesResponseItemsItemCacheWriteTokensOne = typing.Union[
+    typing.Literal["Infinity", "-Infinity", "NaN"], typing.Any
+]
+
+
+# Union type for JobsListOutcomesResponseItemsItemCacheWriteTokens
+# Pydantic will attempt to validate against each type in order
+JobsListOutcomesResponseItemsItemCacheWriteTokens = Union[float, str]
+# TypeAdapter for runtime validation of JobsListOutcomesResponseItemsItemCacheWriteTokens
+# This allows validation of Union types which are not directly instantiable
+from pydantic import TypeAdapter
+
+JobsListOutcomesResponseItemsItemCacheWriteTokens_adapter = TypeAdapter(
+    JobsListOutcomesResponseItemsItemCacheWriteTokens
 )
 
 

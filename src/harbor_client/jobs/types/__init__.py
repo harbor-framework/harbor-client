@@ -89,6 +89,12 @@ from .jobs_list_outcomes_response_items_item_cache_tokens import (
 from .jobs_list_outcomes_response_items_item_cache_tokens_one import (
     JobsListOutcomesResponseItemsItemCacheTokensOne,
 )
+from .jobs_list_outcomes_response_items_item_cache_write_tokens import (
+    JobsListOutcomesResponseItemsItemCacheWriteTokens,
+)
+from .jobs_list_outcomes_response_items_item_cache_write_tokens_one import (
+    JobsListOutcomesResponseItemsItemCacheWriteTokensOne,
+)
 from .jobs_list_outcomes_response_items_item_cost_usd import (
     JobsListOutcomesResponseItemsItemCostUsd,
 )
@@ -214,6 +220,8 @@ __all__ = [
     "JobsListOutcomesResponseItemsItemOutputTokensOne",
     "JobsListOutcomesResponseItemsItemCacheTokens",
     "JobsListOutcomesResponseItemsItemCacheTokensOne",
+    "JobsListOutcomesResponseItemsItemCacheWriteTokens",
+    "JobsListOutcomesResponseItemsItemCacheWriteTokensOne",
     "JobsListOutcomesResponseItemsItemCostUsd",
     "JobsListOutcomesResponseItemsItemCostUsdOne",
     "JobsListOutcomesResponseItemsItemAttempt",
