@@ -205,11 +205,25 @@ jobs:
           SDK_VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
+          started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          pr_url=""
           if ! fern generate --target python --version "$SDK_VERSION" --force > "$RUNNER_TEMP/fern.log" 2>&1; then
-            echo "::error::Fern generation failed. Inspect the authenticated Fern build; private build logs were not uploaded."
-            exit 1
+            # The CLI stops waiting after 18 minutes, but Fern keeps the build
+            # and still opens its PR once publishing finishes.
+            if ! timed_out=$(grep -m1 -Eo 'Timed out waiting for sdk-gen-api build [0-9a-f-]+' "$RUNNER_TEMP/fern.log"); then
+              echo "::error::Fern generation failed. Inspect the authenticated Fern build; private build logs were not uploaded."
+              exit 1
+            fi
+            echo "::warning::$timed_out; waiting for Fern to open its PR."
+            for _ in $(seq 80); do
+              pr_url=$(gh pr list --author app/fern-api --state all --json url,headRefName,createdAt \
+                --jq "map(select((.headRefName | startswith(\"fern-bot/\")) and .createdAt >= \"$started\")) | .[0].url // \"\"")
+              [[ -n "$pr_url" ]] && break
+              sleep 30
+            done
+          else
+            pr_url=$(grep -Eo 'https://github.com/harbor-framework/harbor-client/pull/[0-9]+' "$RUNNER_TEMP/fern.log" | tail -1 || true)
           fi
-          pr_url=$(grep -Eo 'https://github.com/harbor-framework/harbor-client/pull/[0-9]+' "$RUNNER_TEMP/fern.log" | tail -1 || true)
           if [[ -z "$pr_url" ]]; then
             echo "::error::Fern did not return a regeneration PR; the contract snapshot has not been updated."
             exit 1
