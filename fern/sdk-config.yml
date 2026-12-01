@@ -1,5 +1,4 @@
 schemaVersion: sdk-config/v1
-sdkVersion: 0.1.0
 sdkName: HarborAPIClient
 source:
   specs:
