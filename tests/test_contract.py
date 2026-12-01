@@ -28,44 +28,126 @@ UUID = "00000000-0000-4000-8000-000000000001"
 BASE = "https://api.harborframework.com/functions/v1/api"
 
 
+def flatten(schema):
+    """Inline $ref and fold allOf, so each API version's composition reads as one schema."""
+    while "$ref" in schema:
+        siblings = {key: value for key, value in schema.items() if key != "$ref"}
+        target = SPEC["components"]["schemas"][schema["$ref"].split("/")[-1]]
+        schema = {**target, **siblings}
+    merged = {key: value for key, value in schema.items() if key != "allOf"}
+    for part in map(flatten, schema.get("allOf", [])):
+        for key, value in part.items():
+            if key == "properties":
+                properties = dict(merged.get("properties", {}))
+                for name, subschema in value.items():
+                    properties[name] = (
+                        {"allOf": [properties[name], subschema]}
+                        if name in properties
+                        else subschema
+                    )
+                merged["properties"] = properties
+            elif key == "required":
+                merged["required"] = list(
+                    dict.fromkeys([*merged.get("required", []), *value])
+                )
+            elif key == "dependentRequired":
+                merged["dependentRequired"] = {**merged.get(key, {}), **value}
+            elif key in {"if", "then", "else"}:
+                continue
+            else:
+                merged.setdefault(key, value)
+        if "if" in part:
+            merged["conditions"] = [*merged.get("conditions", []), part]
+    if "if" in schema:
+        merged["conditions"] = [*merged.get("conditions", []), schema]
+    return merged
+
+
+def satisfies(value, schema):
+    return Draft202012Validator({**SPEC, **schema}).is_valid(value)
+
+
+def example_string(schema):
+    by_format = {
+        "date-time": "2026-11-06T12:00:00Z",
+        "date": "2026-11-06",
+        "uuid": UUID,
+        "uri": "https://example.com",
+    }
+    candidates = [by_format.get(schema.get("format"), "example")]
+    candidates += [UUID, "2026-11-06T12:00:00Z", "a" * 64, "example", "0"]
+    for candidate in candidates:
+        if schema.get("minLength", 0) <= len(candidate) <= schema.get(
+            "maxLength", len(candidate)
+        ) and re.search(schema.get("pattern", ""), candidate):
+            return candidate
+    raise ValueError(f"No example string satisfies {schema}")
+
+
+def example_object(schema):
+    properties = schema.get("properties", {})
+    required = list(schema.get("required", []))
+    value = {}
+    # Each pass adds the fields that dependentRequired and if/then/else now demand.
+    for _ in range(len(properties) + 2):
+        constraints = {}
+        for name in list(value):
+            required += schema.get("dependentRequired", {}).get(name, [])
+        for condition in schema.get("conditions", []):
+            branch = condition.get(
+                "then" if satisfies(value, condition["if"]) else "else", {}
+            )
+            required += branch.get("required", [])
+            for name, subschema in branch.get("properties", {}).items():
+                constraints.setdefault(name, []).append(subschema)
+        missing = [
+            name
+            for name in dict.fromkeys(required)
+            if name not in value
+            or not all(satisfies(value[name], c) for c in constraints.get(name, []))
+        ]
+        if not missing:
+            return value
+        for name in missing:
+            value[name] = example(
+                {"allOf": [properties.get(name, {}), *constraints.get(name, [])]}
+            )
+    raise ValueError(f"No example object satisfies {schema}")
+
+
 def example(schema, allow_null=True):
     """Construct synthetic response fixtures, then validate them against the spec."""
-    if "$ref" in schema:
-        return example(
-            SPEC["components"]["schemas"][schema["$ref"].split("/")[-1]], allow_null
-        )
-    if "anyOf" in schema:
-        options = schema["anyOf"]
+    schema = flatten(schema)
+    options = schema.get("anyOf") or schema.get("oneOf")
+    if options:
         chosen = (
-            next((s for s in options if s.get("type") == "null"), options[0])
+            next((s for s in options if flatten(s).get("type") == "null"), options[0])
             if allow_null
-            else next(s for s in options if s.get("type") != "null")
+            else next(s for s in options if flatten(s).get("type") != "null")
         )
         return example(chosen)
+    if "const" in schema:
+        return schema["const"]
     if "enum" in schema:
         return schema["enum"][0]
     kind = schema.get("type")
-    if kind == "object":
-        return {
-            name: example(schema["properties"][name])
-            for name in schema.get("required", [])
-        }
+    if isinstance(kind, list):
+        kind = (
+            "null"
+            if allow_null and "null" in kind
+            else next(k for k in kind if k != "null")
+        )
+    if kind == "object" or "properties" in schema:
+        return example_object(schema)
     if kind == "array":
         return [example(schema["items"]) for _ in range(schema.get("minItems", 0))]
     if kind == "string":
-        candidates = (
-            [UUID, "2026-11-06T12:00:00Z", "a" * 64, "example", "0"]
-            if schema.get("pattern")
-            else ["example"]
-        )
-        return next(
-            s
-            for s in candidates
-            if len(s) >= schema.get("minLength", 0)
-            and re.search(schema.get("pattern", ""), s)
-        )
+        return example_string(schema)
     if kind in {"integer", "number"}:
-        return max(0, schema.get("minimum", 0))
+        value = max(0, schema.get("minimum", 0))
+        if "exclusiveMinimum" in schema:
+            value = max(value, schema["exclusiveMinimum"] + 1)
+        return min(value, schema.get("maximum", value))
     if kind == "boolean":
         return False
     return None
