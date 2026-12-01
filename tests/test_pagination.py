@@ -286,6 +286,7 @@ async def test_concurrent_native_pagers_keep_their_own_response_metadata(monkeyp
         return httpx.Response(
             200,
             json={
+                **response_fixture("/v1/leaderboards"),
                 "items": [
                     {
                         **example(
@@ -302,7 +303,6 @@ async def test_concurrent_native_pagers_keep_their_own_response_metadata(monkeyp
                     }
                 ],
                 "next_cursor": None,
-                "prev_cursor": None,
                 "total": 11 if first else 22,
             },
         )
