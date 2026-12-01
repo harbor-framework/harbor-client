@@ -19,14 +19,24 @@ from ..types import (
     RolloutsGetFiltersRequestAttempts,
     RolloutsGetFiltersRequestFailedOnly,
     RolloutsGetFiltersRequestField,
+    RolloutsGetFiltersRequestOutcome,
+    RolloutsGetFiltersRequestRetried,
     RolloutsGetFiltersRequestTerminal,
+    RolloutsGetOptionsRequestAttempts,
+    RolloutsGetOptionsRequestFailedOnly,
+    RolloutsGetOptionsRequestOutcome,
+    RolloutsGetOptionsRequestRetried,
+    RolloutsGetOptionsRequestTerminal,
     RolloutsListBadRequestResponse,
     RolloutsListRequestAttempts,
     RolloutsListRequestFailedOnly,
+    RolloutsListRequestOutcome,
+    RolloutsListRequestRetried,
     RolloutsListRequestSort,
     RolloutsListRequestTerminal,
     RunState,
     TrialFilterValuesResponse,
+    TrialOptionsResponse,
     TrialPage,
     TrialSummary,
     UnauthorizedEncoded,
@@ -59,6 +69,7 @@ class RolloutsClient(BaseService):
         self._get_config: SdkConfig = {}
         self._list_config: SdkConfig = {}
         self._get_filters_config: SdkConfig = {}
+        self._get_options_config: SdkConfig = {}
         self._pause_config: SdkConfig = {}
         self._resume_config: SdkConfig = {}
         self._cancel_config: SdkConfig = {}
@@ -92,6 +103,16 @@ class RolloutsClient(BaseService):
         :return: The service instance for method chaining.
         """
         self._get_filters_config = config
+        return self
+
+    def set_get_options_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for get_options.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._get_options_config = config
         return self
 
     def set_pause_config(self, config: SdkConfig):
@@ -196,7 +217,10 @@ class RolloutsClient(BaseService):
         self,
         *,
         task: List[str] = SENTINEL,
-        state: RunState = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsListRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsListRequestRetried = SENTINEL,
         attempts: RolloutsListRequestAttempts = SENTINEL,
         error_type: List[str] = SENTINEL,
         failed_only: RolloutsListRequestFailedOnly = SENTINEL,
@@ -216,6 +240,7 @@ class RolloutsClient(BaseService):
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: RolloutsListRequestSort = SENTINEL,
+        reward_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> SyncPager[TrialSummary]:
         """list
@@ -223,7 +248,13 @@ class RolloutsClient(BaseService):
         :param task: task, defaults to None
         :type task: List[str], optional
         :param state: state, defaults to None
-        :type state: RunState, optional
+        :type state: List[RunState], optional
+        :param outcome: outcome, defaults to None
+        :type outcome: RolloutsListRequestOutcome, optional
+        :param option: option, defaults to None
+        :type option: List[str], optional
+        :param retried: retried, defaults to None
+        :type retried: RolloutsListRequestRetried, optional
         :param attempts: attempts, defaults to None
         :type attempts: RolloutsListRequestAttempts, optional
         :param error_type: error_type, defaults to None
@@ -262,16 +293,20 @@ class RolloutsClient(BaseService):
         :type cursor: str, optional
         :param sort: sort, defaults to None
         :type sort: RolloutsListRequestSort, optional
+        :param reward_key: reward_key, defaults to None
+        :type reward_key: str, optional
         ...
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
         :return: The parsed response data.
         :rtype: SyncPager[TrialSummary]
         """
-        self = self._for_one_call()
 
         Validator(str).is_array().is_optional().validate(task, "task")
-        Validator(RunState).is_optional().validate(state, "state")
+        Validator(RunState).is_array().is_optional().validate(state, "state")
+        Validator(RolloutsListRequestOutcome).is_optional().validate(outcome, "outcome")
+        Validator(str).is_array().is_optional().validate(option, "option")
+        Validator(RolloutsListRequestRetried).is_optional().validate(retried, "retried")
         Validator(RolloutsListRequestAttempts).is_optional().validate(
             attempts, "attempts"
         )
@@ -301,6 +336,7 @@ class RolloutsClient(BaseService):
         Validator(str).is_optional().validate(page_size, "page_size")
         Validator(str).is_optional().validate(cursor, "cursor")
         Validator(RolloutsListRequestSort).is_optional().validate(sort, "sort")
+        Validator(str).is_optional().validate(reward_key, "reward_key")
 
         resolved_config = self._get_resolved_config(self._list_config, request_options)
 
@@ -319,6 +355,9 @@ class RolloutsClient(BaseService):
                     )
                     .add_query("task", task)
                     .add_query("state", state)
+                    .add_query("outcome", outcome)
+                    .add_query("option", option)
+                    .add_query("retried", retried)
                     .add_query("attempts", attempts)
                     .add_query("error_type", error_type)
                     .add_query("failed_only", failed_only)
@@ -338,6 +377,7 @@ class RolloutsClient(BaseService):
                     .add_query("page_size", page_size)
                     .add_query("cursor", cursor)
                     .add_query("sort", sort)
+                    .add_query("reward_key", reward_key)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -352,6 +392,9 @@ class RolloutsClient(BaseService):
                     else construct_lenient(TrialPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -369,7 +412,10 @@ class RolloutsClient(BaseService):
         *,
         field: RolloutsGetFiltersRequestField,
         task: List[str] = SENTINEL,
-        state: RunState = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsGetFiltersRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsGetFiltersRequestRetried = SENTINEL,
         attempts: RolloutsGetFiltersRequestAttempts = SENTINEL,
         error_type: List[str] = SENTINEL,
         failed_only: RolloutsGetFiltersRequestFailedOnly = SENTINEL,
@@ -396,7 +442,13 @@ class RolloutsClient(BaseService):
         :param task: task, defaults to None
         :type task: List[str], optional
         :param state: state, defaults to None
-        :type state: RunState, optional
+        :type state: List[RunState], optional
+        :param outcome: outcome, defaults to None
+        :type outcome: RolloutsGetFiltersRequestOutcome, optional
+        :param option: option, defaults to None
+        :type option: List[str], optional
+        :param retried: retried, defaults to None
+        :type retried: RolloutsGetFiltersRequestRetried, optional
         :param attempts: attempts, defaults to None
         :type attempts: RolloutsGetFiltersRequestAttempts, optional
         :param error_type: error_type, defaults to None
@@ -440,7 +492,14 @@ class RolloutsClient(BaseService):
 
         Validator(RolloutsGetFiltersRequestField).validate(field, "field")
         Validator(str).is_array().is_optional().validate(task, "task")
-        Validator(RunState).is_optional().validate(state, "state")
+        Validator(RunState).is_array().is_optional().validate(state, "state")
+        Validator(RolloutsGetFiltersRequestOutcome).is_optional().validate(
+            outcome, "outcome"
+        )
+        Validator(str).is_array().is_optional().validate(option, "option")
+        Validator(RolloutsGetFiltersRequestRetried).is_optional().validate(
+            retried, "retried"
+        )
         Validator(RolloutsGetFiltersRequestAttempts).is_optional().validate(
             attempts, "attempts"
         )
@@ -484,6 +543,9 @@ class RolloutsClient(BaseService):
             )
             .add_query("task", task)
             .add_query("state", state)
+            .add_query("outcome", outcome)
+            .add_query("option", option)
+            .add_query("retried", retried)
             .add_query("attempts", attempts)
             .add_query("error_type", error_type)
             .add_query("failed_only", failed_only)
@@ -518,6 +580,178 @@ class RolloutsClient(BaseService):
                 TrialFilterValuesResponse.model_validate(response)
                 if should_validate_response(resolved_config)
                 else construct_lenient(TrialFilterValuesResponse, response)
+            )
+        )
+
+    @cast_models
+    def get_options(
+        self,
+        *,
+        task: List[str] = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsGetOptionsRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsGetOptionsRequestRetried = SENTINEL,
+        attempts: RolloutsGetOptionsRequestAttempts = SENTINEL,
+        error_type: List[str] = SENTINEL,
+        failed_only: RolloutsGetOptionsRequestFailedOnly = SENTINEL,
+        terminal: RolloutsGetOptionsRequestTerminal = SENTINEL,
+        name: str = SENTINEL,
+        q: str = SENTINEL,
+        agent_name: List[str] = SENTINEL,
+        agent_version: List[str] = SENTINEL,
+        model_name: List[str] = SENTINEL,
+        model_provider: List[str] = SENTINEL,
+        reasoning_effort: List[str] = SENTINEL,
+        source: List[str] = SENTINEL,
+        created_after: str = SENTINEL,
+        created_before: str = SENTINEL,
+        job_id: str = SENTINEL,
+        job_ids: List[str] = SENTINEL,
+        limit: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> TrialOptionsResponse:
+        """get_options
+
+        :param task: task, defaults to None
+        :type task: List[str], optional
+        :param state: state, defaults to None
+        :type state: List[RunState], optional
+        :param outcome: outcome, defaults to None
+        :type outcome: RolloutsGetOptionsRequestOutcome, optional
+        :param option: option, defaults to None
+        :type option: List[str], optional
+        :param retried: retried, defaults to None
+        :type retried: RolloutsGetOptionsRequestRetried, optional
+        :param attempts: attempts, defaults to None
+        :type attempts: RolloutsGetOptionsRequestAttempts, optional
+        :param error_type: error_type, defaults to None
+        :type error_type: List[str], optional
+        :param failed_only: failed_only, defaults to None
+        :type failed_only: RolloutsGetOptionsRequestFailedOnly, optional
+        :param terminal: terminal, defaults to None
+        :type terminal: RolloutsGetOptionsRequestTerminal, optional
+        :param name: name, defaults to None
+        :type name: str, optional
+        :param q: q, defaults to None
+        :type q: str, optional
+        :param agent_name: agent_name, defaults to None
+        :type agent_name: List[str], optional
+        :param agent_version: agent_version, defaults to None
+        :type agent_version: List[str], optional
+        :param model_name: model_name, defaults to None
+        :type model_name: List[str], optional
+        :param model_provider: model_provider, defaults to None
+        :type model_provider: List[str], optional
+        :param reasoning_effort: reasoning_effort, defaults to None
+        :type reasoning_effort: List[str], optional
+        :param source: source, defaults to None
+        :type source: List[str], optional
+        :param created_after: created_after, defaults to None
+        :type created_after: str, optional
+        :param created_before: created_before, defaults to None
+        :type created_before: str, optional
+        :param job_id: job_id, defaults to None
+        :type job_id: str, optional
+        :param job_ids: job_ids, defaults to None
+        :type job_ids: List[str], optional
+        :param limit: limit, defaults to None
+        :type limit: str, optional
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: TrialOptionsResponse
+        """
+
+        Validator(str).is_array().is_optional().validate(task, "task")
+        Validator(RunState).is_array().is_optional().validate(state, "state")
+        Validator(RolloutsGetOptionsRequestOutcome).is_optional().validate(
+            outcome, "outcome"
+        )
+        Validator(str).is_array().is_optional().validate(option, "option")
+        Validator(RolloutsGetOptionsRequestRetried).is_optional().validate(
+            retried, "retried"
+        )
+        Validator(RolloutsGetOptionsRequestAttempts).is_optional().validate(
+            attempts, "attempts"
+        )
+        Validator(str).is_array().is_optional().validate(error_type, "error_type")
+        Validator(RolloutsGetOptionsRequestFailedOnly).is_optional().validate(
+            failed_only, "failed_only"
+        )
+        Validator(RolloutsGetOptionsRequestTerminal).is_optional().validate(
+            terminal, "terminal"
+        )
+        Validator(str).is_optional().validate(name, "name")
+        Validator(str).is_optional().validate(q, "q")
+        Validator(str).is_array().is_optional().validate(agent_name, "agent_name")
+        Validator(str).is_array().is_optional().validate(agent_version, "agent_version")
+        Validator(str).is_array().is_optional().validate(model_name, "model_name")
+        Validator(str).is_array().is_optional().validate(
+            model_provider, "model_provider"
+        )
+        Validator(str).is_array().is_optional().validate(
+            reasoning_effort, "reasoning_effort"
+        )
+        Validator(str).is_array().is_optional().validate(source, "source")
+        Validator(str).is_optional().validate(created_after, "created_after")
+        Validator(str).is_optional().validate(created_before, "created_before")
+        Validator(str).is_optional().validate(job_id, "job_id")
+        Validator(str).is_array().is_optional().validate(job_ids, "job_ids")
+        Validator(str).is_optional().validate(limit, "limit")
+
+        resolved_config = self._get_resolved_config(
+            self._get_options_config, request_options
+        )
+
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/rollouts/options",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_query("task", task)
+            .add_query("state", state)
+            .add_query("outcome", outcome)
+            .add_query("option", option)
+            .add_query("retried", retried)
+            .add_query("attempts", attempts)
+            .add_query("error_type", error_type)
+            .add_query("failed_only", failed_only)
+            .add_query("terminal", terminal)
+            .add_query("name", name)
+            .add_query("q", q)
+            .add_query("agent_name", agent_name)
+            .add_query("agent_version", agent_version)
+            .add_query("model_name", model_name)
+            .add_query("model_provider", model_provider)
+            .add_query("reasoning_effort", reasoning_effort)
+            .add_query("source", source)
+            .add_query("created_after", created_after)
+            .add_query("created_before", created_before)
+            .add_query("job_id", job_id)
+            .add_query("job_ids", job_ids)
+            .add_query("limit", limit)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .serialize()
+            .set_method("GET")
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                TrialOptionsResponse.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(TrialOptionsResponse, response)
             )
         )
 
@@ -785,7 +1019,10 @@ class RawRolloutsClient:
         self,
         *,
         task: List[str] = SENTINEL,
-        state: RunState = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsListRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsListRequestRetried = SENTINEL,
         attempts: RolloutsListRequestAttempts = SENTINEL,
         error_type: List[str] = SENTINEL,
         failed_only: RolloutsListRequestFailedOnly = SENTINEL,
@@ -805,6 +1042,7 @@ class RawRolloutsClient:
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: RolloutsListRequestSort = SENTINEL,
+        reward_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[SyncPager[TrialSummary]]:
         data = RolloutsClient.list(
@@ -815,6 +1053,9 @@ class RawRolloutsClient:
                     for k, v in {
                         "task": task,
                         "state": state,
+                        "outcome": outcome,
+                        "option": option,
+                        "retried": retried,
                         "attempts": attempts,
                         "error_type": error_type,
                         "failed_only": failed_only,
@@ -834,6 +1075,7 @@ class RawRolloutsClient:
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
+                        "reward_key": reward_key,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -847,7 +1089,10 @@ class RawRolloutsClient:
         *,
         field: RolloutsGetFiltersRequestField,
         task: List[str] = SENTINEL,
-        state: RunState = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsGetFiltersRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsGetFiltersRequestRetried = SENTINEL,
         attempts: RolloutsGetFiltersRequestAttempts = SENTINEL,
         error_type: List[str] = SENTINEL,
         failed_only: RolloutsGetFiltersRequestFailedOnly = SENTINEL,
@@ -876,6 +1121,72 @@ class RawRolloutsClient:
                     for k, v in {
                         "task": task,
                         "state": state,
+                        "outcome": outcome,
+                        "option": option,
+                        "retried": retried,
+                        "attempts": attempts,
+                        "error_type": error_type,
+                        "failed_only": failed_only,
+                        "terminal": terminal,
+                        "name": name,
+                        "q": q,
+                        "agent_name": agent_name,
+                        "agent_version": agent_version,
+                        "model_name": model_name,
+                        "model_provider": model_provider,
+                        "reasoning_effort": reasoning_effort,
+                        "source": source,
+                        "created_after": created_after,
+                        "created_before": created_before,
+                        "job_id": job_id,
+                        "job_ids": job_ids,
+                        "limit": limit,
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    def get_options(
+        self,
+        *,
+        task: List[str] = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsGetOptionsRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsGetOptionsRequestRetried = SENTINEL,
+        attempts: RolloutsGetOptionsRequestAttempts = SENTINEL,
+        error_type: List[str] = SENTINEL,
+        failed_only: RolloutsGetOptionsRequestFailedOnly = SENTINEL,
+        terminal: RolloutsGetOptionsRequestTerminal = SENTINEL,
+        name: str = SENTINEL,
+        q: str = SENTINEL,
+        agent_name: List[str] = SENTINEL,
+        agent_version: List[str] = SENTINEL,
+        model_name: List[str] = SENTINEL,
+        model_provider: List[str] = SENTINEL,
+        reasoning_effort: List[str] = SENTINEL,
+        source: List[str] = SENTINEL,
+        created_after: str = SENTINEL,
+        created_before: str = SENTINEL,
+        job_id: str = SENTINEL,
+        job_ids: List[str] = SENTINEL,
+        limit: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[TrialOptionsResponse]:
+        data = RolloutsClient.get_options(
+            self._client,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "task": task,
+                        "state": state,
+                        "outcome": outcome,
+                        "option": option,
+                        "retried": retried,
                         "attempts": attempts,
                         "error_type": error_type,
                         "failed_only": failed_only,
@@ -989,7 +1300,10 @@ class AsyncRolloutsClient(RolloutsClient):
         self,
         *,
         task: List[str] = SENTINEL,
-        state: RunState = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsListRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsListRequestRetried = SENTINEL,
         attempts: RolloutsListRequestAttempts = SENTINEL,
         error_type: List[str] = SENTINEL,
         failed_only: RolloutsListRequestFailedOnly = SENTINEL,
@@ -1009,6 +1323,7 @@ class AsyncRolloutsClient(RolloutsClient):
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: RolloutsListRequestSort = SENTINEL,
+        reward_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
         sync_pager = super().list(
@@ -1018,6 +1333,9 @@ class AsyncRolloutsClient(RolloutsClient):
                     for k, v in {
                         "task": task,
                         "state": state,
+                        "outcome": outcome,
+                        "option": option,
+                        "retried": retried,
                         "attempts": attempts,
                         "error_type": error_type,
                         "failed_only": failed_only,
@@ -1037,6 +1355,7 @@ class AsyncRolloutsClient(RolloutsClient):
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
+                        "reward_key": reward_key,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -1045,11 +1364,7 @@ class AsyncRolloutsClient(RolloutsClient):
         )
 
         async def _paginate():
-            pages = iter(sync_pager.iter_pages())
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    break
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -1059,7 +1374,10 @@ class AsyncRolloutsClient(RolloutsClient):
         *,
         field: RolloutsGetFiltersRequestField,
         task: List[str] = SENTINEL,
-        state: RunState = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsGetFiltersRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsGetFiltersRequestRetried = SENTINEL,
         attempts: RolloutsGetFiltersRequestAttempts = SENTINEL,
         error_type: List[str] = SENTINEL,
         failed_only: RolloutsGetFiltersRequestFailedOnly = SENTINEL,
@@ -1087,6 +1405,70 @@ class AsyncRolloutsClient(RolloutsClient):
                     for k, v in {
                         "task": task,
                         "state": state,
+                        "outcome": outcome,
+                        "option": option,
+                        "retried": retried,
+                        "attempts": attempts,
+                        "error_type": error_type,
+                        "failed_only": failed_only,
+                        "terminal": terminal,
+                        "name": name,
+                        "q": q,
+                        "agent_name": agent_name,
+                        "agent_version": agent_version,
+                        "model_name": model_name,
+                        "model_provider": model_provider,
+                        "reasoning_effort": reasoning_effort,
+                        "source": source,
+                        "created_after": created_after,
+                        "created_before": created_before,
+                        "job_id": job_id,
+                        "job_ids": job_ids,
+                        "limit": limit,
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+
+    def get_options(
+        self,
+        *,
+        task: List[str] = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsGetOptionsRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsGetOptionsRequestRetried = SENTINEL,
+        attempts: RolloutsGetOptionsRequestAttempts = SENTINEL,
+        error_type: List[str] = SENTINEL,
+        failed_only: RolloutsGetOptionsRequestFailedOnly = SENTINEL,
+        terminal: RolloutsGetOptionsRequestTerminal = SENTINEL,
+        name: str = SENTINEL,
+        q: str = SENTINEL,
+        agent_name: List[str] = SENTINEL,
+        agent_version: List[str] = SENTINEL,
+        model_name: List[str] = SENTINEL,
+        model_provider: List[str] = SENTINEL,
+        reasoning_effort: List[str] = SENTINEL,
+        source: List[str] = SENTINEL,
+        created_after: str = SENTINEL,
+        created_before: str = SENTINEL,
+        job_id: str = SENTINEL,
+        job_ids: List[str] = SENTINEL,
+        limit: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[TrialOptionsResponse]:  # type: ignore[override]
+        return to_async(super().get_options)(
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "task": task,
+                        "state": state,
+                        "outcome": outcome,
+                        "option": option,
+                        "retried": retried,
                         "attempts": attempts,
                         "error_type": error_type,
                         "failed_only": failed_only,
@@ -1183,7 +1565,10 @@ class AsyncRawRolloutsClient:
         self,
         *,
         task: List[str] = SENTINEL,
-        state: RunState = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsListRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsListRequestRetried = SENTINEL,
         attempts: RolloutsListRequestAttempts = SENTINEL,
         error_type: List[str] = SENTINEL,
         failed_only: RolloutsListRequestFailedOnly = SENTINEL,
@@ -1203,6 +1588,7 @@ class AsyncRawRolloutsClient:
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: RolloutsListRequestSort = SENTINEL,
+        reward_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[AsyncPager[TrialSummary]]:
         data = AsyncRolloutsClient.list(
@@ -1213,6 +1599,9 @@ class AsyncRawRolloutsClient:
                     for k, v in {
                         "task": task,
                         "state": state,
+                        "outcome": outcome,
+                        "option": option,
+                        "retried": retried,
                         "attempts": attempts,
                         "error_type": error_type,
                         "failed_only": failed_only,
@@ -1232,6 +1621,7 @@ class AsyncRawRolloutsClient:
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
+                        "reward_key": reward_key,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -1245,7 +1635,10 @@ class AsyncRawRolloutsClient:
         *,
         field: RolloutsGetFiltersRequestField,
         task: List[str] = SENTINEL,
-        state: RunState = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsGetFiltersRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsGetFiltersRequestRetried = SENTINEL,
         attempts: RolloutsGetFiltersRequestAttempts = SENTINEL,
         error_type: List[str] = SENTINEL,
         failed_only: RolloutsGetFiltersRequestFailedOnly = SENTINEL,
@@ -1274,6 +1667,72 @@ class AsyncRawRolloutsClient:
                     for k, v in {
                         "task": task,
                         "state": state,
+                        "outcome": outcome,
+                        "option": option,
+                        "retried": retried,
+                        "attempts": attempts,
+                        "error_type": error_type,
+                        "failed_only": failed_only,
+                        "terminal": terminal,
+                        "name": name,
+                        "q": q,
+                        "agent_name": agent_name,
+                        "agent_version": agent_version,
+                        "model_name": model_name,
+                        "model_provider": model_provider,
+                        "reasoning_effort": reasoning_effort,
+                        "source": source,
+                        "created_after": created_after,
+                        "created_before": created_before,
+                        "job_id": job_id,
+                        "job_ids": job_ids,
+                        "limit": limit,
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    async def get_options(
+        self,
+        *,
+        task: List[str] = SENTINEL,
+        state: List[RunState] = SENTINEL,
+        outcome: RolloutsGetOptionsRequestOutcome = SENTINEL,
+        option: List[str] = SENTINEL,
+        retried: RolloutsGetOptionsRequestRetried = SENTINEL,
+        attempts: RolloutsGetOptionsRequestAttempts = SENTINEL,
+        error_type: List[str] = SENTINEL,
+        failed_only: RolloutsGetOptionsRequestFailedOnly = SENTINEL,
+        terminal: RolloutsGetOptionsRequestTerminal = SENTINEL,
+        name: str = SENTINEL,
+        q: str = SENTINEL,
+        agent_name: List[str] = SENTINEL,
+        agent_version: List[str] = SENTINEL,
+        model_name: List[str] = SENTINEL,
+        model_provider: List[str] = SENTINEL,
+        reasoning_effort: List[str] = SENTINEL,
+        source: List[str] = SENTINEL,
+        created_after: str = SENTINEL,
+        created_before: str = SENTINEL,
+        job_id: str = SENTINEL,
+        job_ids: List[str] = SENTINEL,
+        limit: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[TrialOptionsResponse]:
+        data = await AsyncRolloutsClient.get_options(
+            self._client,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "task": task,
+                        "state": state,
+                        "outcome": outcome,
+                        "option": option,
+                        "retried": retried,
                         "attempts": attempts,
                         "error_type": error_type,
                         "failed_only": failed_only,

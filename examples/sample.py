@@ -17,8 +17,8 @@ response = client.jobs.list(
     source=["source"],
     created_after="created_after",
     created_before="created_before",
-    page_size="page_size",
-    page_token="page_token",
+    organization_id="5bb6973f-CD22-d84f-32A9-AAbB79F17F5c",
+    page_size="50",
     cursor="cursor",
     sort="id",
 )
