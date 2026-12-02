@@ -51,7 +51,7 @@ jobs:
       pull-requests: write
       actions: write
     env:
-      API_SPEC_URL: ${{ vars.OPENAPI_SPEC_URL || 'https://api.harborframework.com/functions/v1/api/v1/2026-09-10.preview/openapi.json' }}
+      API_SPEC_URL: ${{ vars.OPENAPI_SPEC_URL || 'https://api.harborframework.com/functions/v1/api/v1/latest/openapi.json' }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -79,39 +79,6 @@ jobs:
           for target in config["targets"]:
               target["output"]["github"]["branch"] = os.environ["SDK_BRANCH"]
           path.write_text(yaml.safe_dump(config, sort_keys=False))
-          PYCODE
-      - name: Choose the SDK version
-        id: version
-        env:
-          SDK_BRANCH: ${{ inputs.sdk_branch || 'main' }}
-          SDK_VERSION: ${{ inputs.sdk_version }}
-          BUMP: ${{ inputs.bump || 'none' }}
-        run: |
-          set -euo pipefail
-          git fetch --no-tags origin "+refs/heads/$SDK_BRANCH:refs/remotes/origin/$SDK_BRANCH"
-          git show "origin/$SDK_BRANCH:pyproject.toml" > "$RUNNER_TEMP/pyproject.toml"
-          uv run --no-project python - <<'PYCODE'
-          import os
-          import re
-          import sys
-          import tomllib
-          with open(os.path.join(os.environ["RUNNER_TEMP"], "pyproject.toml"), "rb") as file:
-              current = tomllib.load(file)["project"]["version"]
-          requested, bump = os.environ["SDK_VERSION"], os.environ["BUMP"]
-          if requested and bump != "none":
-              print("::error::Set sdk_version or bump, not both.")
-              sys.exit(1)
-          version = requested or current
-          if bump != "none":
-              major, minor, patch = map(int, current.split("."))
-              version = f"{major}.{minor + 1}.0" if bump == "minor" else f"{major}.{minor}.{patch + 1}"
-          if not re.fullmatch(r"\d+\.\d+\.\d+", version):
-              print(f"::error::The SDK version must look like 1.2.3, not {version!r}.")
-              sys.exit(1)
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              print(f"version={version}", file=output)
-              print(f"changed={str(version != current).lower()}", file=output)
-          print(f"SDK version: {current} -> {version}")
           PYCODE
       - name: Check that Replay starts from the latest generation
         env:
@@ -164,8 +131,7 @@ jobs:
       - name: Read the selected API document
         id: spec
         env:
-          # A new version needs a generation even when the API document is unchanged.
-          FORCE: ${{ inputs.force || github.event_name == 'push' || steps.version.outputs.changed == 'true' }}
+          FORCE: ${{ inputs.force || github.event_name == 'push' }}
           SPEC_REF: ${{ inputs.spec_ref }}
           SPEC_URL: ${{ inputs.spec_url }}
         run: |
@@ -188,7 +154,11 @@ jobs:
             fi
             curl --fail --silent --show-error --retry 3 "$source_url" -o "$RUNNER_TEMP/openapi.json"
           fi
-          jq -e '(.openapi | type == "string") and (.paths | type == "object" and length > 0)' "$RUNNER_TEMP/openapi.json" > /dev/null
+          jq -e '(.openapi | type == "string") and (.paths | type == "object" and length > 0) and (.info.version | type == "string")' "$RUNNER_TEMP/openapi.json" > /dev/null
+          previous_api=$(jq -r .info.version fern/openapi.json)
+          next_api=$(jq -r .info.version "$RUNNER_TEMP/openapi.json")
+          echo "api_version=$next_api" >> "$GITHUB_OUTPUT"
+          echo "previous_api_version=$previous_api" >> "$GITHUB_OUTPUT"
           jq -Sc . fern/openapi.json > "$RUNNER_TEMP/previous.canonical.json"
           jq -Sc . "$RUNNER_TEMP/openapi.json" > "$RUNNER_TEMP/next.canonical.json"
           if cmp -s "$RUNNER_TEMP/previous.canonical.json" "$RUNNER_TEMP/next.canonical.json" && [[ "$FORCE" != true ]]; then
@@ -197,19 +167,75 @@ jobs:
             jq . "$RUNNER_TEMP/openapi.json" > fern/openapi.json
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Choose the SDK version
+        id: version
+        env:
+          SDK_BRANCH: ${{ inputs.sdk_branch || 'main' }}
+          SDK_VERSION: ${{ inputs.sdk_version }}
+          BUMP: ${{ inputs.bump || 'none' }}
+          API_VERSION: ${{ steps.spec.outputs.api_version }}
+          PREVIOUS_API_VERSION: ${{ steps.spec.outputs.previous_api_version }}
+          SPEC_CHANGED: ${{ steps.spec.outputs.changed }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "+refs/heads/$SDK_BRANCH:refs/remotes/origin/$SDK_BRANCH"
+          git show "origin/$SDK_BRANCH:pyproject.toml" > "$RUNNER_TEMP/pyproject.toml"
+          uv run --no-project python - <<'PYCODE'
+          import os
+          import re
+          import sys
+          import tomllib
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "pyproject.toml"), "rb") as file:
+              current = tomllib.load(file)["project"]["version"]
+          requested, bump = os.environ["SDK_VERSION"], os.environ["BUMP"]
+          if requested and bump != "none":
+              print("::error::Set sdk_version or bump, not both.")
+              sys.exit(1)
+          version = requested or current
+          api, previous_api = os.environ["API_VERSION"], os.environ["PREVIOUS_API_VERSION"]
+          if api != previous_api and not requested and bump == "none":
+              # A new API version is a new SDK release; never ship it under a released number.
+              bump = "minor"
+              print(f"::notice::API version {previous_api} -> {api}; raising the SDK minor version.")
+          if bump != "none":
+              major, minor, patch = map(int, current.split("."))
+              version = f"{major}.{minor + 1}.0" if bump == "minor" else f"{major}.{minor}.{patch + 1}"
+          if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+              print(f"::error::The SDK version must look like 1.2.3, not {version!r}.")
+              sys.exit(1)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"version={version}", file=output)
+              generate = version != current or os.environ["SPEC_CHANGED"] == "true"
+              print(f"generate={str(generate).lower()}", file=output)
+          print(f"SDK version: {current} -> {version}")
+          PYCODE
       - name: Generate and replay through Fern's native GitHub publisher
-        if: steps.spec.outputs.changed == 'true'
+        if: steps.version.outputs.generate == 'true'
         id: fern
         env:
           FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
           SDK_VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
+          started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          pr_url=""
           if ! fern generate --target python --version "$SDK_VERSION" --force > "$RUNNER_TEMP/fern.log" 2>&1; then
-            echo "::error::Fern generation failed. Inspect the authenticated Fern build; private build logs were not uploaded."
-            exit 1
+            # The CLI stops waiting after 18 minutes, but Fern keeps the build
+            # and still opens its PR once publishing finishes.
+            if ! timed_out=$(grep -m1 -Eo 'Timed out waiting for sdk-gen-api build [0-9a-f-]+' "$RUNNER_TEMP/fern.log"); then
+              echo "::error::Fern generation failed. Inspect the authenticated Fern build; private build logs were not uploaded."
+              exit 1
+            fi
+            echo "::warning::$timed_out; waiting for Fern to open its PR."
+            for _ in $(seq 80); do
+              pr_url=$(gh pr list --author app/fern-api --state all --json url,headRefName,createdAt \
+                --jq "map(select((.headRefName | startswith(\"fern-bot/\")) and .createdAt >= \"$started\")) | .[0].url // \"\"")
+              [[ -n "$pr_url" ]] && break
+              sleep 30
+            done
+          else
+            pr_url=$(grep -Eo 'https://github.com/harbor-framework/harbor-client/pull/[0-9]+' "$RUNNER_TEMP/fern.log" | tail -1 || true)
           fi
-          pr_url=$(grep -Eo 'https://github.com/harbor-framework/harbor-client/pull/[0-9]+' "$RUNNER_TEMP/fern.log" | tail -1 || true)
           if [[ -z "$pr_url" ]]; then
             echo "::error::Fern did not return a regeneration PR; the contract snapshot has not been updated."
             exit 1
@@ -230,7 +256,7 @@ jobs:
               ;;
           esac
       - name: Attach the exact validation contract to Fern's PR
-        if: steps.spec.outputs.changed == 'true' && steps.fern.outputs.pr_url != ''
+        if: steps.version.outputs.generate == 'true' && steps.fern.outputs.pr_url != ''
         env:
           PR_URL: ${{ steps.fern.outputs.pr_url }}
           SDK_BRANCH: ${{ inputs.sdk_branch || 'main' }}

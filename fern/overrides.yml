@@ -1,3 +1,7 @@
+# Fern writes info.description into pyproject.toml. The API's text changes with
+# each API version and would conflict with the Replay patch that owns that line.
+info:
+  description: Typed synchronous and asynchronous clients for the Harbor API.
 # Avoid Fern's local HTTP status binding shadowing the query argument.
 paths:
   /v1/secrets:

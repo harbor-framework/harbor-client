@@ -286,6 +286,7 @@ async def test_concurrent_native_pagers_keep_their_own_response_metadata(monkeyp
         return httpx.Response(
             200,
             json={
+                **response_fixture("/v1/leaderboards"),
                 "items": [
                     {
                         **example(
@@ -302,7 +303,6 @@ async def test_concurrent_native_pagers_keep_their_own_response_metadata(monkeyp
                     }
                 ],
                 "next_cursor": None,
-                "prev_cursor": None,
                 "total": 11 if first else 22,
             },
         )
@@ -361,9 +361,7 @@ async def test_execution_pagers_keep_concurrent_response_metadata(
         payload = response_fixture(path)
         item = item_for(path)
         item["id"] = first_id if first else second_id
-        payload.update(
-            items=[item], total=11 if first else 22, next_cursor=None, prev_cursor=None
-        )
+        payload.update(items=[item], total=11 if first else 22, next_cursor=None)
         return httpx.Response(200, json=payload)
 
     async with async_client(transport=httpx.MockTransport(handler)) as client:
