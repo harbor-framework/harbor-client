@@ -25,7 +25,7 @@
       "sdkName": "HarborAPIClient",
       "apiName": "api",
       "organizationName": "harbor",
-      "sdkVersion": "0.3.0"
+      "sdkVersion": "0.4.0"
     },
     "api": {
       "baseUrl": "https://api.harborframework.com/functions/v1/api",
@@ -286,6 +286,8 @@
     "src/harbor_client/jobs/types/jobs_list_outcomes_response_items_item_output_tokens_one.py",
     "src/harbor_client/jobs/types/jobs_list_outcomes_response_items_item_cache_tokens.py",
     "src/harbor_client/jobs/types/jobs_list_outcomes_response_items_item_cache_tokens_one.py",
+    "src/harbor_client/jobs/types/jobs_list_outcomes_response_items_item_cache_write_tokens.py",
+    "src/harbor_client/jobs/types/jobs_list_outcomes_response_items_item_cache_write_tokens_one.py",
     "src/harbor_client/jobs/types/jobs_list_outcomes_response_items_item_cost_usd.py",
     "src/harbor_client/jobs/types/jobs_list_outcomes_response_items_item_cost_usd_one.py",
     "src/harbor_client/jobs/types/jobs_list_outcomes_response_items_item_attempt.py",
@@ -684,9 +686,9 @@
     "src/harbor_client/types/job_overview_statistics.py",
     "src/harbor_client/types/evaluation_comparison_cell.py",
     "src/harbor_client/types/leaderboards_update_request.py",
-    "src/harbor_client/types/job_task_summary.py",
     "src/harbor_client/types/evaluation_summary_row.py",
     "src/harbor_client/types/job_trial_status_item.py",
+    "src/harbor_client/types/job_task_summary.py",
     "src/harbor_client/secrets/client.py",
     "src/harbor_client/rollouts/client.py",
     "src/harbor_client/leaderboards/client.py",
