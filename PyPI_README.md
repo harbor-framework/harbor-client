@@ -8,7 +8,7 @@ Welcome to the HarborApiClient SDK documentation. This guide will help you get s
 
 ## About the API<a id="about-the-api"></a>
 
-To use this version of the API, send the `Harbor-API-Version: 2026-09-10.preview` header with every request. This is the latest version.
+Typed synchronous and asynchronous clients for the Harbor API.
 
 ## Table of Contents<a id="table-of-contents"></a>
 
