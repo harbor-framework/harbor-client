@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Harbor API",
-    "version": "2026-09-10.preview",
-    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-09-10.preview` header with every request. This is the latest version."
+    "version": "2026-12-01",
+    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-01` header with every request. This is the latest version."
   },
   "paths": {
     "/v1/organizations/{organization_id}": {
@@ -29,9 +29,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -117,9 +117,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -213,9 +213,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -370,9 +370,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -514,9 +514,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -627,9 +627,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -741,9 +741,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -874,9 +874,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -1014,9 +1014,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -1176,9 +1176,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -1285,9 +1285,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -1410,9 +1410,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -1554,9 +1554,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -1675,9 +1675,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -1812,9 +1812,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -1944,9 +1944,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -2080,9 +2080,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -2199,9 +2199,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -2296,9 +2296,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -2414,9 +2414,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -2512,9 +2512,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -2611,9 +2611,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -3002,8 +3002,10 @@
                     "-source",
                     "n_input_tokens",
                     "-n_input_tokens",
-                    "n_cached_input_tokens",
-                    "-n_cached_input_tokens",
+                    "n_cache_read_input_tokens",
+                    "-n_cache_read_input_tokens",
+                    "n_cache_write_input_tokens",
+                    "-n_cache_write_input_tokens",
                     "n_output_tokens",
                     "-n_output_tokens",
                     "cost_usd",
@@ -3041,9 +3043,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -3144,9 +3146,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -3554,8 +3556,10 @@
                     "-source",
                     "n_input_tokens",
                     "-n_input_tokens",
-                    "n_cached_input_tokens",
-                    "-n_cached_input_tokens",
+                    "n_cache_read_input_tokens",
+                    "-n_cache_read_input_tokens",
+                    "n_cache_write_input_tokens",
+                    "-n_cache_write_input_tokens",
                     "n_output_tokens",
                     "-n_output_tokens",
                     "cost_usd",
@@ -3593,9 +3597,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -3976,9 +3980,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -4344,9 +4348,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -4693,9 +4697,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -5043,9 +5047,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -5152,9 +5156,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -5271,9 +5275,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -5390,9 +5394,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -5509,9 +5513,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -5628,9 +5632,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -5757,9 +5761,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -5886,9 +5890,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -6005,9 +6009,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -6105,9 +6109,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -6174,9 +6178,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -6311,9 +6315,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -6449,9 +6453,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -6556,9 +6560,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -6670,9 +6674,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -6759,9 +6763,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -6857,9 +6861,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -6956,9 +6960,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -7053,9 +7057,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -7188,9 +7192,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -7315,9 +7319,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -7433,9 +7437,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -7569,9 +7573,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -7687,9 +7691,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -7829,9 +7833,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -7991,9 +7995,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -8163,9 +8167,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -8281,9 +8285,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -8399,9 +8403,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -8693,9 +8697,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -8964,9 +8968,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -9164,6 +9168,7 @@
                 "input_tokens",
                 "output_tokens",
                 "cache_tokens",
+                "cache_write_tokens",
                 "cost_usd"
               ]
             },
@@ -9188,9 +9193,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -9293,9 +9298,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -9535,9 +9540,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -9680,6 +9685,24 @@
                             ]
                           },
                           "cache_tokens": {
+                            "anyOf": [
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "Infinity",
+                                  "-Infinity",
+                                  "NaN"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "cache_write_tokens": {
                             "anyOf": [
                               {
                                 "type": "number"
@@ -9880,6 +9903,7 @@
                           "input_tokens",
                           "output_tokens",
                           "cache_tokens",
+                          "cache_write_tokens",
                           "cost_usd",
                           "error_type",
                           "started_at",
@@ -10283,9 +10307,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -10389,9 +10413,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -10488,9 +10512,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -10585,9 +10609,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -10878,9 +10902,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -10977,9 +11001,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -11130,9 +11154,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -11271,9 +11295,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -11374,9 +11398,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -11603,9 +11627,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -11773,9 +11797,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -11885,9 +11909,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -12069,9 +12093,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -12257,9 +12281,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -12492,9 +12516,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -12630,9 +12654,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -12767,9 +12791,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -12856,9 +12880,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -12984,9 +13008,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-09-10.preview"
+                "2026-12-01"
               ],
-              "default": "2026-09-10.preview"
+              "default": "2026-12-01"
             }
           }
         ],
@@ -14090,7 +14114,8 @@
               {
                 "type": "integer",
                 "minimum": 0,
-                "maximum": 2147483647
+                "maximum": 2147483647,
+                "description": "All input tokens: uncached input plus cache reads and cache writes."
               },
               {
                 "type": "null"
@@ -14109,12 +14134,26 @@
               }
             ]
           },
-          "n_cache_tokens": {
+          "n_cache_read_input_tokens": {
             "anyOf": [
               {
                 "type": "integer",
                 "minimum": 0,
-                "maximum": 2147483647
+                "maximum": 2147483647,
+                "description": "Input tokens read from the prompt cache, included in n_input_tokens. null means not reported; 0 means the client reported zero. Omitting the field is the same as null."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "n_cache_write_input_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647,
+                "description": "Input tokens written to the prompt cache, included in n_input_tokens. null means not reported; 0 means the client reported zero. Omitting the field is the same as null. Stored as reported, without cross-field checks."
               },
               {
                 "type": "null"
@@ -17631,6 +17670,24 @@
               }
             ]
           },
+          "cache_write_tokens": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "Infinity",
+                  "-Infinity",
+                  "NaN"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "cost_usd": {
             "anyOf": [
               {
@@ -17905,6 +17962,7 @@
           "input_tokens",
           "output_tokens",
           "cache_tokens",
+          "cache_write_tokens",
           "cost_usd",
           "providers",
           "models",
@@ -18993,6 +19051,25 @@
               }
             ]
           },
+          "cache_write_tokens": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "Infinity",
+                  "-Infinity",
+                  "NaN"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Cache-write input tokens, a subset of input_tokens. null means not reported; 0 means reported zero."
+          },
           "cost_usd": {
             "anyOf": [
               {
@@ -19067,6 +19144,7 @@
           "input_tokens",
           "output_tokens",
           "cache_tokens",
+          "cache_write_tokens",
           "cost_usd",
           "n_trials",
           "n_completed",
@@ -19351,8 +19429,25 @@
           "n_input_tokens": {
             "$ref": "#/components/schemas/SumAggregate"
           },
-          "n_cached_input_tokens": {
-            "$ref": "#/components/schemas/SumAggregate"
+          "n_cache_read_input_tokens": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SumAggregate"
+              },
+              {
+                "description": "Cache reads summed over the trials that reported them; count is how many did. sum is null and count is 0 when no trial reported cache reads; a reported 0 counts."
+              }
+            ]
+          },
+          "n_cache_write_input_tokens": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SumAggregate"
+              },
+              {
+                "description": "Cache writes summed over the trials that reported them; count is how many did. sum is null and count is 0 when no trial reported cache writes; a reported 0 counts."
+              }
+            ]
           },
           "n_output_tokens": {
             "$ref": "#/components/schemas/SumAggregate"
@@ -19363,7 +19458,8 @@
         },
         "required": [
           "n_input_tokens",
-          "n_cached_input_tokens",
+          "n_cache_read_input_tokens",
+          "n_cache_write_input_tokens",
           "n_output_tokens",
           "cost_usd"
         ],
@@ -21669,12 +21765,25 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "All input tokens: uncached input plus cache reads and cache writes."
           },
-          "n_cached_input_tokens": {
+          "n_cache_read_input_tokens": {
             "anyOf": [
               {
                 "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Input tokens read from the prompt cache, included in n_input_tokens. null means the client did not report cache reads; 0 means it reported zero."
+          },
+          "n_cache_write_input_tokens": {
+            "anyOf": [
+              {
+                "type": "number",
+                "description": "Input tokens written to the prompt cache, included in n_input_tokens. null means the client did not report cache writes; 0 means it reported zero."
               },
               {
                 "type": "null"
@@ -21704,7 +21813,8 @@
         },
         "required": [
           "n_input_tokens",
-          "n_cached_input_tokens",
+          "n_cache_read_input_tokens",
+          "n_cache_write_input_tokens",
           "n_output_tokens",
           "cost_usd"
         ],
