@@ -12,8 +12,8 @@ build-backend = "setuptools.build_meta"
 name = "harbor-framework-client"
 version = "0.3.0"
 description = """Typed synchronous and asynchronous clients for the Harbor API."""
-readme = "PyPI_README.md"
-requires-python = ">=3.9"
+readme = "README.md"
+requires-python = ">=3.12"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
