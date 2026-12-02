@@ -166,14 +166,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 6.17.0
-current_generation: 90e944ce79641fb34893dad94812765930c493e5
+  - commit_sha: de25d5af836e414f4ca4967f04856b83b9f2cb99
+    tree_hash: 8b13c5447d7185323779537030e0dbc4ea65495b
+    timestamp: 2026-12-02T00:24:58.119Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 6.17.0
+current_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
 patches:
   - id: patch-dfc12c0a
-    content_hash: sha256:51f7a02b5f2296022f937429990f1a70f20f82ce70b6b0a0dc6adeced6f31bf8
+    content_hash: sha256:99dad30eb77dc7285281778903b66722705d2a322343571a8c9215ac12227d20
     original_commit: dfc12c0a7350b8f9b13312b9009ba99c34d071a0
     original_message: Preserve SDK contract fixes and standalone package checks
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - pyproject.toml
       - src/harbor_client/api_keys/client.py
@@ -193,6 +199,41 @@ patches:
       - src/harbor_client/types/utils/base_model.py
       - src/harbor_client/types/utils/cast_models.py
     patch_content: |
+      diff --git a/pyproject.toml b/pyproject.toml
+      index 7670bfd..2d9940c 100644
+      --- a/pyproject.toml
+      +++ b/pyproject.toml
+      @@ -1,3 +1,9 @@
+      +[project.optional-dependencies]
+      +tus = ["tuspy>=1.1.0,<2"]
+      +
+      +[tool.setuptools.package-data]
+      +harbor_client = ["py.typed", "_openapi.json.gz", "**/*.pyi"]
+      +
+       [build-system]
+       requires = ["setuptools>=61.0"]
+       build-backend = "setuptools.build_meta"
+      @@ -6,8 +12,8 @@ build-backend = "setuptools.build_meta"
+       name = "harbor-framework-client"
+       version = "0.4.0"
+       description = """Typed synchronous and asynchronous clients for the Harbor API."""
+      -readme = "PyPI_README.md"
+      -requires-python = ">=3.9"
+      +readme = "README.md"
+      +requires-python = ">=3.12"
+       classifiers = [
+           "Development Status :: 3 - Alpha",
+           "Intended Audience :: Developers",
+      @@ -22,7 +28,8 @@ classifiers = [
+       dependencies = [
+           "requests>=2.31.0",
+           "pydantic>=2.14.0,<3",
+      -    "httpx>=0.21.2"
+      +    "httpx>=0.27.0",
+      +    "jsonschema>=4.23.0"
+       ]
+       
+       [project.urls]
       diff --git a/src/harbor_client/api_keys/client.py b/src/harbor_client/api_keys/client.py
       index 693c3c6..862181e 100644
       --- a/src/harbor_client/api_keys/client.py
@@ -251,7 +292,7 @@ patches:
            additional_headers: typing.Dict[str, typing.Any]
            additional_query_parameters: typing.Dict[str, typing.Any]
       diff --git a/src/harbor_client/jobs/client.py b/src/harbor_client/jobs/client.py
-      index 355e651..3279297 100644
+      index 355e651..e75aef7 100644
       --- a/src/harbor_client/jobs/client.py
       +++ b/src/harbor_client/jobs/client.py
       @@ -1195,6 +1195,7 @@ class JobsClient(BaseService):
@@ -290,7 +331,17 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -2582,7 +2578,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -1698,9 +1694,6 @@ class JobsClient(BaseService):
+                       )
+                       current_page = parsed_response.items
+       
+      -                if not current_page:
+      -                    break
+      -
+                       yield current_page
+       
+                       next_cursor = parsed_response.next_cursor
+      @@ -2582,7 +2575,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -303,7 +354,20 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2672,7 +2672,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2672,7 +2669,11 @@ class AsyncJobsClient(JobsClient):
+               )
+       
+               async def _paginate():
+      -            for page in sync_pager.iter_pages():
+      +            pages = iter(sync_pager.iter_pages())
+      +            while True:
+      +                page = await to_async(next)(pages, None)
+      +                if page is None:
+      +                    break
+                       yield page
+       
+               return AsyncPager(_paginate(), lambda: sync_pager.last_response)
+      @@ -2748,7 +2749,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -414,7 +478,7 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/net/transport/serializer.py b/src/harbor_client/net/transport/serializer.py
-      index 2e78b95..acd62c2 100644
+      index e7206bb..d2521bd 100644
       --- a/src/harbor_client/net/transport/serializer.py
       +++ b/src/harbor_client/net/transport/serializer.py
       @@ -481,7 +481,7 @@ class Serializer:
@@ -697,10 +761,10 @@ patches:
        
        JobCancellationSummaryRunningCountOne = typing.Union[
       diff --git a/src/harbor_client/types/job_overview.py b/src/harbor_client/types/job_overview.py
-      index 75cafc8..99bdb59 100644
+      index b008e4c..81183ca 100644
       --- a/src/harbor_client/types/job_overview.py
       +++ b/src/harbor_client/types/job_overview.py
-      @@ -126,8 +126,8 @@ class JobOverview(BaseModel):
+      @@ -129,8 +129,8 @@ class JobOverview(BaseModel):
            finished_at: Optional[str]
            visibility: Optional[JobOverviewVisibility]
            created_by: Optional[str]
@@ -766,41 +830,6 @@ patches:
                    # Pydantic models: use model_validate() for each item. Validated one at a time so the
                    # failing element's index reaches the error message.
                    if hasattr(element_type, "model_validate"):
-      diff --git a/pyproject.toml b/pyproject.toml
-      index 483b034..f404966 100644
-      --- a/pyproject.toml
-      +++ b/pyproject.toml
-      @@ -1,3 +1,9 @@
-      +[project.optional-dependencies]
-      +tus = ["tuspy>=1.1.0,<2"]
-      +
-      +[tool.setuptools.package-data]
-      +harbor_client = ["py.typed", "_openapi.json.gz", "**/*.pyi"]
-      +
-       [build-system]
-       requires = ["setuptools>=61.0"]
-       build-backend = "setuptools.build_meta"
-      @@ -6,8 +12,8 @@ build-backend = "setuptools.build_meta"
-       name = "harbor-framework-client"
-       version = "0.3.0"
-       description = """Typed synchronous and asynchronous clients for the Harbor API."""
-      -readme = "PyPI_README.md"
-      -requires-python = ">=3.9"
-      +readme = "README.md"
-      +requires-python = ">=3.12"
-       classifiers = [
-           "Development Status :: 3 - Alpha",
-           "Intended Audience :: Developers",
-      @@ -22,7 +28,8 @@ classifiers = [
-       dependencies = [
-           "requests>=2.31.0",
-           "pydantic>=2.14.0,<3",
-      -    "httpx>=0.21.2"
-      +    "httpx>=0.27.0",
-      +    "jsonschema>=4.23.0"
-       ]
-       
-       [project.urls]
     theirs_snapshot:
       pyproject.toml: |
         [project.optional-dependencies]
@@ -815,7 +844,7 @@ patches:
 
         [project]
         name = "harbor-framework-client"
-        version = "0.3.0"
+        version = "0.4.0"
         description = """Typed synchronous and asynchronous clients for the Harbor API."""
         readme = "README.md"
         requires-python = ">=3.12"
@@ -6008,14 +6037,14 @@ patches:
                 self.errors: dict[int, ApiError] = {}
                 self.config: Optional["SdkConfig"] = config
 
-                self.headers["User-Agent"] = "harbor-framework-client/0.3.0"
+                self.headers["User-Agent"] = "harbor-framework-client/0.4.0"
                 self.headers["X-Fern-Language"] = "Python"
                 self.headers["X-Fern-Runtime"] = f"python/{platform.python_version()}"
                 self.headers["X-Fern-Platform"] = (
                     f"{platform.system().lower()}/{platform.release()}"
                 )
                 self.headers["X-Fern-SDK-Name"] = "harbor-framework-client"
-                self.headers["X-Fern-SDK-Version"] = "0.3.0"
+                self.headers["X-Fern-SDK-Version"] = "0.4.0"
 
                 # Apply default headers, FIRST contributor of a header name winning (FSDK-1671).
                 #
@@ -12861,6 +12890,8 @@ patches:
             :type output_tokens: JobOverviewOutputTokens
             :param cache_tokens: cache_tokens
             :type cache_tokens: JobOverviewCacheTokens
+            :param cache_write_tokens: cache_write_tokens
+            :type cache_write_tokens: JobOverviewCacheWriteTokens
             :param cost_usd: cost_usd
             :type cost_usd: JobOverviewCostUsd
             :param providers: providers
@@ -12930,6 +12961,7 @@ patches:
             input_tokens: Optional[JobOverviewInputTokens]
             output_tokens: Optional[JobOverviewOutputTokens]
             cache_tokens: Optional[JobOverviewCacheTokens]
+            cache_write_tokens: Optional[JobOverviewCacheWriteTokens]
             cost_usd: Optional[JobOverviewCostUsd]
             providers: List[str]
             models: List[str]
@@ -13108,6 +13140,21 @@ patches:
         from pydantic import TypeAdapter
 
         JobOverviewCacheTokens_adapter = TypeAdapter(JobOverviewCacheTokens)
+
+
+        JobOverviewCacheWriteTokensOne = typing.Union[
+            typing.Literal["Infinity", "-Infinity", "NaN"], typing.Any
+        ]
+
+
+        # Union type for JobOverviewCacheWriteTokens
+        # Pydantic will attempt to validate against each type in order
+        JobOverviewCacheWriteTokens = Union[float, str]
+        # TypeAdapter for runtime validation of JobOverviewCacheWriteTokens
+        # This allows validation of Union types which are not directly instantiable
+        from pydantic import TypeAdapter
+
+        JobOverviewCacheWriteTokens_adapter = TypeAdapter(JobOverviewCacheWriteTokens)
 
 
         JobOverviewCostUsdOne = typing.Union[
@@ -13885,7 +13932,7 @@ patches:
     original_commit: 54e30fcc2e70a5a25ca8ce220dff7fec9d3ac537
     original_message: Align typed execution controls and rollout cursor behavior
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/types/jobs_submit_response.py
@@ -15959,7 +16006,7 @@ patches:
     original_commit: 7c950c27c3f8157028cedf5326ca844a31a54e66
     original_message: Preserve nullable reward-map entries in execution responses
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/types/trial_detail.py
       - src/harbor_client/types/trial_summary.py
@@ -16202,7 +16249,7 @@ patches:
     original_commit: 081259ba6a8b25cae8c12b2fec964f9eaacab618
     original_message: Preserve nullable RewardValue exports and package typing marker
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/types/reward_value.py
     patch_content: |
@@ -16226,7 +16273,7 @@ patches:
     original_commit: bcfdf29264deb0ec4b0f35fdda0a397f93913e94
     original_message: Keep native service ordering and limit Replay edits to pager fixes
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/jobs/client.py
       - src/harbor_client/rollouts/client.py
@@ -23900,7 +23947,7 @@ patches:
     original_commit: d332059a9eac2c02fb2fc3b50005cdea1c8b04ad
     original_message: Use one checked public client over Fern generated bases
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/base_client.py
     patch_content: |
@@ -24985,7 +25032,7 @@ patches:
     original_commit: aff4821ec02f05f786650e9cb1c1594b8cb29cb0
     original_message: Preserve public exports and verify both client entry paths
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/__init__.py
       - src/harbor_client/environment.py
@@ -25132,7 +25179,7 @@ patches:
     original_commit: 0aef99d6d3a1dfae76a69853bea5de3c5c30b72b
     original_message: Keep response headers out of ApiError strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/net/transport/api_error.py
     patch_content: |
@@ -25277,7 +25324,7 @@ patches:
     original_commit: 554b6f7e83a0b97433dd5adf9e834ba71bd37e4a
     original_message: Keep credentials out of Request and Response strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/net/transport/request.py
       - src/harbor_client/net/transport/response.py
@@ -25965,7 +26012,7 @@ patches:
     original_commit: a8e5d1c2ba71ee2b477ffd7ff0568a31840cb2ac
     original_message: Show problem detail in typed API error strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/types/utils/base_error.py
     patch_content: |
@@ -26127,7 +26174,7 @@ patches:
     original_commit: e990fe29ca45dcbbbb59479ddefefb19b175fe4a
     original_message: Keep paging past empty batches on the new memberships and tags pagers
     original_author: Amp <amp@ampcode.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -28938,7 +28985,7 @@ patches:
     original_commit: 6455e14b954f8d3650a761ecb1534d8f42e55c44
     original_message: Restore the memberships and tags pager fixes Replay dropped
     original_author: Amp <amp@ampcode.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -31749,7 +31796,7 @@ patches:
     original_commit: eb035e11c4b376748ccd2a10e5f2d3efb2506ec8
     original_message: Fix the new registry-credentials pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/secrets/client.py
     patch_content: |
@@ -33191,7 +33238,7 @@ patches:
     original_commit: 1347619e6ff1701dddd7b8bb6766cc1044fa5a06
     original_message: Fix the new job-outcomes pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 90e944ce79641fb34893dad94812765930c493e5
+    base_generation: de25d5af836e414f4ca4967f04856b83b9f2cb99
     files:
       - src/harbor_client/jobs/client.py
     patch_content: |
@@ -36560,6 +36607,7 @@ patches:
                     self._client, job_ids=job_ids, request_options=request_options
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
+    user_owned: true
 dismissals:
   - patch_id: patch-1ca0ca5e
     original_commit: 1ca0ca5efc2d21a821fc189acd0fad4c40c5d374
