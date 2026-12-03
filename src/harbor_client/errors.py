@@ -90,6 +90,18 @@ class InternalServerError(ApiError):
         )
 
 
+class BadGatewayError(ApiError):
+    """Raised on HTTP 502 responses."""
+
+    def __init__(self, body: Any = None, headers: Optional[Dict[str, str]] = None):
+        super().__init__(
+            status=502,
+            status_code=502,
+            headers=headers,
+            body=body,
+        )
+
+
 class ServiceUnavailableError(ApiError):
     """Raised on HTTP 503 responses."""
 
@@ -97,6 +109,18 @@ class ServiceUnavailableError(ApiError):
         super().__init__(
             status=503,
             status_code=503,
+            headers=headers,
+            body=body,
+        )
+
+
+class GatewayTimeoutError(ApiError):
+    """Raised on HTTP 504 responses."""
+
+    def __init__(self, body: Any = None, headers: Optional[Dict[str, str]] = None):
+        super().__init__(
+            status=504,
+            status_code=504,
             headers=headers,
             body=body,
         )
@@ -110,7 +134,9 @@ _STATUS_TO_ERROR: Dict[int, Type[ApiError]] = {
     409: ConflictError,
     429: TooManyRequestsError,
     500: InternalServerError,
+    502: BadGatewayError,
     503: ServiceUnavailableError,
+    504: GatewayTimeoutError,
 }
 
 

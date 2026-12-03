@@ -1,20 +1,19 @@
 import warnings
 import requests
 import logging
-import asyncio
 from typing import Any, Callable, Dict, Optional, TYPE_CHECKING, Union
-from .net.environment import HarborAPIClientEnvironment
+from .net.environment import HarborApiClientEnvironment
 from .services.utils.base_service import BaseService
 from .net.sdk_config import SdkConfig, RetryConfig
 from typing import Awaitable
 
 if TYPE_CHECKING:
-    from .transfers import AsyncStorageTransfers, StorageTransfers
     from .organizations.client import OrganizationsClient, AsyncOrganizationsClient
     from .packages.client import PackagesClient, AsyncPackagesClient
     from .jobs.client import JobsClient, AsyncJobsClient
     from .trials.client import TrialsClient, AsyncTrialsClient
     from .rollouts.client import RolloutsClient, AsyncRolloutsClient
+    from .collections.client import CollectionsClient, AsyncCollectionsClient
     from .account.client import AccountClient, AsyncAccountClient
     from .api_keys.client import ApiKeysClient, AsyncApiKeysClient
     from .agents.client import AgentsClient, AsyncAgentsClient
@@ -36,8 +35,8 @@ class BaseHarborAPIClient(BaseService):
         *,
         token: Optional[Union[str, Callable[[], str]]] = None,
         harbor_api_version: str,
-        base_url: Union[HarborAPIClientEnvironment, str, None] = None,
-        environment: Optional[HarborAPIClientEnvironment] = None,
+        base_url: Union[HarborApiClientEnvironment, str, None] = None,
+        environment: Optional[HarborApiClientEnvironment] = None,
         headers: Optional[Dict[str, str]] = None,
         timeout: Optional[float] = None,
         timeout_ms: Optional[int] = None,
@@ -54,7 +53,7 @@ class BaseHarborAPIClient(BaseService):
             base_url = environment
         _resolved_url = (
             base_url.value
-            if isinstance(base_url, HarborAPIClientEnvironment)
+            if isinstance(base_url, HarborApiClientEnvironment)
             else base_url
         )
         super().__init__(
@@ -68,6 +67,7 @@ class BaseHarborAPIClient(BaseService):
         self._jobs: Any = None
         self._trials: Any = None
         self._rollouts: Any = None
+        self._collections: Any = None
         self._account: Any = None
         self._api_keys: Any = None
         self._agents: Any = None
@@ -119,33 +119,7 @@ class BaseHarborAPIClient(BaseService):
                 }
             )
 
-        self._owned_http_client: Optional[requests.Session] = None
-        if http_client is None and httpx_client is None:
-            self._owned_http_client = requests.Session()
-            self.set_http_client(self._owned_http_client)
-
-    def close(self) -> None:
-        """Release this client's default pool; supplied transports remain caller-owned."""
-        owned, self._owned_http_client = self._owned_http_client, None
-        if owned is not None:
-            owned.close()
-
-    def __enter__(self) -> "BaseHarborAPIClient":
-        return self
-
-    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
-        self.close()
-
-    @property
-    def transfers(self) -> "StorageTransfers":
-        """Run signed upload, download, and copy workflows."""
-        from .transfers import StorageTransfers
-
-        if not hasattr(self, "_storage_transfers"):
-            self._storage_transfers = StorageTransfers(self)
-        return self._storage_transfers
-
-    def set_base_url(self, base_url: Union[HarborAPIClientEnvironment, str]):
+    def set_base_url(self, base_url: Union[HarborApiClientEnvironment, str]):
         """
         Sets the base URL for the whole SDK, including every resource client already built.
 
@@ -155,7 +129,7 @@ class BaseHarborAPIClient(BaseService):
         sending that child's requests to the previous server, silently and with no error. Each
         child forwards to its own sub-resources in turn.
 
-        :param base_url: The base URL to be set, as a string or an HarborAPIClientEnvironment enum member.
+        :param base_url: The base URL to be set, as a string or an HarborApiClientEnvironment enum member.
         :return: The SDK instance.
         """
         super().set_base_url(base_url)
@@ -169,6 +143,8 @@ class BaseHarborAPIClient(BaseService):
             self._trials.set_base_url(base_url)
         if self._rollouts is not None:
             self._rollouts.set_base_url(base_url)
+        if self._collections is not None:
+            self._collections.set_base_url(base_url)
         if self._account is not None:
             self._account.set_base_url(base_url)
         if self._api_keys is not None:
@@ -212,6 +188,8 @@ class BaseHarborAPIClient(BaseService):
             self._trials.set_config(config)
         if self._rollouts is not None:
             self._rollouts.set_config(config)
+        if self._collections is not None:
+            self._collections.set_config(config)
         if self._account is not None:
             self._account.set_config(config)
         if self._api_keys is not None:
@@ -249,6 +227,8 @@ class BaseHarborAPIClient(BaseService):
             self._trials.set_timeout(timeout)
         if self._rollouts is not None:
             self._rollouts.set_timeout(timeout)
+        if self._collections is not None:
+            self._collections.set_timeout(timeout)
         if self._account is not None:
             self._account.set_timeout(timeout)
         if self._api_keys is not None:
@@ -288,6 +268,8 @@ class BaseHarborAPIClient(BaseService):
             self._trials.set_http_client(http_client)
         if self._rollouts is not None:
             self._rollouts.set_http_client(http_client)
+        if self._collections is not None:
+            self._collections.set_http_client(http_client)
         if self._account is not None:
             self._account.set_http_client(http_client)
         if self._api_keys is not None:
@@ -322,6 +304,8 @@ class BaseHarborAPIClient(BaseService):
             self._trials.set_follow_redirects(follow_redirects)
         if self._rollouts is not None:
             self._rollouts.set_follow_redirects(follow_redirects)
+        if self._collections is not None:
+            self._collections.set_follow_redirects(follow_redirects)
         if self._account is not None:
             self._account.set_follow_redirects(follow_redirects)
         if self._api_keys is not None:
@@ -357,6 +341,8 @@ class BaseHarborAPIClient(BaseService):
             self._trials.set_logging(logger)
         if self._rollouts is not None:
             self._rollouts.set_logging(logger)
+        if self._collections is not None:
+            self._collections.set_logging(logger)
         if self._account is not None:
             self._account.set_logging(logger)
         if self._api_keys is not None:
@@ -395,6 +381,8 @@ class BaseHarborAPIClient(BaseService):
             self._trials.set_access_token(access_token)
         if self._rollouts is not None:
             self._rollouts.set_access_token(access_token)
+        if self._collections is not None:
+            self._collections.set_access_token(access_token)
         if self._account is not None:
             self._account.set_access_token(access_token)
         if self._api_keys is not None:
@@ -499,6 +487,24 @@ class BaseHarborAPIClient(BaseService):
             _child._update_request_handler()
             self._rollouts = _child
         return self._rollouts
+
+    @property
+    def collections(self) -> "CollectionsClient":
+        """Lazily construct and return the collections resource client."""
+        if self._collections is None:
+            from .collections.client import CollectionsClient
+
+            _child = CollectionsClient(base_url=self.base_url)
+            _child._default_headers = self._default_headers.copy()
+            _child._global_headers = self._global_headers
+            _child._timeout = self._timeout
+            _child._http_client = self._http_client
+            _child._follow_redirects = self._follow_redirects
+            _child._logger = self._logger
+            _child._service_config = self._service_config
+            _child._update_request_handler()
+            self._collections = _child
+        return self._collections
 
     @property
     def account(self) -> "AccountClient":
@@ -609,16 +615,16 @@ class BaseHarborAPIClient(BaseService):
         return self._storage
 
     @property
-    def with_raw_response(self) -> "RawHarborAPIClient":
+    def with_raw_response(self) -> "RawBaseHarborAPIClient":
         """
         Returns a raw-response client whose methods mirror this client's ROOT endpoints but return
         ``HttpResponse[T]`` (parsed body plus the raw status code and headers) instead of the bare
         deserialized body. Resource clients expose their own `with_raw_response`.
         """
-        return RawHarborAPIClient(self)
+        return RawBaseHarborAPIClient(self)
 
 
-class RawHarborAPIClient:
+class RawBaseHarborAPIClient:
     """
     Raw-response client for BaseHarborAPIClient's root endpoints.
 
@@ -643,8 +649,8 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
         *,
         token: Optional[Union[str, Callable[[], str]]] = None,
         harbor_api_version: str,
-        base_url: Union[HarborAPIClientEnvironment, str, None] = None,
-        environment: Optional[HarborAPIClientEnvironment] = None,
+        base_url: Union[HarborApiClientEnvironment, str, None] = None,
+        environment: Optional[HarborApiClientEnvironment] = None,
         headers: Optional[Dict[str, str]] = None,
         timeout: Optional[float] = None,
         timeout_ms: Optional[int] = None,
@@ -676,25 +682,6 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
             stream_reconnection_enabled=stream_reconnection_enabled,
             max_stream_reconnection_attempts=max_stream_reconnection_attempts,
         )
-
-    async def aclose(self) -> None:
-        """Release the default pool used by Fern's native asynchronous wrappers."""
-        await asyncio.to_thread(self.close)
-
-    async def __aenter__(self) -> "AsyncBaseHarborAPIClient":
-        return self
-
-    async def __aexit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
-        await self.aclose()
-
-    @property
-    def transfers(self) -> "AsyncStorageTransfers":
-        """Run signed upload, download, and copy workflows asynchronously."""
-        from .transfers import AsyncStorageTransfers
-
-        if not hasattr(self, "_async_storage_transfers"):
-            self._async_storage_transfers = AsyncStorageTransfers(self)
-        return self._async_storage_transfers
 
     @property
     def organizations(self) -> "AsyncOrganizationsClient":
@@ -785,6 +772,24 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
             _child._update_request_handler()
             self._rollouts = _child
         return self._rollouts
+
+    @property
+    def collections(self) -> "AsyncCollectionsClient":
+        """Lazily construct and return the async collections resource client."""
+        if self._collections is None:
+            from .collections.client import AsyncCollectionsClient
+
+            _child = AsyncCollectionsClient(base_url=self.base_url)
+            _child._default_headers = self._default_headers.copy()
+            _child._global_headers = self._global_headers
+            _child._timeout = self._timeout
+            _child._http_client = self._http_client
+            _child._follow_redirects = self._follow_redirects
+            _child._logger = self._logger
+            _child._service_config = self._service_config
+            _child._update_request_handler()
+            self._collections = _child
+        return self._collections
 
     @property
     def account(self) -> "AsyncAccountClient":
@@ -895,15 +900,15 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
         return self._storage
 
     @property
-    def with_raw_response(self) -> "AsyncRawHarborAPIClient":  # type: ignore[override]
+    def with_raw_response(self) -> "AsyncRawBaseHarborAPIClient":  # type: ignore[override]
         """
         Returns an async raw-response client whose methods mirror this client's ROOT endpoints but
         return ``HttpResponse[T]`` (parsed body plus the raw status code and headers).
         """
-        return AsyncRawHarborAPIClient(self)
+        return AsyncRawBaseHarborAPIClient(self)
 
 
-class AsyncRawHarborAPIClient:
+class AsyncRawBaseHarborAPIClient:
     """
     Async raw-response client for AsyncBaseHarborAPIClient's root endpoints.
     """

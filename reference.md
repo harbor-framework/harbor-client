@@ -700,6 +700,163 @@ Retry this physical rollout. Reusing the same Idempotency-Key does not reapply t
 - `rollout_id` (required)
 - `idempotency_key` (required)
 
+## CollectionsClient
+
+### `client.collections.list`
+
+`GET /v1/collections`
+
+**Parameters:**
+
+- `page_size`
+- `cursor`
+- `organization_id`
+- `search`
+- `sort_by`
+- `sort_order`
+
+### `client.collections.create`
+
+`POST /v1/collections`
+
+### `client.collections.list_trials`
+
+`GET /v1/collections/{collection_id}/trials`
+
+**Parameters:**
+
+- `collection_id` (required)
+- `page_size`
+- `cursor`
+- `search`
+- `statuses`
+- `sort_by`
+- `sort_order`
+- `scoring`
+
+### `client.collections.update_trials`
+
+`PATCH /v1/collections/{collection_id}/trials`
+
+**Parameters:**
+
+- `collection_id` (required)
+
+### `client.collections.get`
+
+`GET /v1/collections/{collection_id}`
+
+**Parameters:**
+
+- `collection_id` (required)
+
+### `client.collections.update`
+
+`PATCH /v1/collections/{collection_id}`
+
+**Parameters:**
+
+- `collection_id` (required)
+
+### `client.collections.delete`
+
+`DELETE /v1/collections/{collection_id}`
+
+**Parameters:**
+
+- `collection_id` (required)
+
+### `client.collections.unfollow`
+
+`POST /v1/collections/{collection_id}/following/remove`
+
+**Parameters:**
+
+- `collection_id` (required)
+
+### `client.collections.share`
+
+`PUT /v1/collections/{collection_id}/shares`
+
+**Parameters:**
+
+- `collection_id` (required)
+
+### `client.collections.get_access`
+
+`GET /v1/collections/{collection_id}/access`
+
+**Parameters:**
+
+- `collection_id` (required)
+
+### `client.collections.update_access`
+
+`PATCH /v1/collections/{collection_id}/access`
+
+**Parameters:**
+
+- `collection_id` (required)
+
+### `client.collections.list_following`
+
+`GET /v1/collections/{collection_id}/following`
+
+**Parameters:**
+
+- `collection_id` (required)
+- `page_size`
+- `cursor`
+- `search`
+
+### `client.collections.get_overview`
+
+`GET /v1/collections/{collection_id}/overview`
+
+**Parameters:**
+
+- `collection_id` (required)
+- `group_by`
+- `scoring`
+
+### `client.collections.get_summary`
+
+`GET /v1/collections/{collection_id}/summary`
+
+**Parameters:**
+
+- `collection_id` (required)
+- `scoring`
+
+### `client.collections.list_manifest_entries`
+
+`GET /v1/collections/{collection_id}/manifest`
+
+**Parameters:**
+
+- `collection_id` (required)
+- `page_size`
+- `cursor`
+
+### `client.collections.list_outcomes`
+
+`GET /v1/collections/{collection_id}/outcomes`
+
+The Outcomes grid over a collection, with the same selection, cursor paging and response as jobs.listOutcomes. A numbered page is accepted on the HTTP request and cannot be combined with cursor; omit it when following next_cursor. Each logical trial contributes its newest member the caller can read (the summary's scoring=latest): attempt is 1 and n_attempts counts the caller's readable members of that trial. Fixed collections contribute their chosen attempts; live collections every eligible attempt of a followed trial. Members the caller cannot read contribute nothing; the collection summary reports how many are hidden. Not found when the collection is missing or not visible to the caller. The database read has an eight-second execution budget.
+
+**Parameters:**
+
+- `collection_id` (required)
+- `page_size`
+- `cursor`
+- `row_groups`
+- `metric`
+- `reward`
+- `legend`
+- `values`
+- `min`
+- `max`
+
 ## AccountClient
 
 ### `client.account.get`
