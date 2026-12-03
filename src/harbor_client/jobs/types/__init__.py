@@ -1,4 +1,5 @@
 from .update_job_sharing_request_visibility import UpdateJobSharingRequestVisibility
+from .jobs_get_request_attempts import JobsGetRequestAttempts
 from .submit_job_request_config import SubmitJobRequestConfig
 from .submit_job_request_regrade import SubmitJobRequestRegrade
 from .submit_job_request_config_credential_mode import (
@@ -176,6 +177,7 @@ from .jobs_get_overview_request_force_combined import (
 
 __all__ = [
     "UpdateJobSharingRequestVisibility",
+    "JobsGetRequestAttempts",
     "SubmitJobRequestConfig",
     "SubmitJobRequestRegrade",
     "SubmitJobRequestConfigCredentialMode",

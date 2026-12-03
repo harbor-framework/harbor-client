@@ -237,6 +237,7 @@ class RolloutsClient(BaseService):
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: RolloutsListRequestSort = SENTINEL,
@@ -287,6 +288,8 @@ class RolloutsClient(BaseService):
         :type job_id: str, optional
         :param job_ids: job_ids, defaults to None
         :type job_ids: List[str], optional
+        :param collection_ids: collection_ids, defaults to None
+        :type collection_ids: List[str], optional
         :param page_size: page_size, defaults to None
         :type page_size: str, optional
         :param cursor: cursor, defaults to None
@@ -301,7 +304,6 @@ class RolloutsClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[TrialSummary]
         """
-        self = self._for_one_call()
 
         Validator(str).is_array().is_optional().validate(task, "task")
         Validator(RunState).is_array().is_optional().validate(state, "state")
@@ -334,6 +336,9 @@ class RolloutsClient(BaseService):
         Validator(str).is_optional().validate(created_before, "created_before")
         Validator(str).is_optional().validate(job_id, "job_id")
         Validator(str).is_array().is_optional().validate(job_ids, "job_ids")
+        Validator(str).is_array().is_optional().validate(
+            collection_ids, "collection_ids"
+        )
         Validator(str).is_optional().validate(page_size, "page_size")
         Validator(str).is_optional().validate(cursor, "cursor")
         Validator(RolloutsListRequestSort).is_optional().validate(sort, "sort")
@@ -375,6 +380,7 @@ class RolloutsClient(BaseService):
                     .add_query("created_before", created_before)
                     .add_query("job_id", job_id)
                     .add_query("job_ids", job_ids)
+                    .add_query("collection_ids", collection_ids)
                     .add_query("page_size", page_size)
                     .add_query("cursor", cursor)
                     .add_query("sort", sort)
@@ -393,6 +399,9 @@ class RolloutsClient(BaseService):
                     else construct_lenient(TrialPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -430,6 +439,7 @@ class RolloutsClient(BaseService):
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         limit: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> TrialFilterValuesResponse:
@@ -479,6 +489,8 @@ class RolloutsClient(BaseService):
         :type job_id: str, optional
         :param job_ids: job_ids, defaults to None
         :type job_ids: List[str], optional
+        :param collection_ids: collection_ids, defaults to None
+        :type collection_ids: List[str], optional
         :param limit: limit, defaults to None
         :type limit: str, optional
         ...
@@ -524,6 +536,9 @@ class RolloutsClient(BaseService):
         Validator(str).is_optional().validate(created_before, "created_before")
         Validator(str).is_optional().validate(job_id, "job_id")
         Validator(str).is_array().is_optional().validate(job_ids, "job_ids")
+        Validator(str).is_array().is_optional().validate(
+            collection_ids, "collection_ids"
+        )
         Validator(str).is_optional().validate(limit, "limit")
 
         resolved_config = self._get_resolved_config(
@@ -560,6 +575,7 @@ class RolloutsClient(BaseService):
             .add_query("created_before", created_before)
             .add_query("job_id", job_id)
             .add_query("job_ids", job_ids)
+            .add_query("collection_ids", collection_ids)
             .add_query("field", field)
             .add_query("limit", limit)
             .add_error(401, UnauthorizedEncoded)
@@ -606,6 +622,7 @@ class RolloutsClient(BaseService):
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         limit: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> TrialOptionsResponse:
@@ -653,6 +670,8 @@ class RolloutsClient(BaseService):
         :type job_id: str, optional
         :param job_ids: job_ids, defaults to None
         :type job_ids: List[str], optional
+        :param collection_ids: collection_ids, defaults to None
+        :type collection_ids: List[str], optional
         :param limit: limit, defaults to None
         :type limit: str, optional
         ...
@@ -697,6 +716,9 @@ class RolloutsClient(BaseService):
         Validator(str).is_optional().validate(created_before, "created_before")
         Validator(str).is_optional().validate(job_id, "job_id")
         Validator(str).is_array().is_optional().validate(job_ids, "job_ids")
+        Validator(str).is_array().is_optional().validate(
+            collection_ids, "collection_ids"
+        )
         Validator(str).is_optional().validate(limit, "limit")
 
         resolved_config = self._get_resolved_config(
@@ -733,6 +755,7 @@ class RolloutsClient(BaseService):
             .add_query("created_before", created_before)
             .add_query("job_id", job_id)
             .add_query("job_ids", job_ids)
+            .add_query("collection_ids", collection_ids)
             .add_query("limit", limit)
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
@@ -1037,6 +1060,7 @@ class RawRolloutsClient:
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: RolloutsListRequestSort = SENTINEL,
@@ -1070,6 +1094,7 @@ class RawRolloutsClient:
                         "created_before": created_before,
                         "job_id": job_id,
                         "job_ids": job_ids,
+                        "collection_ids": collection_ids,
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
@@ -1107,6 +1132,7 @@ class RawRolloutsClient:
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         limit: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[TrialFilterValuesResponse]:
@@ -1138,6 +1164,7 @@ class RawRolloutsClient:
                         "created_before": created_before,
                         "job_id": job_id,
                         "job_ids": job_ids,
+                        "collection_ids": collection_ids,
                         "limit": limit,
                     }.items()
                     if v is not SENTINEL
@@ -1171,6 +1198,7 @@ class RawRolloutsClient:
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         limit: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[TrialOptionsResponse]:
@@ -1201,6 +1229,7 @@ class RawRolloutsClient:
                         "created_before": created_before,
                         "job_id": job_id,
                         "job_ids": job_ids,
+                        "collection_ids": collection_ids,
                         "limit": limit,
                     }.items()
                     if v is not SENTINEL
@@ -1318,6 +1347,7 @@ class AsyncRolloutsClient(RolloutsClient):
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: RolloutsListRequestSort = SENTINEL,
@@ -1350,6 +1380,7 @@ class AsyncRolloutsClient(RolloutsClient):
                         "created_before": created_before,
                         "job_id": job_id,
                         "job_ids": job_ids,
+                        "collection_ids": collection_ids,
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
@@ -1362,11 +1393,7 @@ class AsyncRolloutsClient(RolloutsClient):
         )
 
         async def _paginate():
-            pages = iter(sync_pager.iter_pages())
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    break
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -1396,6 +1423,7 @@ class AsyncRolloutsClient(RolloutsClient):
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         limit: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[TrialFilterValuesResponse]:  # type: ignore[override]
@@ -1426,6 +1454,7 @@ class AsyncRolloutsClient(RolloutsClient):
                         "created_before": created_before,
                         "job_id": job_id,
                         "job_ids": job_ids,
+                        "collection_ids": collection_ids,
                         "limit": limit,
                     }.items()
                     if v is not SENTINEL
@@ -1458,6 +1487,7 @@ class AsyncRolloutsClient(RolloutsClient):
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         limit: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[TrialOptionsResponse]:  # type: ignore[override]
@@ -1487,6 +1517,7 @@ class AsyncRolloutsClient(RolloutsClient):
                         "created_before": created_before,
                         "job_id": job_id,
                         "job_ids": job_ids,
+                        "collection_ids": collection_ids,
                         "limit": limit,
                     }.items()
                     if v is not SENTINEL
@@ -1587,6 +1618,7 @@ class AsyncRawRolloutsClient:
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: RolloutsListRequestSort = SENTINEL,
@@ -1620,6 +1652,7 @@ class AsyncRawRolloutsClient:
                         "created_before": created_before,
                         "job_id": job_id,
                         "job_ids": job_ids,
+                        "collection_ids": collection_ids,
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
@@ -1657,6 +1690,7 @@ class AsyncRawRolloutsClient:
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         limit: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[TrialFilterValuesResponse]:
@@ -1688,6 +1722,7 @@ class AsyncRawRolloutsClient:
                         "created_before": created_before,
                         "job_id": job_id,
                         "job_ids": job_ids,
+                        "collection_ids": collection_ids,
                         "limit": limit,
                     }.items()
                     if v is not SENTINEL
@@ -1721,6 +1756,7 @@ class AsyncRawRolloutsClient:
         created_before: str = SENTINEL,
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
+        collection_ids: List[str] = SENTINEL,
         limit: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[TrialOptionsResponse]:
@@ -1751,6 +1787,7 @@ class AsyncRawRolloutsClient:
                         "created_before": created_before,
                         "job_id": job_id,
                         "job_ids": job_ids,
+                        "collection_ids": collection_ids,
                         "limit": limit,
                     }.items()
                     if v is not SENTINEL

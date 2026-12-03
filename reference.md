@@ -204,6 +204,7 @@
 **Parameters:**
 
 - `job_id` (required)
+- `attempts`
 
 ### `client.jobs.rename`
 
@@ -417,6 +418,7 @@ Returns complete matching rows with a soft target of 1000 trials per page. page_
 - `created_before`
 - `job_id`
 - `job_ids`
+- `collection_ids`
 - `page_size`
 - `cursor`
 - `sort`
@@ -454,13 +456,14 @@ Returns complete matching rows with a soft target of 1000 trials per page. page_
 - `created_before`
 - `job_id`
 - `job_ids`
+- `collection_ids`
 - `limit`
 
 ### `client.trials.get_options`
 
 `GET /v1/trials/options`
 
-The agent option paths the matching trials set and how many trials have each value. Each path's values are counted under every filter except that path's own option selection. Requires job_id or job_ids.
+The agent option paths the matching trials set and how many trials have each value. Each path's values are counted under every filter except that path's own option selection. Requires job_id, job_ids or collection_ids.
 
 **Parameters:**
 
@@ -485,6 +488,7 @@ The agent option paths the matching trials set and how many trials have each val
 - `created_before`
 - `job_id`
 - `job_ids`
+- `collection_ids`
 - `limit`
 
 ### `client.trials.pause`
@@ -585,6 +589,7 @@ Retry this physical trial. Reusing the same Idempotency-Key does not reapply the
 - `created_before`
 - `job_id`
 - `job_ids`
+- `collection_ids`
 - `page_size`
 - `cursor`
 - `sort`
@@ -618,6 +623,7 @@ Retry this physical trial. Reusing the same Idempotency-Key does not reapply the
 - `created_before`
 - `job_id`
 - `job_ids`
+- `collection_ids`
 - `limit`
 
 ### `client.rollouts.get_options`
@@ -647,6 +653,7 @@ Retry this physical trial. Reusing the same Idempotency-Key does not reapply the
 - `created_before`
 - `job_id`
 - `job_ids`
+- `collection_ids`
 - `limit`
 
 ### `client.rollouts.pause`
