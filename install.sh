@@ -28,7 +28,7 @@ fi
 
 $PYTHON_CMD -m pip install build
 $PYTHON_CMD -m build --outdir dist .
-$PYTHON_CMD -m pip install dist/harbor_framework_client-0.6.0-py3-none-any.whl --force-reinstall
+$PYTHON_CMD -m pip install dist/harbor_framework_client-0.7.0-py3-none-any.whl --force-reinstall
 
 if [ "$USE_VENV" -eq 1 ]; then
     deactivate

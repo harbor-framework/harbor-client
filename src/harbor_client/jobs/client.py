@@ -24,6 +24,7 @@ from ..types import (
     FilterValuesResponse,
     ForbiddenEncoded,
     GatewayTimeoutEncoded,
+    GoneEncoded,
     InternalServerErrorEncoded,
     JobArtifactType,
     JobOverview,
@@ -34,6 +35,7 @@ from ..types import (
     JobsGetOverviewRequestForceCombined,
     JobsGetRequestAttempts,
     JobSharing,
+    JobSharing1,
     JobsListBadRequestResponse,
     JobsListOutcomesBadRequestResponse,
     JobsListOutcomesRequestMetric,
@@ -388,7 +390,7 @@ class JobsClient(BaseService):
         visibility: UpdateJobSharingRequestVisibility = SENTINEL,
         confirm_non_member_organizations: bool = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> JobSharing:
+    ) -> JobSharing1:
         """update_sharing
 
         :param request_body: The request body.
@@ -399,7 +401,7 @@ class JobsClient(BaseService):
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
         :return: The parsed response data.
-        :rtype: JobSharing
+        :rtype: JobSharing1
         """
 
         Validator(str).validate(job_id, "job_id")
@@ -453,9 +455,9 @@ class JobsClient(BaseService):
             None
             if response in (b"", "")
             else (
-                JobSharing.model_validate(response)
+                JobSharing1.model_validate(response)
                 if should_validate_response(resolved_config)
-                else construct_lenient(JobSharing, response)
+                else construct_lenient(JobSharing1, response)
             )
         )
 
@@ -766,6 +768,7 @@ class JobsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(410, GoneEncoded)
             .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
             .add_error(502, BadGatewayEncoded)
@@ -1254,7 +1257,6 @@ class JobsClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[JobSummary]
         """
-        self = self._for_one_call()
 
         Validator(str).is_array().is_optional().validate(task, "task")
         Validator(RunState).is_optional().validate(state, "state")
@@ -1326,6 +1328,9 @@ class JobsClient(BaseService):
                     else construct_lenient(JobPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -1512,7 +1517,6 @@ class JobsClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[JobTaskSummary]
         """
-        self = self._for_one_call()
 
         Validator(str).validate(job_id, "job_id")
         Validator(str).is_optional().validate(page_size, "page_size")
@@ -1572,6 +1576,9 @@ class JobsClient(BaseService):
                     else construct_lenient(JobTaskPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -1773,6 +1780,9 @@ class JobsClient(BaseService):
                 )
                 current_page = parsed_response.items
 
+                if not current_page:
+                    break
+
                 yield current_page
 
                 next_cursor = parsed_response.next_cursor
@@ -1934,7 +1944,7 @@ class RawJobsClient:
         visibility: UpdateJobSharingRequestVisibility = SENTINEL,
         confirm_non_member_organizations: bool = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[JobSharing]:
+    ) -> HttpResponse[JobSharing1]:
         data = JobsClient.update_sharing(
             self._client,
             job_id,
@@ -2434,7 +2444,7 @@ class AsyncJobsClient(JobsClient):
         visibility: UpdateJobSharingRequestVisibility = SENTINEL,
         confirm_non_member_organizations: bool = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> Awaitable[JobSharing]:  # type: ignore[override]
+    ) -> Awaitable[JobSharing1]:  # type: ignore[override]
         return to_async(super().update_sharing)(
             job_id,
             **dict[str, Any](
@@ -2683,11 +2693,7 @@ class AsyncJobsClient(JobsClient):
         )
 
         async def _paginate():
-            pages = iter(sync_pager.iter_pages())
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    break
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -2777,11 +2783,7 @@ class AsyncJobsClient(JobsClient):
         )
 
         async def _paginate():
-            pages = iter(sync_pager.iter_pages())
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    break
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -2857,11 +2859,7 @@ class AsyncJobsClient(JobsClient):
         )
 
         async def _paginate():
-            pages = iter(sync_pager.iter_pages())
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    break
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -2921,7 +2919,7 @@ class AsyncRawJobsClient:
         visibility: UpdateJobSharingRequestVisibility = SENTINEL,
         confirm_non_member_organizations: bool = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[JobSharing]:
+    ) -> HttpResponse[JobSharing1]:
         data = await AsyncJobsClient.update_sharing(
             self._client,
             job_id,

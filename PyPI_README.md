@@ -1,10 +1,10 @@
-# HarborApiClient Python SDK 0.6.0<a id="harborapiclient-python-sdk-060"></a>
+# HarborApiClient Python SDK 0.7.0<a id="harborapiclient-python-sdk-070"></a>
 
 Welcome to the HarborApiClient SDK documentation. This guide will help you get started with integrating and using the HarborApiClient SDK in your project.
 
 ## Versions<a id="versions"></a>
 
-- SDK version: `0.6.0`
+- SDK version: `0.7.0`
 
 ## About the API<a id="about-the-api"></a>
 
@@ -148,7 +148,7 @@ response = client.jobs.list(
     ],
     created_after="created_after",
     created_before="created_before",
-    organization_id="b5d0AEAb-9E82-7f6e-AAcF-05a20B3eed20",
+    organization_id="a8995DBf-6cEB-eaEE-aEA3-C911f21AeE08",
     page_size="50",
     cursor="cursor",
     sort="id",
@@ -210,7 +210,7 @@ async def main():
     source=source,
     created_after="created_after",
     created_before="created_before",
-    organization_id="b5d0AEAb-9E82-7f6e-AAcF-05a20B3eed20",
+    organization_id="a8995DBf-6cEB-eaEE-aEA3-C911f21AeE08",
     page_size="50",
     cursor="cursor",
     sort="id"
@@ -240,6 +240,7 @@ The SDK provides various services to interact with the API.
 | api_keys      |
 | agents        |
 | leaderboards  |
+| sessions      |
 | secrets       |
 | storage       |
 
@@ -277,6 +278,7 @@ The SDK includes several models that represent the data structures used in API r
 | StorageDownload                                   |                                                                                                                                                                                                                                                                                                                                                |
 | JobSharing                                        |                                                                                                                                                                                                                                                                                                                                                |
 | UpdateJobSharingRequest                           |                                                                                                                                                                                                                                                                                                                                                |
+| JobSharing1                                       |                                                                                                                                                                                                                                                                                                                                                |
 | JobTrialStatusItem                                |                                                                                                                                                                                                                                                                                                                                                |
 | JobResponse                                       |                                                                                                                                                                                                                                                                                                                                                |
 | JobsGetRequestAttempts                            |                                                                                                                                                                                                                                                                                                                                                |
@@ -392,6 +394,7 @@ The SDK includes several models that represent the data structures used in API r
 | LeaderboardsCreateRequest                         |                                                                                                                                                                                                                                                                                                                                                |
 | CreateLeaderboardResponse                         |                                                                                                                                                                                                                                                                                                                                                |
 | LeaderboardTrialLinkPage                          |                                                                                                                                                                                                                                                                                                                                                |
+| RelaySession                                      |                                                                                                                                                                                                                                                                                                                                                |
 | SecretMetadataPage                                |                                                                                                                                                                                                                                                                                                                                                |
 | SecretsListRequestStatusFilter                    |                                                                                                                                                                                                                                                                                                                                                |
 | SecretsListRequestAllTags                         | Include every stored secret tag. Omitted or false retains default-tag-only listing.                                                                                                                                                                                                                                                            |
@@ -432,6 +435,9 @@ The SDK includes several models that represent the data structures used in API r
 | JobOwnerOrganization                              |                                                                                                                                                                                                                                                                                                                                                |
 | JobShareOrganizationSummary                       |                                                                                                                                                                                                                                                                                                                                                |
 | JobCreator                                        |                                                                                                                                                                                                                                                                                                                                                |
+| JobOwnerOrganization1                             |                                                                                                                                                                                                                                                                                                                                                |
+| JobShareOrganizationSummary1                      |                                                                                                                                                                                                                                                                                                                                                |
+| JobCreator1                                       |                                                                                                                                                                                                                                                                                                                                                |
 | JobDetail                                         |                                                                                                                                                                                                                                                                                                                                                |
 | TrialCounts                                       |                                                                                                                                                                                                                                                                                                                                                |
 | MeanAggregate                                     |                                                                                                                                                                                                                                                                                                                                                |
@@ -553,6 +559,7 @@ The SDK includes several models that represent the data structures used in API r
 | ServiceUnavailableEncoded                         |                                                                                                                                                                                                                                                                                                                                                |
 | GatewayTimeoutEncoded                             |                                                                                                                                                                                                                                                                                                                                                |
 | ConflictEncoded                                   |                                                                                                                                                                                                                                                                                                                                                |
+| GoneEncoded                                       |                                                                                                                                                                                                                                                                                                                                                |
 | SecretReplacementRequiredEncoded                  |                                                                                                                                                                                                                                                                                                                                                |
 | SecretReplacementStaleEncoded                     |                                                                                                                                                                                                                                                                                                                                                |
 | ExistingSecretSummary                             |                                                                                                                                                                                                                                                                                                                                                |

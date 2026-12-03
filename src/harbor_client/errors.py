@@ -66,6 +66,18 @@ class ConflictError(ApiError):
         )
 
 
+class GoneError(ApiError):
+    """Raised on HTTP 410 responses."""
+
+    def __init__(self, body: Any = None, headers: Optional[Dict[str, str]] = None):
+        super().__init__(
+            status=410,
+            status_code=410,
+            headers=headers,
+            body=body,
+        )
+
+
 class TooManyRequestsError(ApiError):
     """Raised on HTTP 429 responses."""
 
@@ -132,6 +144,7 @@ _STATUS_TO_ERROR: Dict[int, Type[ApiError]] = {
     403: ForbiddenError,
     404: NotFoundError,
     409: ConflictError,
+    410: GoneError,
     429: TooManyRequestsError,
     500: InternalServerError,
     502: BadGatewayError,
