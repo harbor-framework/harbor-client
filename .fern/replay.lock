@@ -178,14 +178,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 6.17.0
-current_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+  - commit_sha: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
+    tree_hash: 12f88ac853271cdd6e4a1bc501e40d03c8c72632
+    timestamp: 2026-12-03T17:57:18.129Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 6.17.0
+current_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
 patches:
   - id: patch-dfc12c0a
-    content_hash: sha256:0b8c17ba51571366755628248de7140a78d531687dc539e9534ae6d6c4aa4321
+    content_hash: sha256:94219a74a811e4d3d9204a9169853395e7260185a5f420ae64eca5f7c9aab250
     original_commit: dfc12c0a7350b8f9b13312b9009ba99c34d071a0
     original_message: Preserve SDK contract fixes and standalone package checks
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - pyproject.toml
       - src/harbor_client/api_keys/client.py
@@ -206,7 +212,7 @@ patches:
       - src/harbor_client/types/utils/cast_models.py
     patch_content: |
       diff --git a/pyproject.toml b/pyproject.toml
-      index 073a108..9748ee3 100644
+      index d00071b..97ed26a 100644
       --- a/pyproject.toml
       +++ b/pyproject.toml
       @@ -1,3 +1,9 @@
@@ -221,7 +227,7 @@ patches:
        build-backend = "setuptools.build_meta"
       @@ -6,8 +12,8 @@ build-backend = "setuptools.build_meta"
        name = "harbor-framework-client"
-       version = "0.5.0"
+       version = "0.6.0"
        description = """Typed synchronous and asynchronous clients for the Harbor API."""
       -readme = "PyPI_README.md"
       -requires-python = ">=3.9"
@@ -241,10 +247,10 @@ patches:
        
        [project.urls]
       diff --git a/src/harbor_client/api_keys/client.py b/src/harbor_client/api_keys/client.py
-      index 693c3c6..862181e 100644
+      index c2039d6..144c9a5 100644
       --- a/src/harbor_client/api_keys/client.py
       +++ b/src/harbor_client/api_keys/client.py
-      @@ -108,6 +108,7 @@ class ApiKeysClient(BaseService):
+      @@ -112,6 +112,7 @@ class ApiKeysClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[ApiKeyMetadata]
                """
@@ -252,7 +258,7 @@ patches:
        
                Validator(str).is_optional().validate(page_size, "page_size")
                Validator(str).is_optional().validate(cursor, "cursor")
-      @@ -144,9 +145,6 @@ class ApiKeysClient(BaseService):
+      @@ -152,9 +153,6 @@ class ApiKeysClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -262,7 +268,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -357,7 +355,11 @@ class AsyncApiKeysClient(ApiKeysClient):
+      @@ -375,7 +373,11 @@ class AsyncApiKeysClient(ApiKeysClient):
                )
        
                async def _paginate():
@@ -298,10 +304,10 @@ patches:
            additional_headers: typing.Dict[str, typing.Any]
            additional_query_parameters: typing.Dict[str, typing.Any]
       diff --git a/src/harbor_client/jobs/client.py b/src/harbor_client/jobs/client.py
-      index d19d0a5..1a643b8 100644
+      index c052545..dbbbe93 100644
       --- a/src/harbor_client/jobs/client.py
       +++ b/src/harbor_client/jobs/client.py
-      @@ -1204,6 +1204,7 @@ class JobsClient(BaseService):
+      @@ -1254,6 +1254,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobSummary]
                """
@@ -309,7 +315,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_optional().validate(state, "state")
-      @@ -1272,9 +1273,6 @@ class JobsClient(BaseService):
+      @@ -1326,9 +1327,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -319,7 +325,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1456,6 +1454,7 @@ class JobsClient(BaseService):
+      @@ -1514,6 +1512,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobTaskSummary]
                """
@@ -327,7 +333,7 @@ patches:
        
                Validator(str).validate(job_id, "job_id")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1512,9 +1511,6 @@ class JobsClient(BaseService):
+      @@ -1574,9 +1573,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -337,7 +343,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1707,9 +1703,6 @@ class JobsClient(BaseService):
+      @@ -1777,9 +1773,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -347,7 +353,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -2612,7 +2605,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2690,7 +2683,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -360,7 +366,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2702,7 +2699,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2780,7 +2777,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -373,7 +379,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2778,7 +2779,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2856,7 +2857,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -387,10 +393,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/leaderboards/client.py b/src/harbor_client/leaderboards/client.py
-      index de48c05..4777cdc 100644
+      index 9a56895..b4a79ab 100644
       --- a/src/harbor_client/leaderboards/client.py
       +++ b/src/harbor_client/leaderboards/client.py
-      @@ -437,6 +437,7 @@ class LeaderboardsClient(BaseService):
+      @@ -457,6 +457,7 @@ class LeaderboardsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[LeaderboardRankedRow]
                """
@@ -398,7 +404,7 @@ patches:
        
                Validator(str).is_optional().validate(leaderboard_id, "leaderboard_id")
                Validator(LeaderboardPackageSelectorEncoded).is_optional().validate(
-      @@ -485,9 +486,6 @@ class LeaderboardsClient(BaseService):
+      @@ -509,9 +510,6 @@ class LeaderboardsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -408,7 +414,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -524,6 +522,7 @@ class LeaderboardsClient(BaseService):
+      @@ -548,6 +546,7 @@ class LeaderboardsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[LeaderboardSummary]
                """
@@ -416,7 +422,7 @@ patches:
        
                Validator(str).is_optional().validate(page_size, "page_size")
                Validator(str).is_optional().validate(cursor, "cursor")
-      @@ -566,9 +565,6 @@ class LeaderboardsClient(BaseService):
+      @@ -594,9 +593,6 @@ class LeaderboardsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -426,7 +432,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -687,6 +683,7 @@ class LeaderboardsClient(BaseService):
+      @@ -719,6 +715,7 @@ class LeaderboardsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[LeaderboardTrialLink]
                """
@@ -434,7 +440,7 @@ patches:
        
                Validator(str).validate(row_id, "row_id")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -727,9 +724,6 @@ class LeaderboardsClient(BaseService):
+      @@ -763,9 +760,6 @@ class LeaderboardsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -444,7 +450,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1039,7 +1033,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
+      @@ -1075,7 +1069,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
                )
        
                async def _paginate():
@@ -457,7 +463,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1070,7 +1068,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
+      @@ -1106,7 +1104,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
                )
        
                async def _paginate():
@@ -470,7 +476,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1137,7 +1139,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
+      @@ -1173,7 +1175,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
                )
        
                async def _paginate():
@@ -484,7 +490,7 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/net/transport/serializer.py b/src/harbor_client/net/transport/serializer.py
-      index 1c62fe3..7dbc9fa 100644
+      index 176a029..d9e4e87 100644
       --- a/src/harbor_client/net/transport/serializer.py
       +++ b/src/harbor_client/net/transport/serializer.py
       @@ -481,7 +481,7 @@ class Serializer:
@@ -497,10 +503,10 @@ patches:
                    return str(data).lower()
                if isinstance(data, (int, float)):
       diff --git a/src/harbor_client/packages/client.py b/src/harbor_client/packages/client.py
-      index 96d1459..3bb5c02 100644
+      index e1d9738..1f36532 100644
       --- a/src/harbor_client/packages/client.py
       +++ b/src/harbor_client/packages/client.py
-      @@ -633,6 +633,7 @@ class PackagesClient(BaseService):
+      @@ -656,6 +656,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryVersionFile]
                """
@@ -508,7 +514,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -677,9 +678,6 @@ class PackagesClient(BaseService):
+      @@ -704,9 +705,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -518,7 +524,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -758,9 +756,6 @@ class PackagesClient(BaseService):
+      @@ -789,9 +787,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -528,7 +534,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -988,6 +983,7 @@ class PackagesClient(BaseService):
+      @@ -1031,6 +1026,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[PackageVersionSummary]
                """
@@ -536,7 +542,7 @@ patches:
        
                Validator(PackagesListVersionCatalogRequestType).validate(type, "type")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1034,9 +1030,6 @@ class PackagesClient(BaseService):
+      @@ -1081,9 +1077,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -546,7 +552,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1132,6 +1125,7 @@ class PackagesClient(BaseService):
+      @@ -1183,6 +1176,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryPackageVersion]
                """
@@ -554,7 +560,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -1178,9 +1172,6 @@ class PackagesClient(BaseService):
+      @@ -1233,9 +1227,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -564,7 +570,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1788,7 +1779,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1849,7 +1840,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -577,7 +583,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1816,7 +1811,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1877,7 +1872,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -590,7 +596,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1902,7 +1901,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1963,7 +1962,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -603,7 +609,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1946,7 +1949,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -2007,7 +2010,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -617,10 +623,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/secrets/client.py b/src/harbor_client/secrets/client.py
-      index aa64af1..9fb741c 100644
+      index 14208dd..fc74cd8 100644
       --- a/src/harbor_client/secrets/client.py
       +++ b/src/harbor_client/secrets/client.py
-      @@ -194,6 +194,7 @@ class SecretsClient(BaseService):
+      @@ -198,6 +198,7 @@ class SecretsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[SecretMetadata]
                """
@@ -628,7 +634,7 @@ patches:
        
                Validator(str).is_optional().validate(organization_id, "organization_id")
                Validator(str).is_optional().validate(job_id, "job_id")
-      @@ -242,9 +243,6 @@ class SecretsClient(BaseService):
+      @@ -250,9 +251,6 @@ class SecretsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -638,7 +644,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -548,9 +546,6 @@ class SecretsClient(BaseService):
+      @@ -572,9 +570,6 @@ class SecretsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -648,7 +654,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -972,7 +967,11 @@ class AsyncSecretsClient(SecretsClient):
+      @@ -1004,7 +999,11 @@ class AsyncSecretsClient(SecretsClient):
                )
        
                async def _paginate():
@@ -661,7 +667,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1092,7 +1091,11 @@ class AsyncSecretsClient(SecretsClient):
+      @@ -1124,7 +1123,11 @@ class AsyncSecretsClient(SecretsClient):
                )
        
                async def _paginate():
@@ -675,10 +681,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/trials/client.py b/src/harbor_client/trials/client.py
-      index d87b2e2..6a6c2f9 100644
+      index c58c4d6..ec96f75 100644
       --- a/src/harbor_client/trials/client.py
       +++ b/src/harbor_client/trials/client.py
-      @@ -346,6 +346,7 @@ class TrialsClient(BaseService):
+      @@ -353,6 +353,7 @@ class TrialsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -686,7 +692,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -442,9 +443,6 @@ class TrialsClient(BaseService):
+      @@ -453,9 +454,6 @@ class TrialsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -696,7 +702,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1770,7 +1768,11 @@ class AsyncTrialsClient(TrialsClient):
+      @@ -1815,7 +1813,11 @@ class AsyncTrialsClient(TrialsClient):
                )
        
                async def _paginate():
@@ -850,7 +856,7 @@ patches:
 
         [project]
         name = "harbor-framework-client"
-        version = "0.5.0"
+        version = "0.6.0"
         description = """Typed synchronous and asynchronous clients for the Harbor API."""
         readme = "README.md"
         requires-python = ">=3.12"
@@ -892,11 +898,15 @@ patches:
             ApiKeyMetadata,
             ApiKeyMetadataPage,
             ApiKeysListBadRequestResponse,
+            BadGatewayEncoded,
             BadRequestEncoded,
             ConflictEncoded,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             NotFoundEncoded,
+            ServiceUnavailableEncoded,
+            TooManyRequestsEncoded,
             UnauthorizedEncoded,
         )
         from ..net.transport.serializer import Serializer
@@ -1012,7 +1022,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -1078,7 +1092,13 @@ patches:
                         "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
                     )
                     .add_error(401, UnauthorizedEncoded)
+                    .add_error(403, ForbiddenEncoded)
+                    .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -1129,7 +1149,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -1389,6 +1413,7 @@ patches:
         )
         from ..types.jobs_list_bad_request_response import JobsListBadRequestResponse_adapter
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             CancelJobRequest,
             ConflictEncoded,
@@ -1398,6 +1423,7 @@ patches:
             EvaluationComparison,
             FilterValuesResponse,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             JobArtifactType,
             JobOverview,
@@ -1730,7 +1756,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -1808,7 +1838,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -1859,7 +1893,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -1917,7 +1955,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -1975,7 +2017,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -2036,6 +2082,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -2119,7 +2168,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
                     .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -2176,7 +2227,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -2247,7 +2302,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -2320,6 +2379,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -2376,7 +2438,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -2434,7 +2500,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -2501,7 +2571,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -2637,7 +2711,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -2770,7 +2848,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -2875,7 +2957,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -2955,7 +3041,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -3067,7 +3157,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -3133,7 +3227,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -3183,7 +3281,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -4704,11 +4806,13 @@ patches:
             LeaderboardsListBadRequestResponse_adapter,
         )
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             ConflictEncoded,
             CreateLeaderboardResponse,
             CreateLeaderboardRowInput,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             LeaderboardDetail,
             LeaderboardPackageSelectorEncoded,
@@ -4732,6 +4836,8 @@ patches:
             LeaderboardWriteColumnDefinition,
             LeaderboardWriteRankingRule,
             NotFoundEncoded,
+            ServiceUnavailableEncoded,
+            TooManyRequestsEncoded,
             UnauthorizedEncoded,
             UpdateLeaderboardResponse,
         )
@@ -4890,7 +4996,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -4970,7 +5080,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -5029,7 +5143,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -5079,7 +5197,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -5164,7 +5286,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -5243,7 +5369,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -5333,7 +5463,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -5402,7 +5536,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -6082,14 +6220,14 @@ patches:
                 self.errors: dict[int, ApiError] = {}
                 self.config: Optional["SdkConfig"] = config
 
-                self.headers["User-Agent"] = "harbor-framework-client/0.5.0"
+                self.headers["User-Agent"] = "harbor-framework-client/0.6.0"
                 self.headers["X-Fern-Language"] = "Python"
                 self.headers["X-Fern-Runtime"] = f"python/{platform.python_version()}"
                 self.headers["X-Fern-Platform"] = (
                     f"{platform.system().lower()}/{platform.release()}"
                 )
                 self.headers["X-Fern-SDK-Name"] = "harbor-framework-client"
-                self.headers["X-Fern-SDK-Version"] = "0.5.0"
+                self.headers["X-Fern-SDK-Version"] = "0.6.0"
 
                 # Apply default headers, FIRST contributor of a header name winning (FSDK-1671).
                 #
@@ -6546,9 +6684,11 @@ patches:
         from ..types.package_version_manifest import PackageVersionManifest_adapter
         from ..types.package_version_detail import PackageVersionDetail_adapter
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             ConflictEncoded,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             NotFoundEncoded,
             PackageAccess,
@@ -6576,6 +6716,7 @@ patches:
             RegistryVersionFile,
             ReserveTemporaryPackageRequest,
             ReserveTemporaryTaskResponse,
+            ServiceUnavailableEncoded,
             SetPackageVisibilityResponse,
             StorageDownload,
             TagPackageVersionRequest,
@@ -6845,7 +6986,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -6930,7 +7075,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -6989,7 +7138,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -7052,7 +7205,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -7115,7 +7272,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -7193,7 +7354,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -7271,7 +7436,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -7345,7 +7514,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PUT")
                     .set_body(request_body)
@@ -7414,7 +7587,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -7473,7 +7650,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -7545,7 +7726,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -7607,7 +7792,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -7687,7 +7876,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -7758,6 +7951,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -7822,6 +8018,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -8882,9 +9081,11 @@ patches:
             SecretsListBadRequestResponse_adapter,
         )
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             ConflictEncoded,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             HostedLocalTaskRequirements,
             InternalServerErrorEncoded,
             NotFoundEncoded,
@@ -8913,6 +9114,8 @@ patches:
             SecretsUpsertRequest,
             SecretsUpsertRequestScope,
             SecretWriteResult,
+            ServiceUnavailableEncoded,
+            TooManyRequestsEncoded,
             UnauthorizedEncoded,
         )
         from ..net.transport.serializer import Serializer
@@ -9096,7 +9299,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -9180,7 +9387,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -9253,7 +9464,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -9322,7 +9537,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -9397,7 +9616,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -9487,7 +9710,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -9548,7 +9775,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("DELETE")
                 )
@@ -10246,11 +10477,13 @@ patches:
             TrialsListBadRequestResponse_adapter,
         )
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             CancelTrialRequest,
             ConflictEncoded,
             CreatedResultTrial,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             NotFoundEncoded,
             ResultModelUsage,
@@ -10258,6 +10491,7 @@ patches:
             ResultTrialCreateAgent,
             RetryTrialResponse,
             RunState,
+            ServiceUnavailableEncoded,
             StorageCopyResult,
             StorageDownload,
             TooManyRequestsEncoded,
@@ -10476,7 +10710,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -10669,7 +10907,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -10777,7 +11019,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -10962,7 +11208,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -11141,7 +11391,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -11197,7 +11451,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -11255,7 +11513,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -11322,7 +11584,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -11379,7 +11645,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -11439,6 +11709,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -11510,6 +11783,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -14012,11 +14288,11 @@ patches:
             return cast(F, wrapper)
     user_owned: true
   - id: patch-54e30fcc
-    content_hash: sha256:6c6bdd548a793981f62de8882fc00091a3ba1d5e5b3e78744a772d5bbd460f9a
+    content_hash: sha256:d06841d4f5ebaf921e5620387a8e195a2bfa42c82f3e604d1e379eb6af7ec619
     original_commit: 54e30fcc2e70a5a25ca8ce220dff7fec9d3ac537
     original_message: Align typed execution controls and rollout cursor behavior
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/types/jobs_submit_response.py
@@ -14024,10 +14300,10 @@ patches:
       - src/harbor_client/types/trial_detail.py
     patch_content: |
       diff --git a/src/harbor_client/rollouts/client.py b/src/harbor_client/rollouts/client.py
-      index 2f8e992..1c0c6d1 100644
+      index 57c2f10..bb074eb 100644
       --- a/src/harbor_client/rollouts/client.py
       +++ b/src/harbor_client/rollouts/client.py
-      @@ -304,6 +304,7 @@ class RolloutsClient(BaseService):
+      @@ -312,6 +312,7 @@ class RolloutsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -14035,7 +14311,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -400,9 +401,6 @@ class RolloutsClient(BaseService):
+      @@ -412,9 +413,6 @@ class RolloutsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -14045,7 +14321,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1393,7 +1391,11 @@ class AsyncRolloutsClient(RolloutsClient):
+      @@ -1429,7 +1427,11 @@ class AsyncRolloutsClient(RolloutsClient):
                )
        
                async def _paginate():
@@ -14114,10 +14390,12 @@ patches:
             RolloutsListBadRequestResponse_adapter,
         )
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             CancelTrialRequest,
             ConflictEncoded,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             NotFoundEncoded,
             RetryRolloutResponse,
@@ -14141,6 +14419,8 @@ patches:
             RolloutsListRequestSort,
             RolloutsListRequestTerminal,
             RunState,
+            ServiceUnavailableEncoded,
+            TooManyRequestsEncoded,
             TrialFilterValuesResponse,
             TrialOptionsResponse,
             TrialPage,
@@ -14302,7 +14582,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -14495,7 +14779,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -14685,7 +14973,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -14864,7 +15156,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -14920,7 +15216,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -14978,7 +15278,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -15045,7 +15349,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -15102,7 +15410,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -16129,7 +16441,7 @@ patches:
     original_commit: 7c950c27c3f8157028cedf5326ca844a31a54e66
     original_message: Preserve nullable reward-map entries in execution responses
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/types/trial_detail.py
       - src/harbor_client/types/trial_summary.py
@@ -16372,7 +16684,7 @@ patches:
     original_commit: 081259ba6a8b25cae8c12b2fec964f9eaacab618
     original_message: Preserve nullable RewardValue exports and package typing marker
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/types/reward_value.py
     patch_content: |
@@ -16392,21 +16704,21 @@ patches:
         RewardValue = Optional[float]
     user_owned: true
   - id: patch-bcfdf292
-    content_hash: sha256:4cc885a4b5e167b2be14493c2b8aec359f968555b0aee68de46b084b36b4e362
+    content_hash: sha256:930b88c5327c1ec241e175d6509fd4bbb3d331e34640ad0c82b04b13cc9d5391
     original_commit: bcfdf29264deb0ec4b0f35fdda0a397f93913e94
     original_message: Keep native service ordering and limit Replay edits to pager fixes
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/jobs/client.py
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/trials/client.py
     patch_content: |
       diff --git a/src/harbor_client/jobs/client.py b/src/harbor_client/jobs/client.py
-      index d19d0a5..1a643b8 100644
+      index c052545..dbbbe93 100644
       --- a/src/harbor_client/jobs/client.py
       +++ b/src/harbor_client/jobs/client.py
-      @@ -1204,6 +1204,7 @@ class JobsClient(BaseService):
+      @@ -1254,6 +1254,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobSummary]
                """
@@ -16414,7 +16726,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_optional().validate(state, "state")
-      @@ -1272,9 +1273,6 @@ class JobsClient(BaseService):
+      @@ -1326,9 +1327,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -16424,7 +16736,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1456,6 +1454,7 @@ class JobsClient(BaseService):
+      @@ -1514,6 +1512,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobTaskSummary]
                """
@@ -16432,7 +16744,7 @@ patches:
        
                Validator(str).validate(job_id, "job_id")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1512,9 +1511,6 @@ class JobsClient(BaseService):
+      @@ -1574,9 +1573,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -16442,7 +16754,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1707,9 +1703,6 @@ class JobsClient(BaseService):
+      @@ -1777,9 +1773,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -16452,7 +16764,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -2612,7 +2605,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2690,7 +2683,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -16465,7 +16777,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2702,7 +2699,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2780,7 +2777,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -16478,7 +16790,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2778,7 +2779,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2856,7 +2857,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -16492,10 +16804,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/rollouts/client.py b/src/harbor_client/rollouts/client.py
-      index 2f8e992..1c0c6d1 100644
+      index 57c2f10..bb074eb 100644
       --- a/src/harbor_client/rollouts/client.py
       +++ b/src/harbor_client/rollouts/client.py
-      @@ -304,6 +304,7 @@ class RolloutsClient(BaseService):
+      @@ -312,6 +312,7 @@ class RolloutsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -16503,7 +16815,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -400,9 +401,6 @@ class RolloutsClient(BaseService):
+      @@ -412,9 +413,6 @@ class RolloutsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -16513,7 +16825,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1393,7 +1391,11 @@ class AsyncRolloutsClient(RolloutsClient):
+      @@ -1429,7 +1427,11 @@ class AsyncRolloutsClient(RolloutsClient):
                )
        
                async def _paginate():
@@ -16527,10 +16839,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/trials/client.py b/src/harbor_client/trials/client.py
-      index d87b2e2..6a6c2f9 100644
+      index c58c4d6..ec96f75 100644
       --- a/src/harbor_client/trials/client.py
       +++ b/src/harbor_client/trials/client.py
-      @@ -346,6 +346,7 @@ class TrialsClient(BaseService):
+      @@ -353,6 +353,7 @@ class TrialsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -16538,7 +16850,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -442,9 +443,6 @@ class TrialsClient(BaseService):
+      @@ -453,9 +454,6 @@ class TrialsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -16548,7 +16860,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1770,7 +1768,11 @@ class AsyncTrialsClient(TrialsClient):
+      @@ -1815,7 +1813,11 @@ class AsyncTrialsClient(TrialsClient):
                )
        
                async def _paginate():
@@ -16578,6 +16890,7 @@ patches:
         )
         from ..types.jobs_list_bad_request_response import JobsListBadRequestResponse_adapter
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             CancelJobRequest,
             ConflictEncoded,
@@ -16587,6 +16900,7 @@ patches:
             EvaluationComparison,
             FilterValuesResponse,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             JobArtifactType,
             JobOverview,
@@ -16919,7 +17233,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -16997,7 +17315,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -17048,7 +17370,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -17106,7 +17432,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -17164,7 +17494,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -17225,6 +17559,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -17308,7 +17645,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
                     .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -17365,7 +17704,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -17436,7 +17779,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -17509,6 +17856,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -17565,7 +17915,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -17623,7 +17977,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -17690,7 +18048,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -17826,7 +18188,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -17959,7 +18325,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -18064,7 +18434,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -18144,7 +18518,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -18256,7 +18634,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -18322,7 +18704,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -18372,7 +18758,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -19887,10 +20277,12 @@ patches:
             RolloutsListBadRequestResponse_adapter,
         )
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             CancelTrialRequest,
             ConflictEncoded,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             NotFoundEncoded,
             RetryRolloutResponse,
@@ -19914,6 +20306,8 @@ patches:
             RolloutsListRequestSort,
             RolloutsListRequestTerminal,
             RunState,
+            ServiceUnavailableEncoded,
+            TooManyRequestsEncoded,
             TrialFilterValuesResponse,
             TrialOptionsResponse,
             TrialPage,
@@ -20075,7 +20469,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -20268,7 +20666,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -20458,7 +20860,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -20637,7 +21043,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -20693,7 +21103,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -20751,7 +21165,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -20818,7 +21236,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -20875,7 +21297,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -21752,11 +22178,13 @@ patches:
             TrialsListBadRequestResponse_adapter,
         )
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             CancelTrialRequest,
             ConflictEncoded,
             CreatedResultTrial,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             NotFoundEncoded,
             ResultModelUsage,
@@ -21764,6 +22192,7 @@ patches:
             ResultTrialCreateAgent,
             RetryTrialResponse,
             RunState,
+            ServiceUnavailableEncoded,
             StorageCopyResult,
             StorageDownload,
             TooManyRequestsEncoded,
@@ -21982,7 +22411,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -22175,7 +22608,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -22283,7 +22720,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -22468,7 +22909,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -22647,7 +23092,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -22703,7 +23152,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -22761,7 +23214,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -22828,7 +23285,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -22885,7 +23346,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -22945,6 +23410,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -23016,6 +23484,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -24183,16 +24654,16 @@ patches:
                 return HttpResponse(data=data, response=self._client._last_response)
     user_owned: true
   - id: patch-d332059a
-    content_hash: sha256:c337770e7bacd2c34d3c456b48ba21ca7eb29f5122b68be705feedef2ebede93
+    content_hash: sha256:f9ae2408f9faa79e458781087ef01ea3bfe75a8ab243378c7d72fce2c0501db5
     original_commit: d332059a9eac2c02fb2fc3b50005cdea1c8b04ad
     original_message: Use one checked public client over Fern generated bases
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/base_client.py
     patch_content: |
       diff --git a/src/harbor_client/base_client.py b/src/harbor_client/base_client.py
-      index 4dcba22..10c7c5a 100644
+      index 7e6bff7..6842fe0 100644
       --- a/src/harbor_client/base_client.py
       +++ b/src/harbor_client/base_client.py
       @@ -1,13 +1,15 @@
@@ -24212,7 +24683,7 @@ patches:
            from .organizations.client import OrganizationsClient, AsyncOrganizationsClient
            from .packages.client import PackagesClient, AsyncPackagesClient
            from .jobs.client import JobsClient, AsyncJobsClient
-      @@ -34,8 +36,8 @@ class BaseHarborAPIClient(BaseService):
+      @@ -35,8 +37,8 @@ class BaseHarborAPIClient(BaseService):
                *,
                token: Optional[Union[str, Callable[[], str]]] = None,
                harbor_api_version: str,
@@ -24223,7 +24694,7 @@ patches:
                headers: Optional[Dict[str, str]] = None,
                timeout: Optional[float] = None,
                timeout_ms: Optional[int] = None,
-      @@ -52,7 +54,7 @@ class BaseHarborAPIClient(BaseService):
+      @@ -53,7 +55,7 @@ class BaseHarborAPIClient(BaseService):
                    base_url = environment
                _resolved_url = (
                    base_url.value
@@ -24232,7 +24703,7 @@ patches:
                    else base_url
                )
                super().__init__(
-      @@ -117,7 +119,33 @@ class BaseHarborAPIClient(BaseService):
+      @@ -119,7 +121,33 @@ class BaseHarborAPIClient(BaseService):
                        }
                    )
        
@@ -24267,7 +24738,7 @@ patches:
                """
                Sets the base URL for the whole SDK, including every resource client already built.
        
-      @@ -127,7 +155,7 @@ class BaseHarborAPIClient(BaseService):
+      @@ -129,7 +157,7 @@ class BaseHarborAPIClient(BaseService):
                sending that child's requests to the previous server, silently and with no error. Each
                child forwards to its own sub-resources in turn.
        
@@ -24276,7 +24747,7 @@ patches:
                :return: The SDK instance.
                """
                super().set_base_url(base_url)
-      @@ -581,16 +609,16 @@ class BaseHarborAPIClient(BaseService):
+      @@ -615,16 +643,16 @@ class BaseHarborAPIClient(BaseService):
                return self._storage
        
            @property
@@ -24296,7 +24767,7 @@ patches:
            """
            Raw-response client for BaseHarborAPIClient's root endpoints.
        
-      @@ -615,8 +643,8 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
+      @@ -649,8 +677,8 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
                *,
                token: Optional[Union[str, Callable[[], str]]] = None,
                harbor_api_version: str,
@@ -24307,7 +24778,7 @@ patches:
                headers: Optional[Dict[str, str]] = None,
                timeout: Optional[float] = None,
                timeout_ms: Optional[int] = None,
-      @@ -649,6 +677,25 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
+      @@ -683,6 +711,25 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
                    max_stream_reconnection_attempts=max_stream_reconnection_attempts,
                )
        
@@ -24333,7 +24804,7 @@ patches:
            @property
            def organizations(self) -> "AsyncOrganizationsClient":
                """Lazily construct and return the async organizations resource client."""
-      @@ -848,15 +895,15 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
+      @@ -900,15 +947,15 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
                return self._storage
        
            @property
@@ -24371,6 +24842,7 @@ patches:
             from .jobs.client import JobsClient, AsyncJobsClient
             from .trials.client import TrialsClient, AsyncTrialsClient
             from .rollouts.client import RolloutsClient, AsyncRolloutsClient
+            from .collections.client import CollectionsClient, AsyncCollectionsClient
             from .account.client import AccountClient, AsyncAccountClient
             from .api_keys.client import ApiKeysClient, AsyncApiKeysClient
             from .agents.client import AgentsClient, AsyncAgentsClient
@@ -24424,6 +24896,7 @@ patches:
                 self._jobs: Any = None
                 self._trials: Any = None
                 self._rollouts: Any = None
+                self._collections: Any = None
                 self._account: Any = None
                 self._api_keys: Any = None
                 self._agents: Any = None
@@ -24525,6 +24998,8 @@ patches:
                     self._trials.set_base_url(base_url)
                 if self._rollouts is not None:
                     self._rollouts.set_base_url(base_url)
+                if self._collections is not None:
+                    self._collections.set_base_url(base_url)
                 if self._account is not None:
                     self._account.set_base_url(base_url)
                 if self._api_keys is not None:
@@ -24568,6 +25043,8 @@ patches:
                     self._trials.set_config(config)
                 if self._rollouts is not None:
                     self._rollouts.set_config(config)
+                if self._collections is not None:
+                    self._collections.set_config(config)
                 if self._account is not None:
                     self._account.set_config(config)
                 if self._api_keys is not None:
@@ -24605,6 +25082,8 @@ patches:
                     self._trials.set_timeout(timeout)
                 if self._rollouts is not None:
                     self._rollouts.set_timeout(timeout)
+                if self._collections is not None:
+                    self._collections.set_timeout(timeout)
                 if self._account is not None:
                     self._account.set_timeout(timeout)
                 if self._api_keys is not None:
@@ -24644,6 +25123,8 @@ patches:
                     self._trials.set_http_client(http_client)
                 if self._rollouts is not None:
                     self._rollouts.set_http_client(http_client)
+                if self._collections is not None:
+                    self._collections.set_http_client(http_client)
                 if self._account is not None:
                     self._account.set_http_client(http_client)
                 if self._api_keys is not None:
@@ -24678,6 +25159,8 @@ patches:
                     self._trials.set_follow_redirects(follow_redirects)
                 if self._rollouts is not None:
                     self._rollouts.set_follow_redirects(follow_redirects)
+                if self._collections is not None:
+                    self._collections.set_follow_redirects(follow_redirects)
                 if self._account is not None:
                     self._account.set_follow_redirects(follow_redirects)
                 if self._api_keys is not None:
@@ -24713,6 +25196,8 @@ patches:
                     self._trials.set_logging(logger)
                 if self._rollouts is not None:
                     self._rollouts.set_logging(logger)
+                if self._collections is not None:
+                    self._collections.set_logging(logger)
                 if self._account is not None:
                     self._account.set_logging(logger)
                 if self._api_keys is not None:
@@ -24751,6 +25236,8 @@ patches:
                     self._trials.set_access_token(access_token)
                 if self._rollouts is not None:
                     self._rollouts.set_access_token(access_token)
+                if self._collections is not None:
+                    self._collections.set_access_token(access_token)
                 if self._account is not None:
                     self._account.set_access_token(access_token)
                 if self._api_keys is not None:
@@ -24855,6 +25342,24 @@ patches:
                     _child._update_request_handler()
                     self._rollouts = _child
                 return self._rollouts
+
+            @property
+            def collections(self) -> "CollectionsClient":
+                """Lazily construct and return the collections resource client."""
+                if self._collections is None:
+                    from .collections.client import CollectionsClient
+
+                    _child = CollectionsClient(base_url=self.base_url)
+                    _child._default_headers = self._default_headers.copy()
+                    _child._global_headers = self._global_headers
+                    _child._timeout = self._timeout
+                    _child._http_client = self._http_client
+                    _child._follow_redirects = self._follow_redirects
+                    _child._logger = self._logger
+                    _child._service_config = self._service_config
+                    _child._update_request_handler()
+                    self._collections = _child
+                return self._collections
 
             @property
             def account(self) -> "AccountClient":
@@ -25143,6 +25648,24 @@ patches:
                 return self._rollouts
 
             @property
+            def collections(self) -> "AsyncCollectionsClient":
+                """Lazily construct and return the async collections resource client."""
+                if self._collections is None:
+                    from .collections.client import AsyncCollectionsClient
+
+                    _child = AsyncCollectionsClient(base_url=self.base_url)
+                    _child._default_headers = self._default_headers.copy()
+                    _child._global_headers = self._global_headers
+                    _child._timeout = self._timeout
+                    _child._http_client = self._http_client
+                    _child._follow_redirects = self._follow_redirects
+                    _child._logger = self._logger
+                    _child._service_config = self._service_config
+                    _child._update_request_handler()
+                    self._collections = _child
+                return self._collections
+
+            @property
             def account(self) -> "AsyncAccountClient":
                 """Lazily construct and return the async account resource client."""
                 if self._account is None:
@@ -25268,11 +25791,11 @@ patches:
                 self._client = client
     user_owned: true
   - id: patch-aff4821e
-    content_hash: sha256:d15d612273b9002200dfdbbc5a81cef6b3dcdae606a9336efd265986ab96eec0
+    content_hash: sha256:af315f184033a7991c65bda6cd5591a57a941f406f0ae82977faf9dc784a3e76
     original_commit: aff4821ec02f05f786650e9cb1c1594b8cb29cb0
     original_message: Preserve public exports and verify both client entry paths
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/__init__.py
       - src/harbor_client/environment.py
@@ -25280,10 +25803,10 @@ patches:
       - src/harbor_client/net/environment/environment.py
     patch_content: |
       diff --git a/src/harbor_client/__init__.py b/src/harbor_client/__init__.py
-      index 3176e0a..07250fb 100644
+      index 2b6d1dc..e068edb 100644
       --- a/src/harbor_client/__init__.py
       +++ b/src/harbor_client/__init__.py
-      @@ -44,3 +44,6 @@ def __getattr__(name):
+      @@ -46,3 +46,6 @@ def __getattr__(name):
        
        def __dir__():
            return sorted(set(globals()) | set(dir(_models)) | set(_LAZY_EXPORTS))
@@ -25327,9 +25850,11 @@ patches:
         from .net.environment import HarborApiClientEnvironment
         from .version import __version__
         from .errors import (
+            BadGatewayError,
             BadRequestError,
             ConflictError,
             ForbiddenError,
+            GatewayTimeoutError,
             InternalServerError,
             NotFoundError,
             ServiceUnavailableError,
@@ -25419,7 +25944,7 @@ patches:
     original_commit: 0aef99d6d3a1dfae76a69853bea5de3c5c30b72b
     original_message: Keep response headers out of ApiError strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/net/transport/api_error.py
     patch_content: |
@@ -25564,7 +26089,7 @@ patches:
     original_commit: 554b6f7e83a0b97433dd5adf9e834ba71bd37e4a
     original_message: Keep credentials out of Request and Response strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/net/transport/request.py
       - src/harbor_client/net/transport/response.py
@@ -26252,7 +26777,7 @@ patches:
     original_commit: a8e5d1c2ba71ee2b477ffd7ff0568a31840cb2ac
     original_message: Show problem detail in typed API error strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/types/utils/base_error.py
     patch_content: |
@@ -26410,20 +26935,20 @@ patches:
                 return super().__str__()
     user_owned: true
   - id: patch-e990fe29
-    content_hash: sha256:d4f769043c849a55f4f9138369ab2017a001afa2913107578d6c64eba59a28f9
+    content_hash: sha256:8ee2fce9dc4ac86bec8f3324c71d96df6dbc4fcfc8c05f79cc70b8ad20d3bc0c
     original_commit: e990fe29ca45dcbbbb59479ddefefb19b175fe4a
     original_message: Keep paging past empty batches on the new memberships and tags pagers
     original_author: Amp <amp@ampcode.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
     patch_content: |
       diff --git a/src/harbor_client/account/client.py b/src/harbor_client/account/client.py
-      index f5bccb5..c2d9e75 100644
+      index 7ff8c0c..44cee4a 100644
       --- a/src/harbor_client/account/client.py
       +++ b/src/harbor_client/account/client.py
-      @@ -176,9 +176,6 @@ class AccountClient(BaseService):
+      @@ -190,9 +190,6 @@ class AccountClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -26433,7 +26958,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -268,7 +265,11 @@ class AsyncAccountClient(AccountClient):
+      @@ -282,7 +279,11 @@ class AsyncAccountClient(AccountClient):
                )
        
                async def _paginate():
@@ -26447,10 +26972,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/packages/client.py b/src/harbor_client/packages/client.py
-      index 96d1459..3bb5c02 100644
+      index e1d9738..1f36532 100644
       --- a/src/harbor_client/packages/client.py
       +++ b/src/harbor_client/packages/client.py
-      @@ -633,6 +633,7 @@ class PackagesClient(BaseService):
+      @@ -656,6 +656,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryVersionFile]
                """
@@ -26458,7 +26983,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -677,9 +678,6 @@ class PackagesClient(BaseService):
+      @@ -704,9 +705,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -26468,7 +26993,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -758,9 +756,6 @@ class PackagesClient(BaseService):
+      @@ -789,9 +787,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -26478,7 +27003,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -988,6 +983,7 @@ class PackagesClient(BaseService):
+      @@ -1031,6 +1026,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[PackageVersionSummary]
                """
@@ -26486,7 +27011,7 @@ patches:
        
                Validator(PackagesListVersionCatalogRequestType).validate(type, "type")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1034,9 +1030,6 @@ class PackagesClient(BaseService):
+      @@ -1081,9 +1077,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -26496,7 +27021,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1132,6 +1125,7 @@ class PackagesClient(BaseService):
+      @@ -1183,6 +1176,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryPackageVersion]
                """
@@ -26504,7 +27029,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -1178,9 +1172,6 @@ class PackagesClient(BaseService):
+      @@ -1233,9 +1227,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -26514,7 +27039,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1788,7 +1779,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1849,7 +1840,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -26527,7 +27052,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1816,7 +1811,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1877,7 +1872,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -26540,7 +27065,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1902,7 +1901,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1963,7 +1962,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -26553,7 +27078,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1946,7 +1949,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -2007,7 +2010,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -26581,11 +27106,15 @@ patches:
             AccountIdentity,
             AccountListOrganizationMembershipsBadRequestResponse,
             AccountListOrganizationMembershipsResponse,
+            BadGatewayEncoded,
             BadRequestEncoded,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             MyOrganizationsItem,
             NotFoundEncoded,
+            ServiceUnavailableEncoded,
+            TooManyRequestsEncoded,
             UnauthorizedEncoded,
         )
         from ..net.transport.serializer import Serializer
@@ -26670,7 +27199,13 @@ patches:
                         "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
                     )
                     .add_error(401, UnauthorizedEncoded)
+                    .add_error(403, ForbiddenEncoded)
+                    .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -26732,7 +27267,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -26903,9 +27442,11 @@ patches:
         from ..types.package_version_manifest import PackageVersionManifest_adapter
         from ..types.package_version_detail import PackageVersionDetail_adapter
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             ConflictEncoded,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             NotFoundEncoded,
             PackageAccess,
@@ -26933,6 +27474,7 @@ patches:
             RegistryVersionFile,
             ReserveTemporaryPackageRequest,
             ReserveTemporaryTaskResponse,
+            ServiceUnavailableEncoded,
             SetPackageVisibilityResponse,
             StorageDownload,
             TagPackageVersionRequest,
@@ -27202,7 +27744,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -27287,7 +27833,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -27346,7 +27896,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -27409,7 +27963,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -27472,7 +28030,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -27550,7 +28112,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -27628,7 +28194,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -27702,7 +28272,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PUT")
                     .set_body(request_body)
@@ -27771,7 +28345,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -27830,7 +28408,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -27902,7 +28484,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -27964,7 +28550,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -28044,7 +28634,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -28115,6 +28709,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -28179,6 +28776,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -29221,20 +29821,20 @@ patches:
                 return HttpResponse(data=data, response=self._client._last_response)
     user_owned: true
   - id: patch-6455e14b
-    content_hash: sha256:d4f769043c849a55f4f9138369ab2017a001afa2913107578d6c64eba59a28f9
+    content_hash: sha256:8ee2fce9dc4ac86bec8f3324c71d96df6dbc4fcfc8c05f79cc70b8ad20d3bc0c
     original_commit: 6455e14b954f8d3650a761ecb1534d8f42e55c44
     original_message: Restore the memberships and tags pager fixes Replay dropped
     original_author: Amp <amp@ampcode.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
     patch_content: |
       diff --git a/src/harbor_client/account/client.py b/src/harbor_client/account/client.py
-      index f5bccb5..c2d9e75 100644
+      index 7ff8c0c..44cee4a 100644
       --- a/src/harbor_client/account/client.py
       +++ b/src/harbor_client/account/client.py
-      @@ -176,9 +176,6 @@ class AccountClient(BaseService):
+      @@ -190,9 +190,6 @@ class AccountClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -29244,7 +29844,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -268,7 +265,11 @@ class AsyncAccountClient(AccountClient):
+      @@ -282,7 +279,11 @@ class AsyncAccountClient(AccountClient):
                )
        
                async def _paginate():
@@ -29258,10 +29858,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/packages/client.py b/src/harbor_client/packages/client.py
-      index 96d1459..3bb5c02 100644
+      index e1d9738..1f36532 100644
       --- a/src/harbor_client/packages/client.py
       +++ b/src/harbor_client/packages/client.py
-      @@ -633,6 +633,7 @@ class PackagesClient(BaseService):
+      @@ -656,6 +656,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryVersionFile]
                """
@@ -29269,7 +29869,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -677,9 +678,6 @@ class PackagesClient(BaseService):
+      @@ -704,9 +705,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -29279,7 +29879,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -758,9 +756,6 @@ class PackagesClient(BaseService):
+      @@ -789,9 +787,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -29289,7 +29889,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -988,6 +983,7 @@ class PackagesClient(BaseService):
+      @@ -1031,6 +1026,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[PackageVersionSummary]
                """
@@ -29297,7 +29897,7 @@ patches:
        
                Validator(PackagesListVersionCatalogRequestType).validate(type, "type")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1034,9 +1030,6 @@ class PackagesClient(BaseService):
+      @@ -1081,9 +1077,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -29307,7 +29907,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1132,6 +1125,7 @@ class PackagesClient(BaseService):
+      @@ -1183,6 +1176,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryPackageVersion]
                """
@@ -29315,7 +29915,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -1178,9 +1172,6 @@ class PackagesClient(BaseService):
+      @@ -1233,9 +1227,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -29325,7 +29925,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1788,7 +1779,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1849,7 +1840,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -29338,7 +29938,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1816,7 +1811,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1877,7 +1872,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -29351,7 +29951,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1902,7 +1901,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1963,7 +1962,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -29364,7 +29964,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1946,7 +1949,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -2007,7 +2010,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -29392,11 +29992,15 @@ patches:
             AccountIdentity,
             AccountListOrganizationMembershipsBadRequestResponse,
             AccountListOrganizationMembershipsResponse,
+            BadGatewayEncoded,
             BadRequestEncoded,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             MyOrganizationsItem,
             NotFoundEncoded,
+            ServiceUnavailableEncoded,
+            TooManyRequestsEncoded,
             UnauthorizedEncoded,
         )
         from ..net.transport.serializer import Serializer
@@ -29481,7 +30085,13 @@ patches:
                         "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
                     )
                     .add_error(401, UnauthorizedEncoded)
+                    .add_error(403, ForbiddenEncoded)
+                    .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -29543,7 +30153,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -29714,9 +30328,11 @@ patches:
         from ..types.package_version_manifest import PackageVersionManifest_adapter
         from ..types.package_version_detail import PackageVersionDetail_adapter
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             ConflictEncoded,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             NotFoundEncoded,
             PackageAccess,
@@ -29744,6 +30360,7 @@ patches:
             RegistryVersionFile,
             ReserveTemporaryPackageRequest,
             ReserveTemporaryTaskResponse,
+            ServiceUnavailableEncoded,
             SetPackageVisibilityResponse,
             StorageDownload,
             TagPackageVersionRequest,
@@ -30013,7 +30630,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -30098,7 +30719,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -30157,7 +30782,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -30220,7 +30849,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -30283,7 +30916,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -30361,7 +30998,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -30439,7 +31080,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -30513,7 +31158,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PUT")
                     .set_body(request_body)
@@ -30582,7 +31231,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -30641,7 +31294,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -30713,7 +31370,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -30775,7 +31436,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -30855,7 +31520,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -30926,6 +31595,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -30990,6 +31662,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -32032,19 +32707,19 @@ patches:
                 return HttpResponse(data=data, response=self._client._last_response)
     user_owned: true
   - id: patch-eb035e11
-    content_hash: sha256:996047a4268c6f59983943175523e7a594e3f692ff5ae9b8dec36fd9b1626113
+    content_hash: sha256:ce24ebb4e59da6652fa8e9655a790200a11ae57bd361134065b2b6e891493556
     original_commit: eb035e11c4b376748ccd2a10e5f2d3efb2506ec8
     original_message: Fix the new registry-credentials pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/secrets/client.py
     patch_content: |
       diff --git a/src/harbor_client/secrets/client.py b/src/harbor_client/secrets/client.py
-      index aa64af1..9fb741c 100644
+      index 14208dd..fc74cd8 100644
       --- a/src/harbor_client/secrets/client.py
       +++ b/src/harbor_client/secrets/client.py
-      @@ -194,6 +194,7 @@ class SecretsClient(BaseService):
+      @@ -198,6 +198,7 @@ class SecretsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[SecretMetadata]
                """
@@ -32052,7 +32727,7 @@ patches:
        
                Validator(str).is_optional().validate(organization_id, "organization_id")
                Validator(str).is_optional().validate(job_id, "job_id")
-      @@ -242,9 +243,6 @@ class SecretsClient(BaseService):
+      @@ -250,9 +251,6 @@ class SecretsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -32062,7 +32737,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -548,9 +546,6 @@ class SecretsClient(BaseService):
+      @@ -572,9 +570,6 @@ class SecretsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -32072,7 +32747,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -972,7 +967,11 @@ class AsyncSecretsClient(SecretsClient):
+      @@ -1004,7 +999,11 @@ class AsyncSecretsClient(SecretsClient):
                )
        
                async def _paginate():
@@ -32085,7 +32760,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1092,7 +1091,11 @@ class AsyncSecretsClient(SecretsClient):
+      @@ -1124,7 +1123,11 @@ class AsyncSecretsClient(SecretsClient):
                )
        
                async def _paginate():
@@ -32119,9 +32794,11 @@ patches:
             SecretsListBadRequestResponse_adapter,
         )
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             ConflictEncoded,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             HostedLocalTaskRequirements,
             InternalServerErrorEncoded,
             NotFoundEncoded,
@@ -32150,6 +32827,8 @@ patches:
             SecretsUpsertRequest,
             SecretsUpsertRequestScope,
             SecretWriteResult,
+            ServiceUnavailableEncoded,
+            TooManyRequestsEncoded,
             UnauthorizedEncoded,
         )
         from ..net.transport.serializer import Serializer
@@ -32333,7 +33012,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -32417,7 +33100,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -32490,7 +33177,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -32559,7 +33250,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -32634,7 +33329,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -32724,7 +33423,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -32785,7 +33488,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("DELETE")
                 )
@@ -33474,19 +34181,19 @@ patches:
                 return HttpResponse(data=data, response=self._client._last_response)
     user_owned: true
   - id: patch-1347619e
-    content_hash: sha256:256b1ff657bbbbf318b8aabedd18480cb7ae0c0e042b94df43b0a49f2e024a5d
+    content_hash: sha256:dbb5c63a94c400055830be133a5cfab0c2a73a9cb64282206c41e469d51fb999
     original_commit: 1347619e6ff1701dddd7b8bb6766cc1044fa5a06
     original_message: Fix the new job-outcomes pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 990c54178fb8e4fc968b8f198bb18b99ee350b6b
+    base_generation: e9734ff6dda8f90b313020bd6ff6d502debd4f8c
     files:
       - src/harbor_client/jobs/client.py
     patch_content: |
       diff --git a/src/harbor_client/jobs/client.py b/src/harbor_client/jobs/client.py
-      index d19d0a5..1a643b8 100644
+      index c052545..dbbbe93 100644
       --- a/src/harbor_client/jobs/client.py
       +++ b/src/harbor_client/jobs/client.py
-      @@ -1204,6 +1204,7 @@ class JobsClient(BaseService):
+      @@ -1254,6 +1254,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobSummary]
                """
@@ -33494,7 +34201,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_optional().validate(state, "state")
-      @@ -1272,9 +1273,6 @@ class JobsClient(BaseService):
+      @@ -1326,9 +1327,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -33504,7 +34211,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1456,6 +1454,7 @@ class JobsClient(BaseService):
+      @@ -1514,6 +1512,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobTaskSummary]
                """
@@ -33512,7 +34219,7 @@ patches:
        
                Validator(str).validate(job_id, "job_id")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1512,9 +1511,6 @@ class JobsClient(BaseService):
+      @@ -1574,9 +1573,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -33522,7 +34229,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1707,9 +1703,6 @@ class JobsClient(BaseService):
+      @@ -1777,9 +1773,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -33532,7 +34239,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -2612,7 +2605,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2690,7 +2683,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -33545,7 +34252,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2702,7 +2699,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2780,7 +2777,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -33558,7 +34265,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2778,7 +2779,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2856,7 +2857,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -33588,6 +34295,7 @@ patches:
         )
         from ..types.jobs_list_bad_request_response import JobsListBadRequestResponse_adapter
         from ..types import (
+            BadGatewayEncoded,
             BadRequestEncoded,
             CancelJobRequest,
             ConflictEncoded,
@@ -33597,6 +34305,7 @@ patches:
             EvaluationComparison,
             FilterValuesResponse,
             ForbiddenEncoded,
+            GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             JobArtifactType,
             JobOverview,
@@ -33929,7 +34638,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -34007,7 +34720,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -34058,7 +34775,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -34116,7 +34837,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -34174,7 +34899,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("PATCH")
                     .set_body(request_body)
@@ -34235,6 +34964,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -34318,7 +35050,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
                     .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -34375,7 +35109,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -34446,7 +35184,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -34519,6 +35261,9 @@ patches:
                     .add_error(404, NotFoundEncoded)
                     .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -34575,7 +35320,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -34633,7 +35382,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                 )
@@ -34700,7 +35453,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -34836,7 +35593,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -34969,7 +35730,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -35074,7 +35839,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -35154,7 +35923,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("POST")
                     .set_body(request_body)
@@ -35266,7 +36039,11 @@ patches:
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
+                            .add_error(429, TooManyRequestsEncoded)
                             .add_error(500, InternalServerErrorEncoded)
+                            .add_error(502, BadGatewayEncoded)
+                            .add_error(503, ServiceUnavailableEncoded)
+                            .add_error(504, GatewayTimeoutEncoded)
                             .serialize()
                             .set_method("GET")
                         )
@@ -35332,7 +36109,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -35382,7 +36163,11 @@ patches:
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
