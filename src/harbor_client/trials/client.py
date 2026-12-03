@@ -8,11 +8,13 @@ from ..types.trials_list_bad_request_response import (
     TrialsListBadRequestResponse_adapter,
 )
 from ..types import (
+    BadGatewayEncoded,
     BadRequestEncoded,
     CancelTrialRequest,
     ConflictEncoded,
     CreatedResultTrial,
     ForbiddenEncoded,
+    GatewayTimeoutEncoded,
     InternalServerErrorEncoded,
     NotFoundEncoded,
     ResultModelUsage,
@@ -20,6 +22,7 @@ from ..types import (
     ResultTrialCreateAgent,
     RetryTrialResponse,
     RunState,
+    ServiceUnavailableEncoded,
     StorageCopyResult,
     StorageDownload,
     TooManyRequestsEncoded,
@@ -238,7 +241,11 @@ class TrialsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("GET")
         )
@@ -346,7 +353,6 @@ class TrialsClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[TrialSummary]
         """
-        self = self._for_one_call()
 
         Validator(str).is_array().is_optional().validate(task, "task")
         Validator(RunState).is_array().is_optional().validate(state, "state")
@@ -431,7 +437,11 @@ class TrialsClient(BaseService):
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -442,6 +452,9 @@ class TrialsClient(BaseService):
                     else construct_lenient(TrialPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -539,7 +552,11 @@ class TrialsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
             .set_body(request_body)
@@ -724,7 +741,11 @@ class TrialsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("GET")
         )
@@ -903,7 +924,11 @@ class TrialsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("GET")
         )
@@ -959,7 +984,11 @@ class TrialsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
         )
@@ -1017,7 +1046,11 @@ class TrialsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
         )
@@ -1084,7 +1117,11 @@ class TrialsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
             .set_body(request_body)
@@ -1141,7 +1178,11 @@ class TrialsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
         )
@@ -1201,6 +1242,9 @@ class TrialsClient(BaseService):
             .add_error(404, NotFoundEncoded)
             .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("GET")
         )
@@ -1272,6 +1316,9 @@ class TrialsClient(BaseService):
             .add_error(404, NotFoundEncoded)
             .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
             .set_body(request_body)
@@ -1768,11 +1815,7 @@ class AsyncTrialsClient(TrialsClient):
         )
 
         async def _paginate():
-            pages = iter(sync_pager.iter_pages())
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    break
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)

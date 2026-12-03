@@ -4,9 +4,11 @@ from .client import HarborAPIClient, AsyncHarborAPIClient
 from .net.environment import HarborApiClientEnvironment
 from .version import __version__
 from .errors import (
+    BadGatewayError,
     BadRequestError,
     ConflictError,
     ForbiddenError,
+    GatewayTimeoutError,
     InternalServerError,
     NotFoundError,
     ServiceUnavailableError,
@@ -44,6 +46,3 @@ def __getattr__(name):
 
 def __dir__():
     return sorted(set(globals()) | set(dir(_models)) | set(_LAZY_EXPORTS))
-
-# Preserve the established environment import across generator naming changes.
-from .net.environment import HarborAPIClientEnvironment

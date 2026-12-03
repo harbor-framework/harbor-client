@@ -17,9 +17,11 @@ from ..types.secrets_list_bad_request_response import (
     SecretsListBadRequestResponse_adapter,
 )
 from ..types import (
+    BadGatewayEncoded,
     BadRequestEncoded,
     ConflictEncoded,
     ForbiddenEncoded,
+    GatewayTimeoutEncoded,
     HostedLocalTaskRequirements,
     InternalServerErrorEncoded,
     NotFoundEncoded,
@@ -48,6 +50,8 @@ from ..types import (
     SecretsUpsertRequest,
     SecretsUpsertRequestScope,
     SecretWriteResult,
+    ServiceUnavailableEncoded,
+    TooManyRequestsEncoded,
     UnauthorizedEncoded,
 )
 from ..net.transport.serializer import Serializer
@@ -194,7 +198,6 @@ class SecretsClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[SecretMetadata]
         """
-        self = self._for_one_call()
 
         Validator(str).is_optional().validate(organization_id, "organization_id")
         Validator(str).is_optional().validate(job_id, "job_id")
@@ -231,7 +234,11 @@ class SecretsClient(BaseService):
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -242,6 +249,9 @@ class SecretsClient(BaseService):
                     else construct_lenient(SecretMetadataPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -315,7 +325,11 @@ class SecretsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
             .set_body(request_body)
@@ -388,7 +402,11 @@ class SecretsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
             .set_body(request_body)
@@ -457,7 +475,11 @@ class SecretsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
             .set_body(request_body)
@@ -532,7 +554,11 @@ class SecretsClient(BaseService):
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -545,6 +571,9 @@ class SecretsClient(BaseService):
                     )
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -622,7 +651,11 @@ class SecretsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
             .set_body(request_body)
@@ -683,7 +716,11 @@ class SecretsClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("DELETE")
         )
@@ -967,11 +1004,7 @@ class AsyncSecretsClient(SecretsClient):
         )
 
         async def _paginate():
-            pages = sync_pager.iter_pages()
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    return
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -1091,11 +1124,7 @@ class AsyncSecretsClient(SecretsClient):
         )
 
         async def _paginate():
-            pages = sync_pager.iter_pages()
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    return
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)

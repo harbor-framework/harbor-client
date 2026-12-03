@@ -13,11 +13,15 @@ from ..types import (
     ApiKeyMetadata,
     ApiKeyMetadataPage,
     ApiKeysListBadRequestResponse,
+    BadGatewayEncoded,
     BadRequestEncoded,
     ConflictEncoded,
     ForbiddenEncoded,
+    GatewayTimeoutEncoded,
     InternalServerErrorEncoded,
     NotFoundEncoded,
+    ServiceUnavailableEncoded,
+    TooManyRequestsEncoded,
     UnauthorizedEncoded,
 )
 from ..net.transport.serializer import Serializer
@@ -108,7 +112,6 @@ class ApiKeysClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[ApiKeyMetadata]
         """
-        self = self._for_one_call()
 
         Validator(str).is_optional().validate(page_size, "page_size")
         Validator(str).is_optional().validate(cursor, "cursor")
@@ -133,7 +136,11 @@ class ApiKeysClient(BaseService):
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
                     .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
                     .serialize()
                     .set_method("GET")
                 )
@@ -144,6 +151,9 @@ class ApiKeysClient(BaseService):
                     else construct_lenient(ApiKeyMetadataPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -199,7 +209,13 @@ class ApiKeysClient(BaseService):
                 "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
             )
             .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
             .set_body(request_body)
@@ -250,7 +266,11 @@ class ApiKeysClient(BaseService):
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
             .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
             .serialize()
             .set_method("POST")
         )
@@ -355,11 +375,7 @@ class AsyncApiKeysClient(ApiKeysClient):
         )
 
         async def _paginate():
-            pages = sync_pager.iter_pages()
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    return
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
