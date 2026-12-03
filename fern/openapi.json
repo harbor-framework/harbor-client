@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Harbor API",
-    "version": "2026-12-01",
-    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-01` header with every request. This is the latest version."
+    "version": "2026-12-02.collections",
+    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-02.collections` header with every request. This is the latest version."
   },
   "paths": {
     "/v1/organizations/{organization_id}": {
@@ -29,9 +29,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -117,9 +117,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -213,9 +213,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -370,9 +370,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -514,9 +514,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -627,9 +627,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -741,9 +741,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -874,9 +874,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -1014,9 +1014,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -1176,9 +1176,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -1285,9 +1285,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -1410,9 +1410,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -1554,9 +1554,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -1675,9 +1675,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -1812,9 +1812,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -1944,9 +1944,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -2080,9 +2080,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -2199,9 +2199,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -2296,9 +2296,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -2414,9 +2414,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -2512,9 +2512,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -2611,9 +2611,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -2946,6 +2946,21 @@
             "required": false
           },
           {
+            "name": "collection_ids",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "description": "Restrict to trials that are members of any of these collections and readable by the caller, each listed once; combined with job_id and job_ids by intersection. Members the caller cannot read are left out without a trace; each collection's summary counts them as hidden. With attempts=latest, each logical trial's newest readable member of the union. Not found, without saying which, when any listed collection is missing or not visible to the caller. Order and repeats do not change the result."
+            },
+            "required": false
+          },
+          {
             "name": "page_size",
             "in": "query",
             "schema": {
@@ -3043,9 +3058,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -3146,9 +3161,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -3500,6 +3515,21 @@
             "required": false
           },
           {
+            "name": "collection_ids",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "description": "Restrict to trials that are members of any of these collections and readable by the caller, each listed once; combined with job_id and job_ids by intersection. Members the caller cannot read are left out without a trace; each collection's summary counts them as hidden. With attempts=latest, each logical trial's newest readable member of the union. Not found, without saying which, when any listed collection is missing or not visible to the caller. Order and repeats do not change the result."
+            },
+            "required": false
+          },
+          {
             "name": "page_size",
             "in": "query",
             "schema": {
@@ -3597,9 +3627,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -3947,6 +3977,21 @@
             "required": false
           },
           {
+            "name": "collection_ids",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "description": "Restrict to trials that are members of any of these collections and readable by the caller, each listed once; combined with job_id and job_ids by intersection. Members the caller cannot read are left out without a trace; each collection's summary counts them as hidden. With attempts=latest, each logical trial's newest readable member of the union. Not found, without saying which, when any listed collection is missing or not visible to the caller. Order and repeats do not change the result."
+            },
+            "required": false
+          },
+          {
             "name": "field",
             "in": "query",
             "schema": {
@@ -3980,9 +4025,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -4315,6 +4360,21 @@
             "required": false
           },
           {
+            "name": "collection_ids",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "description": "Restrict to trials that are members of any of these collections and readable by the caller, each listed once; combined with job_id and job_ids by intersection. Members the caller cannot read are left out without a trace; each collection's summary counts them as hidden. With attempts=latest, each logical trial's newest readable member of the union. Not found, without saying which, when any listed collection is missing or not visible to the caller. Order and repeats do not change the result."
+            },
+            "required": false
+          },
+          {
             "name": "field",
             "in": "query",
             "schema": {
@@ -4348,9 +4408,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -4683,6 +4743,21 @@
             "required": false
           },
           {
+            "name": "collection_ids",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "description": "Restrict to trials that are members of any of these collections and readable by the caller, each listed once; combined with job_id and job_ids by intersection. Members the caller cannot read are left out without a trace; each collection's summary counts them as hidden. With attempts=latest, each logical trial's newest readable member of the union. Not found, without saying which, when any listed collection is missing or not visible to the caller. Order and repeats do not change the result."
+            },
+            "required": false
+          },
+          {
             "name": "limit",
             "in": "query",
             "schema": {
@@ -4697,9 +4772,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -4771,7 +4846,7 @@
             }
           }
         },
-        "description": "The agent option paths the matching trials set and how many trials have each value. Each path's values are counted under every filter except that path's own option selection. Requires job_id or job_ids."
+        "description": "The agent option paths the matching trials set and how many trials have each value. Each path's values are counted under every filter except that path's own option selection. Requires job_id, job_ids or collection_ids."
       }
     },
     "/v1/rollouts/options": {
@@ -5033,6 +5108,21 @@
             "required": false
           },
           {
+            "name": "collection_ids",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "description": "Restrict to trials that are members of any of these collections and readable by the caller, each listed once; combined with job_id and job_ids by intersection. Members the caller cannot read are left out without a trace; each collection's summary counts them as hidden. With attempts=latest, each logical trial's newest readable member of the union. Not found, without saying which, when any listed collection is missing or not visible to the caller. Order and repeats do not change the result."
+            },
+            "required": false
+          },
+          {
             "name": "limit",
             "in": "query",
             "schema": {
@@ -5047,9 +5137,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -5156,9 +5246,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -5275,9 +5365,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -5394,9 +5484,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -5513,9 +5603,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -5632,9 +5722,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -5761,9 +5851,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -5890,9 +5980,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -6009,9 +6099,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -6109,9 +6199,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -6178,9 +6268,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -6315,9 +6405,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -6453,9 +6543,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -6560,9 +6650,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -6674,9 +6764,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -6763,9 +6853,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -6861,9 +6951,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -6954,15 +7044,27 @@
             "required": true
           },
           {
+            "name": "attempts",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "latest"
+              ]
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -7057,9 +7159,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -7192,9 +7294,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -7319,9 +7421,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -7437,9 +7539,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -7573,9 +7675,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -7691,9 +7793,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -7833,9 +7935,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -7995,9 +8097,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -8167,9 +8269,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -8285,9 +8387,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -8403,9 +8505,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -8697,9 +8799,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -8968,9 +9070,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -9193,9 +9295,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -9298,9 +9400,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -9540,9 +9642,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -10307,9 +10409,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -10413,9 +10515,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -10512,9 +10614,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -10609,9 +10711,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -10902,9 +11004,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -11001,9 +11103,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -11154,9 +11256,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -11295,9 +11397,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -11398,9 +11500,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -11627,9 +11729,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -11797,9 +11899,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -11909,9 +12011,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -12093,9 +12195,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -12281,9 +12383,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -12516,9 +12618,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -12654,9 +12756,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -12791,9 +12893,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -12880,9 +12982,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
@@ -13008,9 +13110,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-01"
+                "2026-12-02.collections"
               ],
-              "default": "2026-12-01"
+              "default": "2026-12-02.collections"
             }
           }
         ],
