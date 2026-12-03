@@ -94,6 +94,7 @@ _MODEL_TO_MODULE = {
     "JobTrialStatusItemCanceledOne": "job_trial_status_item",
     "JobTrialStatusItemTotalOne": "job_trial_status_item",
     "JobResponse": "job_response",
+    "JobsGetRequestAttempts": "jobs_get_request_attempts",
     "JobsRenameRequest": "jobs_rename_request",
     "RenameJobResponse": "rename_job_response",
     "JobArtifactType": "job_artifact_type",
