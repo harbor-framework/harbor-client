@@ -984,6 +984,16 @@ Create a personal API key using a signed-in user session. Harbor API keys and ex
 - `page_size`
 - `cursor`
 
+## SessionsClient
+
+### `client.sessions.create`
+
+`POST /v1/sessions`
+
+**Parameters:**
+
+- `session_id`
+
 ## SecretsClient
 
 ### `client.secrets.list`

@@ -1,10 +1,10 @@
-# HarborApiClient Python SDK 0.6.0<a id="harborapiclient-python-sdk-060"></a>
+# HarborApiClient Python SDK 0.7.0<a id="harborapiclient-python-sdk-070"></a>
 
 Welcome to the HarborApiClient SDK documentation. This guide will help you get started with integrating and using the HarborApiClient SDK in your project.
 
 ## Versions<a id="versions"></a>
 
-- SDK version: `0.6.0`
+- SDK version: `0.7.0`
 
 ## About the API<a id="about-the-api"></a>
 
@@ -240,6 +240,7 @@ The SDK provides various services to interact with the API.
 | api_keys      |
 | agents        |
 | leaderboards  |
+| sessions      |
 | secrets       |
 | storage       |
 
@@ -392,6 +393,7 @@ The SDK includes several models that represent the data structures used in API r
 | LeaderboardsCreateRequest                         |                                                                                                                                                                                                                                                                                                                                                |
 | CreateLeaderboardResponse                         |                                                                                                                                                                                                                                                                                                                                                |
 | LeaderboardTrialLinkPage                          |                                                                                                                                                                                                                                                                                                                                                |
+| RelaySession                                      |                                                                                                                                                                                                                                                                                                                                                |
 | SecretMetadataPage                                |                                                                                                                                                                                                                                                                                                                                                |
 | SecretsListRequestStatusFilter                    |                                                                                                                                                                                                                                                                                                                                                |
 | SecretsListRequestAllTags                         | Include every stored secret tag. Omitted or false retains default-tag-only listing.                                                                                                                                                                                                                                                            |
@@ -553,6 +555,7 @@ The SDK includes several models that represent the data structures used in API r
 | ServiceUnavailableEncoded                         |                                                                                                                                                                                                                                                                                                                                                |
 | GatewayTimeoutEncoded                             |                                                                                                                                                                                                                                                                                                                                                |
 | ConflictEncoded                                   |                                                                                                                                                                                                                                                                                                                                                |
+| GoneEncoded                                       |                                                                                                                                                                                                                                                                                                                                                |
 | SecretReplacementRequiredEncoded                  |                                                                                                                                                                                                                                                                                                                                                |
 | SecretReplacementStaleEncoded                     |                                                                                                                                                                                                                                                                                                                                                |
 | ExistingSecretSummary                             |                                                                                                                                                                                                                                                                                                                                                |
