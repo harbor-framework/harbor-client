@@ -10,6 +10,15 @@
 
 - `organization_id` (required)
 
+### `client.organizations.delete`
+
+`DELETE /v1/organizations/{organization_id}`
+
+**Parameters:**
+
+- `organization_id` (required)
+- `confirm_name` (required)
+
 ### `client.organizations.get_by_name`
 
 `GET /v1/organizations/by-name/{name}`
@@ -17,6 +26,14 @@
 **Parameters:**
 
 - `name` (required)
+
+### `client.organizations.leave`
+
+`POST /v1/organizations/{organization_id}/leave`
+
+**Parameters:**
+
+- `organization_id` (required)
 
 ### `client.organizations.ensure`
 
