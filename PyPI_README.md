@@ -1,10 +1,10 @@
-# HarborApiClient Python SDK 0.7.0<a id="harborapiclient-python-sdk-070"></a>
+# HarborApiClient Python SDK 0.8.0<a id="harborapiclient-python-sdk-080"></a>
 
 Welcome to the HarborApiClient SDK documentation. This guide will help you get started with integrating and using the HarborApiClient SDK in your project.
 
 ## Versions<a id="versions"></a>
 
-- SDK version: `0.7.0`
+- SDK version: `0.8.0`
 
 ## About the API<a id="about-the-api"></a>
 
@@ -148,7 +148,7 @@ response = client.jobs.list(
     ],
     created_after="created_after",
     created_before="created_before",
-    organization_id="b5d0AEAb-9E82-7f6e-AAcF-05a20B3eed20",
+    organization_id="8995DBf4-cEBd-aEE8-EA3E-911f21AeE08d",
     page_size="50",
     cursor="cursor",
     sort="id",
@@ -210,7 +210,7 @@ async def main():
     source=source,
     created_after="created_after",
     created_before="created_before",
-    organization_id="b5d0AEAb-9E82-7f6e-AAcF-05a20B3eed20",
+    organization_id="8995DBf4-cEBd-aEE8-EA3E-911f21AeE08d",
     page_size="50",
     cursor="cursor",
     sort="id"
@@ -256,6 +256,8 @@ The SDK includes several models that represent the data structures used in API r
 | Name                                              | Description                                                                                                                                                                                                                                                                                                                                    |
 | :------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | OrganizationDetail                                |                                                                                                                                                                                                                                                                                                                                                |
+| DeletedOrganization                               |                                                                                                                                                                                                                                                                                                                                                |
+| RemovedMember                                     |                                                                                                                                                                                                                                                                                                                                                |
 | OrganizationsEnsureRequest                        |                                                                                                                                                                                                                                                                                                                                                |
 | EnsureOrganizationResponse                        |                                                                                                                                                                                                                                                                                                                                                |
 | PackagesSetVisibilityRequest                      |                                                                                                                                                                                                                                                                                                                                                |
