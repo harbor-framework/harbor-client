@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Harbor API",
-    "version": "2026-12-03.relay",
-    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-03.relay` header with every request. This is the latest version."
+    "version": "2026-12-04.display-updates",
+    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-04.display-updates` header with every request. This is the latest version."
   },
   "paths": {
     "/v1/organizations/{organization_id}": {
@@ -29,9 +29,301 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "description": "OrganizationDetail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "organizations"
+        ],
+        "operationId": "organizations.delete",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "confirm_name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-04.display-updates"
+              ],
+              "default": "2026-12-04.display-updates"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "DeletedOrganization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedOrganization"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/organizations/by-name/{name}": {
+      "get": {
+        "tags": [
+          "organizations"
+        ],
+        "operationId": "organizations.getByName",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-04.display-updates"
+              ],
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -145,18 +437,19 @@
         }
       }
     },
-    "/v1/organizations/by-name/{name}": {
-      "get": {
+    "/v1/organizations/{organization_id}/leave": {
+      "post": {
         "tags": [
           "organizations"
         ],
-        "operationId": "organizations.getByName",
+        "operationId": "organizations.leave",
         "parameters": [
           {
-            "name": "name",
+            "name": "organization_id",
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             },
             "required": true
           },
@@ -167,25 +460,24 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
         "security": [
           {
             "bearer": []
-          },
-          {}
+          }
         ],
         "responses": {
           "200": {
-            "description": "OrganizationDetail",
+            "description": "RemovedMember",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/OrganizationDetail"
+                  "$ref": "#/components/schemas/RemovedMember"
                 }
               }
             }
@@ -313,9 +605,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -510,9 +802,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -694,9 +986,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -847,9 +1139,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -1001,9 +1293,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -1174,9 +1466,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -1354,9 +1646,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -1556,9 +1848,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -1705,9 +1997,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -1870,9 +2162,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -2054,9 +2346,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -2215,9 +2507,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -2392,9 +2684,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -2564,9 +2856,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -2730,9 +3022,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -2879,9 +3171,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -3016,9 +3308,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -3174,9 +3466,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -3312,9 +3604,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -3451,9 +3743,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -3938,9 +4230,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -4081,9 +4373,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -4587,9 +4879,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -5025,9 +5317,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -5448,9 +5740,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -5852,9 +6144,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -6257,9 +6549,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -6406,9 +6698,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -6565,9 +6857,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -6724,9 +7016,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -6883,9 +7175,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -7042,9 +7334,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -7211,9 +7503,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -7380,9 +7672,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -7549,9 +7841,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -7699,9 +7991,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -7907,9 +8199,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -8061,9 +8353,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -8338,9 +8630,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -8492,9 +8784,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -8671,9 +8963,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -8817,9 +9109,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -8956,9 +9248,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -9128,9 +9420,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -9306,9 +9598,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -9507,9 +9799,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -9672,9 +9964,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -9861,9 +10153,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -10012,9 +10304,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -10170,9 +10462,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -10315,9 +10607,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -10444,9 +10736,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -10621,9 +10913,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -10799,9 +11091,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -10966,9 +11258,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -11120,9 +11412,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -11249,9 +11541,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -11387,9 +11679,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -11538,9 +11830,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -11675,9 +11967,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -11850,9 +12142,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -12007,9 +12299,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -12155,9 +12447,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -12321,9 +12613,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -12479,9 +12771,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -12661,9 +12953,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -12853,9 +13145,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -13055,9 +13347,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -13213,9 +13505,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -13371,9 +13663,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -13705,9 +13997,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -14016,9 +14308,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -14281,9 +14573,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -14426,9 +14718,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -14693,9 +14985,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -15605,9 +15897,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -16412,9 +16704,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -16558,9 +16850,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -16697,9 +16989,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -16834,9 +17126,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -17167,9 +17459,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -17306,9 +17598,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -17499,9 +17791,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -17680,9 +17972,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -17823,9 +18115,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -18092,9 +18384,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -18246,9 +18538,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -18450,9 +18742,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -18602,9 +18894,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -18826,9 +19118,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -19054,9 +19346,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -19329,9 +19621,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -19507,9 +19799,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -19684,9 +19976,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -19813,9 +20105,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -19971,9 +20263,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-03.relay"
+                "2026-12-04.display-updates"
               ],
-              "default": "2026-12-03.relay"
+              "default": "2026-12-04.display-updates"
             }
           }
         ],
@@ -24290,6 +24582,10 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 9007199254740991
+          },
+          "is_hosted": {
+            "type": "boolean",
+            "description": "Whether the row links trials and every linked trial the caller can read comes from a job Harbor Hub launched and ran. A trial whose job the caller cannot read counts as not hosted."
           }
         },
         "required": [
@@ -24301,7 +24597,8 @@
           "status",
           "created_at",
           "updated_at",
-          "n_trials"
+          "n_trials",
+          "is_hosted"
         ],
         "additionalProperties": false
       },
@@ -26517,6 +26814,14 @@
           "name": {
             "type": "string"
           },
+          "title": {
+            "type": "string",
+            "description": "The job's display title: its name, unless a rename set another."
+          },
+          "is_hosted": {
+            "type": "boolean",
+            "description": "Whether Harbor Hub launched the job and ran its trials on hosted infrastructure, rather than a client uploading its results. Set when the job is created and never changed."
+          },
           "state": {
             "$ref": "#/components/schemas/RunState"
           },
@@ -26585,6 +26890,8 @@
           "organization_id",
           "created_by",
           "name",
+          "title",
+          "is_hosted",
           "state",
           "rollouts",
           "n_retries",
@@ -26803,6 +27110,14 @@
           "name": {
             "type": "string"
           },
+          "title": {
+            "type": "string",
+            "description": "The job's display title: its name, unless a rename set another."
+          },
+          "is_hosted": {
+            "type": "boolean",
+            "description": "Whether Harbor Hub launched the job and ran its trials on hosted infrastructure, rather than a client uploading its results. Set when the job is created and never changed."
+          },
           "state": {
             "$ref": "#/components/schemas/RunState"
           },
@@ -26898,6 +27213,8 @@
           "organization_id",
           "created_by",
           "name",
+          "title",
+          "is_hosted",
           "state",
           "rollouts",
           "n_retries",
@@ -32664,6 +32981,30 @@
           "remaining_public_sources",
           "affected_third_party_dataset_count",
           "cascaded_packages"
+        ],
+        "additionalProperties": false
+      },
+      "RemovedMember": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "additionalProperties": false
+      },
+      "DeletedOrganization": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
         ],
         "additionalProperties": false
       },
