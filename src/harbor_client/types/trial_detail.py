@@ -29,6 +29,8 @@ TrialDetailPhase = typing.Union[
 class TrialDetail(BaseModel):
     """TrialDetail
 
+    :param experimental_snapshots: experimental_snapshots, defaults to None
+    :type experimental_snapshots: bool, optional
     :param created_at: created_at
     :type created_at: str
     :param updated_at: updated_at
@@ -56,7 +58,7 @@ class TrialDetail(BaseModel):
     :param model: model
     :type model: ModelIdentity
     :param rewards: rewards
-    :type rewards: Dict[str, Optional[float]]
+    :type rewards: Dict[str, float]
     :param usage: usage
     :type usage: Usage
     :param error_type: error_type
@@ -71,6 +73,7 @@ class TrialDetail(BaseModel):
     :type result: Dict[str, Any]
     """
 
+    experimental_snapshots: Optional[bool] = Field(default=None)
     created_at: str
     updated_at: str
     started_at: Optional[str]
@@ -86,7 +89,7 @@ class TrialDetail(BaseModel):
     task: TaskIdentity
     agent: AgentIdentity
     model: ModelIdentity
-    rewards: Optional[Dict[str, Optional[float]]]
+    rewards: Optional[Dict[str, float]]
     usage: Usage
     error_type: Optional[str]
     lock: Optional[Dict[str, Any]] = Field(

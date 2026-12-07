@@ -512,7 +512,7 @@ The agent option paths the matching trials set and how many trials have each val
 
 `POST /v1/trials/{trial_id}/pause`
 
-Pause this physical trial. Reusing the same Idempotency-Key does not reapply the command.
+Pause this trial. For an experimental snapshot trial, save a checkpoint and park the trial. Reuse the Idempotency-Key to retry the same operation.
 
 **Parameters:**
 
@@ -523,7 +523,7 @@ Pause this physical trial. Reusing the same Idempotency-Key does not reapply the
 
 `POST /v1/trials/{trial_id}/resume`
 
-Resume this physical trial. Reusing the same Idempotency-Key does not reapply the command.
+Resume this trial. For an experimental snapshot trial, restore its durable pause checkpoint. Reuse the Idempotency-Key to retry the same operation.
 
 **Parameters:**
 

@@ -13,7 +13,7 @@ from .agent_identity import AgentIdentity
 from .model_identity import ModelIdentity
 from .usage import Usage
 
-TrialSummaryPhase = typing.Union[
+SnapshotTrialSummaryPhase = typing.Union[
     typing.Literal[
         "environment_setup",
         "agent_setup",
@@ -26,8 +26,8 @@ TrialSummaryPhase = typing.Union[
 ]
 
 
-class TrialSummary(BaseModel):
-    """TrialSummary
+class SnapshotTrialSummary(BaseModel):
+    """SnapshotTrialSummary
 
     :param created_at: created_at
     :type created_at: str
@@ -48,7 +48,7 @@ class TrialSummary(BaseModel):
     :param retry_ids: All readable attempts of this logical trial, newest first, including this attempt.
     :type retry_ids: List[str]
     :param phase: phase
-    :type phase: TrialSummaryPhase
+    :type phase: SnapshotTrialSummaryPhase
     :param task: task
     :type task: TaskIdentity
     :param agent: agent
@@ -56,11 +56,13 @@ class TrialSummary(BaseModel):
     :param model: model
     :type model: ModelIdentity
     :param rewards: rewards
-    :type rewards: Dict[str, Optional[float]]
+    :type rewards: Dict[str, float]
     :param usage: usage
     :type usage: Usage
     :param error_type: error_type
     :type error_type: str
+    :param experimental_snapshots: experimental_snapshots, defaults to None
+    :type experimental_snapshots: bool, optional
     """
 
     created_at: str
@@ -74,10 +76,11 @@ class TrialSummary(BaseModel):
     retry_ids: List[str] = Field(
         description="All readable attempts of this logical trial, newest first, including this attempt."
     )
-    phase: Optional[TrialSummaryPhase]
+    phase: Optional[SnapshotTrialSummaryPhase]
     task: TaskIdentity
     agent: AgentIdentity
     model: ModelIdentity
-    rewards: Optional[Dict[str, Optional[float]]]
+    rewards: Optional[Dict[str, float]]
     usage: Usage
     error_type: Optional[str]
+    experimental_snapshots: Optional[bool] = Field(default=None)

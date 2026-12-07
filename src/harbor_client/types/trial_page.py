@@ -5,14 +5,14 @@ from typing import Optional
 from typing import Any
 from typing import Union
 from .utils.base_model import BaseModel
-from .trial_summary import TrialSummary
+from .snapshot_trial_summary import SnapshotTrialSummary
 
 
 class TrialPage(BaseModel):
     """TrialPage
 
     :param items: items
-    :type items: List[TrialSummary]
+    :type items: List[SnapshotTrialSummary]
     :param total: total
     :type total: int
     :param next_cursor: Opaque cursor for the next page, or null on the last page. Pass it back unchanged as cursor; its contents and format may change without notice.
@@ -21,7 +21,7 @@ class TrialPage(BaseModel):
     :type prev_cursor: str
     """
 
-    items: List[TrialSummary]
+    items: List[SnapshotTrialSummary]
     total: int
     next_cursor: Optional[str] = Field(
         description="Opaque cursor for the next page, or null on the last page. Pass it back unchanged as cursor; its contents and format may change without notice."

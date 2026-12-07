@@ -39,11 +39,11 @@ from ..types import (
     RolloutsListRequestTerminal,
     RunState,
     ServiceUnavailableEncoded,
+    SnapshotTrialSummary,
     TooManyRequestsEncoded,
     TrialFilterValuesResponse,
     TrialOptionsResponse,
     TrialPage,
-    TrialSummary,
     UnauthorizedEncoded,
 )
 from ..net.transport.serializer import Serializer
@@ -252,7 +252,7 @@ class RolloutsClient(BaseService):
         sort: RolloutsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> SyncPager[TrialSummary]:
+    ) -> SyncPager[SnapshotTrialSummary]:
         """list
 
         :param task: task, defaults to None
@@ -311,9 +311,8 @@ class RolloutsClient(BaseService):
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
         :return: The parsed response data.
-        :rtype: SyncPager[TrialSummary]
+        :rtype: SyncPager[SnapshotTrialSummary]
         """
-        self = self._for_one_call()
 
         Validator(str).is_array().is_optional().validate(task, "task")
         Validator(RunState).is_array().is_optional().validate(state, "state")
@@ -356,7 +355,7 @@ class RolloutsClient(BaseService):
 
         resolved_config = self._get_resolved_config(self._list_config, request_options)
 
-        def _paginate() -> Generator[List[TrialSummary], None, None]:
+        def _paginate() -> Generator[List[SnapshotTrialSummary], None, None]:
             nonlocal cursor
             while True:
                 serialized_request = (
@@ -413,6 +412,9 @@ class RolloutsClient(BaseService):
                     else construct_lenient(TrialPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -1102,7 +1104,7 @@ class RawRolloutsClient:
         sort: RolloutsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[SyncPager[TrialSummary]]:
+    ) -> HttpResponse[SyncPager[SnapshotTrialSummary]]:
         data = RolloutsClient.list(
             self._client,
             **dict[str, Any](
@@ -1389,7 +1391,7 @@ class AsyncRolloutsClient(RolloutsClient):
         sort: RolloutsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
+    ) -> AsyncPager[SnapshotTrialSummary]:  # type: ignore[override]
         sync_pager = super().list(
             **dict[str, Any](
                 {
@@ -1429,11 +1431,7 @@ class AsyncRolloutsClient(RolloutsClient):
         )
 
         async def _paginate():
-            pages = iter(sync_pager.iter_pages())
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    break
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -1664,7 +1662,7 @@ class AsyncRawRolloutsClient:
         sort: RolloutsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[AsyncPager[TrialSummary]]:
+    ) -> HttpResponse[AsyncPager[SnapshotTrialSummary]]:
         data = AsyncRolloutsClient.list(
             self._client,
             **dict[str, Any](
