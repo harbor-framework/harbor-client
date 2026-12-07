@@ -196,14 +196,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 6.17.0
-current_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+  - commit_sha: 6e371962eee3e313ed6b2825665ac86365e047b2
+    tree_hash: ac57f873da0b57df561b0a86a0d6af0d4378e90a
+    timestamp: 2026-12-07T21:56:43.260Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 6.17.0
+current_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
 patches:
   - id: patch-dfc12c0a
-    content_hash: sha256:2b61b960aae50391c5c352ea78b43492ba2c7672ff59b781c81227d9caedae6a
+    content_hash: sha256:f32259f56a9fd0df47afc157bb4bc16d50d4936ffea11f58ba77339386c710b6
     original_commit: dfc12c0a7350b8f9b13312b9009ba99c34d071a0
     original_message: Preserve SDK contract fixes and standalone package checks
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - pyproject.toml
       - src/harbor_client/api_keys/client.py
@@ -224,7 +230,7 @@ patches:
       - src/harbor_client/types/utils/cast_models.py
     patch_content: |
       diff --git a/pyproject.toml b/pyproject.toml
-      index 14b32e2..98ceb56 100644
+      index 35908fe..3b7ee3d 100644
       --- a/pyproject.toml
       +++ b/pyproject.toml
       @@ -1,3 +1,9 @@
@@ -239,7 +245,7 @@ patches:
        build-backend = "setuptools.build_meta"
       @@ -6,8 +12,8 @@ build-backend = "setuptools.build_meta"
        name = "harbor-framework-client"
-       version = "0.8.0"
+       version = "0.9.0"
        description = """Typed synchronous and asynchronous clients for the Harbor API."""
       -readme = "PyPI_README.md"
       -requires-python = ">=3.9"
@@ -502,7 +508,7 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/net/transport/serializer.py b/src/harbor_client/net/transport/serializer.py
-      index f8aa7ef..b722ed7 100644
+      index 18c269f..ee971a7 100644
       --- a/src/harbor_client/net/transport/serializer.py
       +++ b/src/harbor_client/net/transport/serializer.py
       @@ -481,7 +481,7 @@ class Serializer:
@@ -693,18 +699,18 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/trials/client.py b/src/harbor_client/trials/client.py
-      index d7a57ce..6e64d80 100644
+      index 6af43ad..e11acb4 100644
       --- a/src/harbor_client/trials/client.py
       +++ b/src/harbor_client/trials/client.py
-      @@ -354,6 +354,7 @@ class TrialsClient(BaseService):
+      @@ -358,6 +358,7 @@ class TrialsClient(BaseService):
                :return: The parsed response data.
-               :rtype: SyncPager[TrialSummary]
+               :rtype: SyncPager[SnapshotTrialSummary]
                """
       +        self = self._for_one_call()
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -454,9 +455,6 @@ class TrialsClient(BaseService):
+      @@ -458,9 +459,6 @@ class TrialsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -714,7 +720,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1817,7 +1815,11 @@ class AsyncTrialsClient(TrialsClient):
+      @@ -1821,7 +1819,11 @@ class AsyncTrialsClient(TrialsClient):
                )
        
                async def _paginate():
@@ -868,7 +874,7 @@ patches:
 
         [project]
         name = "harbor-framework-client"
-        version = "0.8.0"
+        version = "0.9.0"
         description = """Typed synchronous and asynchronous clients for the Harbor API."""
         readme = "README.md"
         requires-python = ">=3.12"
@@ -6234,14 +6240,14 @@ patches:
                 self.errors: dict[int, ApiError] = {}
                 self.config: Optional["SdkConfig"] = config
 
-                self.headers["User-Agent"] = "harbor-framework-client/0.8.0"
+                self.headers["User-Agent"] = "harbor-framework-client/0.9.0"
                 self.headers["X-Fern-Language"] = "Python"
                 self.headers["X-Fern-Runtime"] = f"python/{platform.python_version()}"
                 self.headers["X-Fern-Platform"] = (
                     f"{platform.system().lower()}/{platform.release()}"
                 )
                 self.headers["X-Fern-SDK-Name"] = "harbor-framework-client"
-                self.headers["X-Fern-SDK-Version"] = "0.8.0"
+                self.headers["X-Fern-SDK-Version"] = "0.9.0"
 
                 # Apply default headers, FIRST contributor of a header name winning (FSDK-1671).
                 #
@@ -10487,6 +10493,8 @@ patches:
         from ..types.utils.sentinel import SENTINEL
         from ..types.utils.cast_models import cast_models
         from ..types.utils.base_model import construct_lenient
+        from ..types.trials_resume_response import TrialsResumeResponse_adapter
+        from ..types.trials_pause_response import TrialsPauseResponse_adapter
         from ..types.trials_list_bad_request_response import (
             TrialsListBadRequestResponse_adapter,
         )
@@ -10507,6 +10515,7 @@ patches:
             RetryTrialResponse,
             RunState,
             ServiceUnavailableEncoded,
+            SnapshotTrialSummary,
             StorageCopyResult,
             StorageDownload,
             TooManyRequestsEncoded,
@@ -10534,7 +10543,8 @@ patches:
             TrialsListRequestRetried,
             TrialsListRequestSort,
             TrialsListRequestTerminal,
-            TrialSummary,
+            TrialsPauseResponse,
+            TrialsResumeResponse,
             UnauthorizedEncoded,
         )
         from ..net.transport.serializer import Serializer
@@ -10776,7 +10786,7 @@ patches:
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> SyncPager[TrialSummary]:
+            ) -> SyncPager[SnapshotTrialSummary]:
                 """list
 
                 :param task: task, defaults to None
@@ -10835,7 +10845,7 @@ patches:
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: SyncPager[TrialSummary]
+                :rtype: SyncPager[SnapshotTrialSummary]
                 """
                 self = self._for_one_call()
 
@@ -10880,7 +10890,7 @@ patches:
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
-                def _paginate() -> Generator[List[TrialSummary], None, None]:
+                def _paginate() -> Generator[List[SnapshotTrialSummary], None, None]:
                     nonlocal cursor
                     while True:
                         serialized_request = (
@@ -11433,8 +11443,8 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> TrialResponse:
-                """Pause this physical trial. Reusing the same Idempotency-Key does not reapply the command.
+            ) -> TrialsPauseResponse:
+                """Pause this trial. For an experimental snapshot trial, save a checkpoint and park the trial. Reuse the Idempotency-Key to retry the same operation.
 
                 :param trial_id: trial_id
                 :type trial_id: str
@@ -11444,7 +11454,7 @@ patches:
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: TrialResponse
+                :rtype: TrialsPauseResponse
                 """
 
                 Validator(str).validate(trial_id, "trial_id")
@@ -11480,9 +11490,9 @@ patches:
                     None
                     if response in (b"", "")
                     else (
-                        TrialResponse.model_validate(response)
+                        TrialsPauseResponse_adapter.validate_python(response)
                         if should_validate_response(resolved_config)
-                        else construct_lenient(TrialResponse, response)
+                        else construct_lenient(TrialsPauseResponse, response)
                     )
                 )
 
@@ -11493,8 +11503,8 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> TrialResponse:
-                """Resume this physical trial. Reusing the same Idempotency-Key does not reapply the command.
+            ) -> TrialsResumeResponse:
+                """Resume this trial. For an experimental snapshot trial, restore its durable pause checkpoint. Reuse the Idempotency-Key to retry the same operation.
 
                 :param trial_id: trial_id
                 :type trial_id: str
@@ -11504,7 +11514,7 @@ patches:
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: TrialResponse
+                :rtype: TrialsResumeResponse
                 """
 
                 Validator(str).validate(trial_id, "trial_id")
@@ -11542,9 +11552,9 @@ patches:
                     None
                     if response in (b"", "")
                     else (
-                        TrialResponse.model_validate(response)
+                        TrialsResumeResponse_adapter.validate_python(response)
                         if should_validate_response(resolved_config)
-                        else construct_lenient(TrialResponse, response)
+                        else construct_lenient(TrialsResumeResponse, response)
                     )
                 )
 
@@ -11868,7 +11878,7 @@ patches:
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[SyncPager[TrialSummary]]:
+            ) -> HttpResponse[SyncPager[SnapshotTrialSummary]]:
                 data = TrialsClient.list(
                     self._client,
                     **dict[str, Any](
@@ -12108,7 +12118,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[TrialResponse]:
+            ) -> HttpResponse[TrialsPauseResponse]:
                 data = TrialsClient.pause(
                     self._client,
                     trial_id,
@@ -12123,7 +12133,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[TrialResponse]:
+            ) -> HttpResponse[TrialsResumeResponse]:
                 data = TrialsClient.resume(
                     self._client,
                     trial_id,
@@ -12258,7 +12268,7 @@ patches:
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
+            ) -> AsyncPager[SnapshotTrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
                     **dict[str, Any](
                         {
@@ -12500,7 +12510,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> Awaitable[TrialResponse]:  # type: ignore[override]
+            ) -> Awaitable[TrialsPauseResponse]:  # type: ignore[override]
                 return to_async(super().pause)(
                     trial_id, idempotency_key=idempotency_key, request_options=request_options
                 )
@@ -12511,7 +12521,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> Awaitable[TrialResponse]:  # type: ignore[override]
+            ) -> Awaitable[TrialsResumeResponse]:  # type: ignore[override]
                 return to_async(super().resume)(
                     trial_id, idempotency_key=idempotency_key, request_options=request_options
                 )
@@ -12628,7 +12638,7 @@ patches:
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[AsyncPager[TrialSummary]]:
+            ) -> HttpResponse[AsyncPager[SnapshotTrialSummary]]:
                 data = AsyncTrialsClient.list(
                     self._client,
                     **dict[str, Any](
@@ -12868,7 +12878,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[TrialResponse]:
+            ) -> HttpResponse[TrialsPauseResponse]:
                 data = await AsyncTrialsClient.pause(
                     self._client,
                     trial_id,
@@ -12883,7 +12893,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[TrialResponse]:
+            ) -> HttpResponse[TrialsResumeResponse]:
                 data = await AsyncTrialsClient.resume(
                     self._client,
                     trial_id,
@@ -14304,11 +14314,11 @@ patches:
             return cast(F, wrapper)
     user_owned: true
   - id: patch-54e30fcc
-    content_hash: sha256:fcec60a738af3f38cb33d49d9c4cef28f0272fda2d7e0b7b2b0dedf51c746193
+    content_hash: sha256:f89df04ee404b8ce81211ca76d5456519f295274e4b43b3eac31d8026b19dad4
     original_commit: 54e30fcc2e70a5a25ca8ce220dff7fec9d3ac537
     original_message: Align typed execution controls and rollout cursor behavior
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/types/jobs_submit_response.py
@@ -14316,12 +14326,12 @@ patches:
       - src/harbor_client/types/trial_detail.py
     patch_content: |
       diff --git a/src/harbor_client/rollouts/client.py b/src/harbor_client/rollouts/client.py
-      index c555f8b..057870d 100644
+      index b9e01c6..e1888b1 100644
       --- a/src/harbor_client/rollouts/client.py
       +++ b/src/harbor_client/rollouts/client.py
       @@ -313,6 +313,7 @@ class RolloutsClient(BaseService):
                :return: The parsed response data.
-               :rtype: SyncPager[TrialSummary]
+               :rtype: SyncPager[SnapshotTrialSummary]
                """
       +        self = self._for_one_call()
        
@@ -14373,10 +14383,10 @@ patches:
        
        RolloutsListBadRequestResponse_adapter = TypeAdapter(RolloutsListBadRequestResponse)
       diff --git a/src/harbor_client/types/trial_detail.py b/src/harbor_client/types/trial_detail.py
-      index d52cd18..f1e1462 100644
+      index 20dec6f..f5e685d 100644
       --- a/src/harbor_client/types/trial_detail.py
       +++ b/src/harbor_client/types/trial_detail.py
-      @@ -56,7 +56,7 @@ class TrialDetail(BaseModel):
+      @@ -58,7 +58,7 @@ class TrialDetail(BaseModel):
            :param model: model
            :type model: ModelIdentity
            :param rewards: rewards
@@ -14385,7 +14395,7 @@ patches:
            :param usage: usage
            :type usage: Usage
            :param error_type: error_type
-      @@ -86,7 +86,7 @@ class TrialDetail(BaseModel):
+      @@ -89,7 +89,7 @@ class TrialDetail(BaseModel):
            task: TaskIdentity
            agent: AgentIdentity
            model: ModelIdentity
@@ -14437,11 +14447,11 @@ patches:
             RolloutsListRequestTerminal,
             RunState,
             ServiceUnavailableEncoded,
+            SnapshotTrialSummary,
             TooManyRequestsEncoded,
             TrialFilterValuesResponse,
             TrialOptionsResponse,
             TrialPage,
-            TrialSummary,
             UnauthorizedEncoded,
         )
         from ..net.transport.serializer import Serializer
@@ -14650,7 +14660,7 @@ patches:
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> SyncPager[TrialSummary]:
+            ) -> SyncPager[SnapshotTrialSummary]:
                 """list
 
                 :param task: task, defaults to None
@@ -14709,7 +14719,7 @@ patches:
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: SyncPager[TrialSummary]
+                :rtype: SyncPager[SnapshotTrialSummary]
                 """
                 self = self._for_one_call()
 
@@ -14754,7 +14764,7 @@ patches:
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
-                def _paginate() -> Generator[List[TrialSummary], None, None]:
+                def _paginate() -> Generator[List[SnapshotTrialSummary], None, None]:
                     nonlocal cursor
                     while True:
                         serialized_request = (
@@ -15500,7 +15510,7 @@ patches:
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[SyncPager[TrialSummary]]:
+            ) -> HttpResponse[SyncPager[SnapshotTrialSummary]]:
                 data = RolloutsClient.list(
                     self._client,
                     **dict[str, Any](
@@ -15787,7 +15797,7 @@ patches:
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
+            ) -> AsyncPager[SnapshotTrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
                     **dict[str, Any](
                         {
@@ -16062,7 +16072,7 @@ patches:
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[AsyncPager[TrialSummary]]:
+            ) -> HttpResponse[AsyncPager[SnapshotTrialSummary]]:
                 data = AsyncRolloutsClient.list(
                     self._client,
                     **dict[str, Any](
@@ -16381,6 +16391,8 @@ patches:
         class TrialDetail(BaseModel):
             """TrialDetail
 
+            :param experimental_snapshots: experimental_snapshots, defaults to None
+            :type experimental_snapshots: bool, optional
             :param created_at: created_at
             :type created_at: str
             :param updated_at: updated_at
@@ -16423,6 +16435,7 @@ patches:
             :type result: Dict[str, Any]
             """
 
+            experimental_snapshots: Optional[bool] = Field(default=None)
             created_at: str
             updated_at: str
             started_at: Optional[str]
@@ -16455,20 +16468,20 @@ patches:
             )
     user_owned: true
   - id: patch-7c950c27
-    content_hash: sha256:cfb3ead6aff7c3d31a7afef551e1c2c6afde34006f200dd416b91bdcb81fb180
+    content_hash: sha256:8ddecf3f93107fc28d1f2bc27390987f175f6ca026d428cfdff1a81ce8a38e70
     original_commit: 7c950c27c3f8157028cedf5326ca844a31a54e66
     original_message: Preserve nullable reward-map entries in execution responses
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/types/trial_detail.py
-      - src/harbor_client/types/trial_summary.py
+      - src/harbor_client/types/snapshot_trial_summary.py
     patch_content: |
-      diff --git a/src/harbor_client/types/trial_detail.py b/src/harbor_client/types/trial_detail.py
-      index d52cd18..f1e1462 100644
-      --- a/src/harbor_client/types/trial_detail.py
-      +++ b/src/harbor_client/types/trial_detail.py
-      @@ -56,7 +56,7 @@ class TrialDetail(BaseModel):
+      diff --git a/src/harbor_client/types/snapshot_trial_summary.py b/src/harbor_client/types/snapshot_trial_summary.py
+      index fb2e11f..e231436 100644
+      --- a/src/harbor_client/types/snapshot_trial_summary.py
+      +++ b/src/harbor_client/types/snapshot_trial_summary.py
+      @@ -56,7 +56,7 @@ class SnapshotTrialSummary(BaseModel):
            :param model: model
            :type model: ModelIdentity
            :param rewards: rewards
@@ -16477,7 +16490,29 @@ patches:
            :param usage: usage
            :type usage: Usage
            :param error_type: error_type
-      @@ -86,7 +86,7 @@ class TrialDetail(BaseModel):
+      @@ -80,7 +80,7 @@ class SnapshotTrialSummary(BaseModel):
+           task: TaskIdentity
+           agent: AgentIdentity
+           model: ModelIdentity
+      -    rewards: Optional[Dict[str, float]]
+      +    rewards: Optional[Dict[str, Optional[float]]]
+           usage: Usage
+           error_type: Optional[str]
+           experimental_snapshots: Optional[bool] = Field(default=None)
+      diff --git a/src/harbor_client/types/trial_detail.py b/src/harbor_client/types/trial_detail.py
+      index 20dec6f..f5e685d 100644
+      --- a/src/harbor_client/types/trial_detail.py
+      +++ b/src/harbor_client/types/trial_detail.py
+      @@ -58,7 +58,7 @@ class TrialDetail(BaseModel):
+           :param model: model
+           :type model: ModelIdentity
+           :param rewards: rewards
+      -    :type rewards: Dict[str, float]
+      +    :type rewards: Dict[str, Optional[float]]
+           :param usage: usage
+           :type usage: Usage
+           :param error_type: error_type
+      @@ -89,7 +89,7 @@ class TrialDetail(BaseModel):
            task: TaskIdentity
            agent: AgentIdentity
            model: ModelIdentity
@@ -16486,27 +16521,6 @@ patches:
            usage: Usage
            error_type: Optional[str]
            lock: Optional[Dict[str, Any]] = Field(
-      diff --git a/src/harbor_client/types/trial_summary.py b/src/harbor_client/types/trial_summary.py
-      index e55e2d5..0004203 100644
-      --- a/src/harbor_client/types/trial_summary.py
-      +++ b/src/harbor_client/types/trial_summary.py
-      @@ -56,7 +56,7 @@ class TrialSummary(BaseModel):
-           :param model: model
-           :type model: ModelIdentity
-           :param rewards: rewards
-      -    :type rewards: Dict[str, float]
-      +    :type rewards: Dict[str, Optional[float]]
-           :param usage: usage
-           :type usage: Usage
-           :param error_type: error_type
-      @@ -78,6 +78,6 @@ class TrialSummary(BaseModel):
-           task: TaskIdentity
-           agent: AgentIdentity
-           model: ModelIdentity
-      -    rewards: Optional[Dict[str, float]]
-      +    rewards: Optional[Dict[str, Optional[float]]]
-           usage: Usage
-           error_type: Optional[str]
     theirs_snapshot:
       src/harbor_client/types/trial_detail.py: |
         from __future__ import annotations
@@ -16540,6 +16554,8 @@ patches:
         class TrialDetail(BaseModel):
             """TrialDetail
 
+            :param experimental_snapshots: experimental_snapshots, defaults to None
+            :type experimental_snapshots: bool, optional
             :param created_at: created_at
             :type created_at: str
             :param updated_at: updated_at
@@ -16582,6 +16598,7 @@ patches:
             :type result: Dict[str, Any]
             """
 
+            experimental_snapshots: Optional[bool] = Field(default=None)
             created_at: str
             updated_at: str
             started_at: Optional[str]
@@ -16612,7 +16629,7 @@ patches:
             result: Optional[Dict[str, Any]] = Field(
                 description="Full execution result when supplied by the backend; otherwise null. Stored results can also be read through artifact transfers."
             )
-      src/harbor_client/types/trial_summary.py: |
+      src/harbor_client/types/snapshot_trial_summary.py: |
         from __future__ import annotations
         import typing
         from typing import List
@@ -16628,7 +16645,7 @@ patches:
         from .model_identity import ModelIdentity
         from .usage import Usage
 
-        TrialSummaryPhase = typing.Union[
+        SnapshotTrialSummaryPhase = typing.Union[
             typing.Literal[
                 "environment_setup",
                 "agent_setup",
@@ -16641,8 +16658,8 @@ patches:
         ]
 
 
-        class TrialSummary(BaseModel):
-            """TrialSummary
+        class SnapshotTrialSummary(BaseModel):
+            """SnapshotTrialSummary
 
             :param created_at: created_at
             :type created_at: str
@@ -16663,7 +16680,7 @@ patches:
             :param retry_ids: All readable attempts of this logical trial, newest first, including this attempt.
             :type retry_ids: List[str]
             :param phase: phase
-            :type phase: TrialSummaryPhase
+            :type phase: SnapshotTrialSummaryPhase
             :param task: task
             :type task: TaskIdentity
             :param agent: agent
@@ -16676,6 +16693,8 @@ patches:
             :type usage: Usage
             :param error_type: error_type
             :type error_type: str
+            :param experimental_snapshots: experimental_snapshots, defaults to None
+            :type experimental_snapshots: bool, optional
             """
 
             created_at: str
@@ -16689,20 +16708,21 @@ patches:
             retry_ids: List[str] = Field(
                 description="All readable attempts of this logical trial, newest first, including this attempt."
             )
-            phase: Optional[TrialSummaryPhase]
+            phase: Optional[SnapshotTrialSummaryPhase]
             task: TaskIdentity
             agent: AgentIdentity
             model: ModelIdentity
             rewards: Optional[Dict[str, Optional[float]]]
             usage: Usage
             error_type: Optional[str]
+            experimental_snapshots: Optional[bool] = Field(default=None)
     user_owned: true
   - id: patch-081259ba
     content_hash: sha256:b90a665b4916b159c296d8179d93a7dcdb6ff275561e8c8361f6b65e6284b551
     original_commit: 081259ba6a8b25cae8c12b2fec964f9eaacab618
     original_message: Preserve nullable RewardValue exports and package typing marker
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/types/reward_value.py
     patch_content: |
@@ -16722,11 +16742,11 @@ patches:
         RewardValue = Optional[float]
     user_owned: true
   - id: patch-bcfdf292
-    content_hash: sha256:5902f988e47f17a60f5cddf58191add40b06a5db9c176a30400697e125cd1bd6
+    content_hash: sha256:7047947c6bc71c2ebb6568d4886ce22f908e68d0cbddba50bcc2888106b1eb29
     original_commit: bcfdf29264deb0ec4b0f35fdda0a397f93913e94
     original_message: Keep native service ordering and limit Replay edits to pager fixes
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/jobs/client.py
       - src/harbor_client/rollouts/client.py
@@ -16822,12 +16842,12 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/rollouts/client.py b/src/harbor_client/rollouts/client.py
-      index c555f8b..057870d 100644
+      index b9e01c6..e1888b1 100644
       --- a/src/harbor_client/rollouts/client.py
       +++ b/src/harbor_client/rollouts/client.py
       @@ -313,6 +313,7 @@ class RolloutsClient(BaseService):
                :return: The parsed response data.
-               :rtype: SyncPager[TrialSummary]
+               :rtype: SyncPager[SnapshotTrialSummary]
                """
       +        self = self._for_one_call()
        
@@ -16857,18 +16877,18 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/trials/client.py b/src/harbor_client/trials/client.py
-      index d7a57ce..6e64d80 100644
+      index 6af43ad..e11acb4 100644
       --- a/src/harbor_client/trials/client.py
       +++ b/src/harbor_client/trials/client.py
-      @@ -354,6 +354,7 @@ class TrialsClient(BaseService):
+      @@ -358,6 +358,7 @@ class TrialsClient(BaseService):
                :return: The parsed response data.
-               :rtype: SyncPager[TrialSummary]
+               :rtype: SyncPager[SnapshotTrialSummary]
                """
       +        self = self._for_one_call()
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -454,9 +455,6 @@ class TrialsClient(BaseService):
+      @@ -458,9 +459,6 @@ class TrialsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -16878,7 +16898,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1817,7 +1815,11 @@ class AsyncTrialsClient(TrialsClient):
+      @@ -1821,7 +1819,11 @@ class AsyncTrialsClient(TrialsClient):
                )
        
                async def _paginate():
@@ -20328,11 +20348,11 @@ patches:
             RolloutsListRequestTerminal,
             RunState,
             ServiceUnavailableEncoded,
+            SnapshotTrialSummary,
             TooManyRequestsEncoded,
             TrialFilterValuesResponse,
             TrialOptionsResponse,
             TrialPage,
-            TrialSummary,
             UnauthorizedEncoded,
         )
         from ..net.transport.serializer import Serializer
@@ -20541,7 +20561,7 @@ patches:
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> SyncPager[TrialSummary]:
+            ) -> SyncPager[SnapshotTrialSummary]:
                 """list
 
                 :param task: task, defaults to None
@@ -20600,7 +20620,7 @@ patches:
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: SyncPager[TrialSummary]
+                :rtype: SyncPager[SnapshotTrialSummary]
                 """
                 self = self._for_one_call()
 
@@ -20645,7 +20665,7 @@ patches:
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
-                def _paginate() -> Generator[List[TrialSummary], None, None]:
+                def _paginate() -> Generator[List[SnapshotTrialSummary], None, None]:
                     nonlocal cursor
                     while True:
                         serialized_request = (
@@ -21391,7 +21411,7 @@ patches:
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[SyncPager[TrialSummary]]:
+            ) -> HttpResponse[SyncPager[SnapshotTrialSummary]]:
                 data = RolloutsClient.list(
                     self._client,
                     **dict[str, Any](
@@ -21678,7 +21698,7 @@ patches:
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
+            ) -> AsyncPager[SnapshotTrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
                     **dict[str, Any](
                         {
@@ -21953,7 +21973,7 @@ patches:
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[AsyncPager[TrialSummary]]:
+            ) -> HttpResponse[AsyncPager[SnapshotTrialSummary]]:
                 data = AsyncRolloutsClient.list(
                     self._client,
                     **dict[str, Any](
@@ -22196,6 +22216,8 @@ patches:
         from ..types.utils.sentinel import SENTINEL
         from ..types.utils.cast_models import cast_models
         from ..types.utils.base_model import construct_lenient
+        from ..types.trials_resume_response import TrialsResumeResponse_adapter
+        from ..types.trials_pause_response import TrialsPauseResponse_adapter
         from ..types.trials_list_bad_request_response import (
             TrialsListBadRequestResponse_adapter,
         )
@@ -22216,6 +22238,7 @@ patches:
             RetryTrialResponse,
             RunState,
             ServiceUnavailableEncoded,
+            SnapshotTrialSummary,
             StorageCopyResult,
             StorageDownload,
             TooManyRequestsEncoded,
@@ -22243,7 +22266,8 @@ patches:
             TrialsListRequestRetried,
             TrialsListRequestSort,
             TrialsListRequestTerminal,
-            TrialSummary,
+            TrialsPauseResponse,
+            TrialsResumeResponse,
             UnauthorizedEncoded,
         )
         from ..net.transport.serializer import Serializer
@@ -22485,7 +22509,7 @@ patches:
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> SyncPager[TrialSummary]:
+            ) -> SyncPager[SnapshotTrialSummary]:
                 """list
 
                 :param task: task, defaults to None
@@ -22544,7 +22568,7 @@ patches:
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: SyncPager[TrialSummary]
+                :rtype: SyncPager[SnapshotTrialSummary]
                 """
                 self = self._for_one_call()
 
@@ -22589,7 +22613,7 @@ patches:
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
-                def _paginate() -> Generator[List[TrialSummary], None, None]:
+                def _paginate() -> Generator[List[SnapshotTrialSummary], None, None]:
                     nonlocal cursor
                     while True:
                         serialized_request = (
@@ -23142,8 +23166,8 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> TrialResponse:
-                """Pause this physical trial. Reusing the same Idempotency-Key does not reapply the command.
+            ) -> TrialsPauseResponse:
+                """Pause this trial. For an experimental snapshot trial, save a checkpoint and park the trial. Reuse the Idempotency-Key to retry the same operation.
 
                 :param trial_id: trial_id
                 :type trial_id: str
@@ -23153,7 +23177,7 @@ patches:
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: TrialResponse
+                :rtype: TrialsPauseResponse
                 """
 
                 Validator(str).validate(trial_id, "trial_id")
@@ -23189,9 +23213,9 @@ patches:
                     None
                     if response in (b"", "")
                     else (
-                        TrialResponse.model_validate(response)
+                        TrialsPauseResponse_adapter.validate_python(response)
                         if should_validate_response(resolved_config)
-                        else construct_lenient(TrialResponse, response)
+                        else construct_lenient(TrialsPauseResponse, response)
                     )
                 )
 
@@ -23202,8 +23226,8 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> TrialResponse:
-                """Resume this physical trial. Reusing the same Idempotency-Key does not reapply the command.
+            ) -> TrialsResumeResponse:
+                """Resume this trial. For an experimental snapshot trial, restore its durable pause checkpoint. Reuse the Idempotency-Key to retry the same operation.
 
                 :param trial_id: trial_id
                 :type trial_id: str
@@ -23213,7 +23237,7 @@ patches:
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: TrialResponse
+                :rtype: TrialsResumeResponse
                 """
 
                 Validator(str).validate(trial_id, "trial_id")
@@ -23251,9 +23275,9 @@ patches:
                     None
                     if response in (b"", "")
                     else (
-                        TrialResponse.model_validate(response)
+                        TrialsResumeResponse_adapter.validate_python(response)
                         if should_validate_response(resolved_config)
-                        else construct_lenient(TrialResponse, response)
+                        else construct_lenient(TrialsResumeResponse, response)
                     )
                 )
 
@@ -23577,7 +23601,7 @@ patches:
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[SyncPager[TrialSummary]]:
+            ) -> HttpResponse[SyncPager[SnapshotTrialSummary]]:
                 data = TrialsClient.list(
                     self._client,
                     **dict[str, Any](
@@ -23817,7 +23841,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[TrialResponse]:
+            ) -> HttpResponse[TrialsPauseResponse]:
                 data = TrialsClient.pause(
                     self._client,
                     trial_id,
@@ -23832,7 +23856,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[TrialResponse]:
+            ) -> HttpResponse[TrialsResumeResponse]:
                 data = TrialsClient.resume(
                     self._client,
                     trial_id,
@@ -23967,7 +23991,7 @@ patches:
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
+            ) -> AsyncPager[SnapshotTrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
                     **dict[str, Any](
                         {
@@ -24209,7 +24233,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> Awaitable[TrialResponse]:  # type: ignore[override]
+            ) -> Awaitable[TrialsPauseResponse]:  # type: ignore[override]
                 return to_async(super().pause)(
                     trial_id, idempotency_key=idempotency_key, request_options=request_options
                 )
@@ -24220,7 +24244,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> Awaitable[TrialResponse]:  # type: ignore[override]
+            ) -> Awaitable[TrialsResumeResponse]:  # type: ignore[override]
                 return to_async(super().resume)(
                     trial_id, idempotency_key=idempotency_key, request_options=request_options
                 )
@@ -24337,7 +24361,7 @@ patches:
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[AsyncPager[TrialSummary]]:
+            ) -> HttpResponse[AsyncPager[SnapshotTrialSummary]]:
                 data = AsyncTrialsClient.list(
                     self._client,
                     **dict[str, Any](
@@ -24577,7 +24601,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[TrialResponse]:
+            ) -> HttpResponse[TrialsPauseResponse]:
                 data = await AsyncTrialsClient.pause(
                     self._client,
                     trial_id,
@@ -24592,7 +24616,7 @@ patches:
                 *,
                 idempotency_key: str,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[TrialResponse]:
+            ) -> HttpResponse[TrialsResumeResponse]:
                 data = await AsyncTrialsClient.resume(
                     self._client,
                     trial_id,
@@ -24682,7 +24706,7 @@ patches:
     original_commit: d332059a9eac2c02fb2fc3b50005cdea1c8b04ad
     original_message: Use one checked public client over Fern generated bases
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/base_client.py
     patch_content: |
@@ -25871,7 +25895,7 @@ patches:
     original_commit: aff4821ec02f05f786650e9cb1c1594b8cb29cb0
     original_message: Preserve public exports and verify both client entry paths
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/__init__.py
       - src/harbor_client/environment.py
@@ -26021,7 +26045,7 @@ patches:
     original_commit: 0aef99d6d3a1dfae76a69853bea5de3c5c30b72b
     original_message: Keep response headers out of ApiError strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/net/transport/api_error.py
     patch_content: |
@@ -26166,7 +26190,7 @@ patches:
     original_commit: 554b6f7e83a0b97433dd5adf9e834ba71bd37e4a
     original_message: Keep credentials out of Request and Response strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/net/transport/request.py
       - src/harbor_client/net/transport/response.py
@@ -26854,7 +26878,7 @@ patches:
     original_commit: a8e5d1c2ba71ee2b477ffd7ff0568a31840cb2ac
     original_message: Show problem detail in typed API error strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/types/utils/base_error.py
     patch_content: |
@@ -27016,7 +27040,7 @@ patches:
     original_commit: e990fe29ca45dcbbbb59479ddefefb19b175fe4a
     original_message: Keep paging past empty batches on the new memberships and tags pagers
     original_author: Amp <amp@ampcode.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -29902,7 +29926,7 @@ patches:
     original_commit: 6455e14b954f8d3650a761ecb1534d8f42e55c44
     original_message: Restore the memberships and tags pager fixes Replay dropped
     original_author: Amp <amp@ampcode.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -32788,7 +32812,7 @@ patches:
     original_commit: eb035e11c4b376748ccd2a10e5f2d3efb2506ec8
     original_message: Fix the new registry-credentials pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/secrets/client.py
     patch_content: |
@@ -34262,7 +34286,7 @@ patches:
     original_commit: 1347619e6ff1701dddd7b8bb6766cc1044fa5a06
     original_message: Fix the new job-outcomes pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/jobs/client.py
     patch_content: |
@@ -37756,7 +37780,7 @@ patches:
     original_commit: 72527e2029d744bee83dbd312e69ea1bc28e3ee0
     original_message: Fix the new collection pagers and nullable delete like the other operations
     original_author: Amp <amp@ampcode.com>
-    base_generation: 2107c7640feff9ed55dab599ca5f5d4a3142f39f
+    base_generation: 6e371962eee3e313ed6b2825665ac86365e047b2
     files:
       - src/harbor_client/collections/client.py
     patch_content: |

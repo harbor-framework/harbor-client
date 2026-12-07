@@ -56,7 +56,7 @@ class SnapshotTrialSummary(BaseModel):
     :param model: model
     :type model: ModelIdentity
     :param rewards: rewards
-    :type rewards: Dict[str, float]
+    :type rewards: Dict[str, Optional[float]]
     :param usage: usage
     :type usage: Usage
     :param error_type: error_type
@@ -80,7 +80,7 @@ class SnapshotTrialSummary(BaseModel):
     task: TaskIdentity
     agent: AgentIdentity
     model: ModelIdentity
-    rewards: Optional[Dict[str, float]]
+    rewards: Optional[Dict[str, Optional[float]]]
     usage: Usage
     error_type: Optional[str]
     experimental_snapshots: Optional[bool] = Field(default=None)
