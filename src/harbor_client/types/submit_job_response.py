@@ -36,11 +36,9 @@ class SubmitJobResponse(BaseModel):
     :type agent_sources: List[AgentSource], optional
     :param session_id: session_id, defaults to None
     :type session_id: str, optional
-    :param relay_url: HTTP origin pinned to this relay job., defaults to None
+    :param relay_url: Session-scoped HTTP(S) URL for this relay job. Pass it and session_id to the Connector., defaults to None
     :type relay_url: str, optional
-    :param connector_url: Complete WebSocket URL for the training connector. Authenticate with the session owner's Harbor API key., defaults to None
-    :type connector_url: str, optional
-    :param session_websocket_url: Complete WebSocket URL for the training connector. Same value as connector_url., defaults to None
+    :param session_websocket_url: Complete WebSocket URL for the training connector. Authenticate with the session owner's Harbor API key., defaults to None
     :type session_websocket_url: str, optional
     """
 
@@ -56,13 +54,10 @@ class SubmitJobResponse(BaseModel):
     agent_sources: Optional[List[AgentSource]] = Field(default=None)
     session_id: Optional[str] = Field(default=None)
     relay_url: Optional[str] = Field(
-        default=None, description="HTTP origin pinned to this relay job."
-    )
-    connector_url: Optional[str] = Field(
         default=None,
-        description="Complete WebSocket URL for the training connector. Authenticate with the session owner's Harbor API key.",
+        description="Session-scoped HTTP(S) URL for this relay job. Pass it and session_id to the Connector.",
     )
     session_websocket_url: Optional[str] = Field(
         default=None,
-        description="Complete WebSocket URL for the training connector. Same value as connector_url.",
+        description="Complete WebSocket URL for the training connector. Authenticate with the session owner's Harbor API key.",
     )
