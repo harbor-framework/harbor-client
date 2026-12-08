@@ -202,14 +202,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 6.17.0
-current_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+  - commit_sha: 11477775a29ac76cb344ddee311c22994dbe5fe7
+    tree_hash: 49bfbebf286158cb37250974d31607d74f37f7b6
+    timestamp: 2026-12-08T20:58:43.358Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 6.17.0
+current_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
 patches:
   - id: patch-dfc12c0a
-    content_hash: sha256:3db212487c8e94b2762298fed1f958a9c562df96acb6b44b5fb0148cf0b8e5a4
+    content_hash: sha256:294e50f26a2be86629f530c0f3d7d9dc1f94f715ce5b2922f369ec57c40c00b2
     original_commit: dfc12c0a7350b8f9b13312b9009ba99c34d071a0
     original_message: Preserve SDK contract fixes and standalone package checks
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - pyproject.toml
       - src/harbor_client/api_keys/client.py
@@ -230,7 +236,7 @@ patches:
       - src/harbor_client/types/utils/cast_models.py
     patch_content: |
       diff --git a/pyproject.toml b/pyproject.toml
-      index 35908fe..3b7ee3d 100644
+      index 4e4c757..3b6168b 100644
       --- a/pyproject.toml
       +++ b/pyproject.toml
       @@ -1,3 +1,9 @@
@@ -245,7 +251,7 @@ patches:
        build-backend = "setuptools.build_meta"
       @@ -6,8 +12,8 @@ build-backend = "setuptools.build_meta"
        name = "harbor-framework-client"
-       version = "0.9.0"
+       version = "0.10.0"
        description = """Typed synchronous and asynchronous clients for the Harbor API."""
       -readme = "PyPI_README.md"
       -requires-python = ">=3.9"
@@ -508,7 +514,7 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/net/transport/serializer.py b/src/harbor_client/net/transport/serializer.py
-      index 18c269f..ee971a7 100644
+      index f4f2edc..03b3e31 100644
       --- a/src/harbor_client/net/transport/serializer.py
       +++ b/src/harbor_client/net/transport/serializer.py
       @@ -481,7 +481,7 @@ class Serializer:
@@ -874,7 +880,7 @@ patches:
 
         [project]
         name = "harbor-framework-client"
-        version = "0.9.0"
+        version = "0.10.0"
         description = """Typed synchronous and asynchronous clients for the Harbor API."""
         readme = "README.md"
         requires-python = ">=3.12"
@@ -6240,14 +6246,14 @@ patches:
                 self.errors: dict[int, ApiError] = {}
                 self.config: Optional["SdkConfig"] = config
 
-                self.headers["User-Agent"] = "harbor-framework-client/0.9.0"
+                self.headers["User-Agent"] = "harbor-framework-client/0.10.0"
                 self.headers["X-Fern-Language"] = "Python"
                 self.headers["X-Fern-Runtime"] = f"python/{platform.python_version()}"
                 self.headers["X-Fern-Platform"] = (
                     f"{platform.system().lower()}/{platform.release()}"
                 )
                 self.headers["X-Fern-SDK-Name"] = "harbor-framework-client"
-                self.headers["X-Fern-SDK-Version"] = "0.9.0"
+                self.headers["X-Fern-SDK-Version"] = "0.10.0"
 
                 # Apply default headers, FIRST contributor of a header name winning (FSDK-1671).
                 #
@@ -14318,7 +14324,7 @@ patches:
     original_commit: 54e30fcc2e70a5a25ca8ce220dff7fec9d3ac537
     original_message: Align typed execution controls and rollout cursor behavior
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/types/jobs_submit_response.py
@@ -16472,7 +16478,7 @@ patches:
     original_commit: 7c950c27c3f8157028cedf5326ca844a31a54e66
     original_message: Preserve nullable reward-map entries in execution responses
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/types/trial_detail.py
       - src/harbor_client/types/trial_summary.py
@@ -16722,7 +16728,7 @@ patches:
     original_commit: 081259ba6a8b25cae8c12b2fec964f9eaacab618
     original_message: Preserve nullable RewardValue exports and package typing marker
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/types/reward_value.py
     patch_content: |
@@ -16746,7 +16752,7 @@ patches:
     original_commit: bcfdf29264deb0ec4b0f35fdda0a397f93913e94
     original_message: Keep native service ordering and limit Replay edits to pager fixes
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/jobs/client.py
       - src/harbor_client/rollouts/client.py
@@ -24706,7 +24712,7 @@ patches:
     original_commit: d332059a9eac2c02fb2fc3b50005cdea1c8b04ad
     original_message: Use one checked public client over Fern generated bases
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/base_client.py
     patch_content: |
@@ -25895,7 +25901,7 @@ patches:
     original_commit: aff4821ec02f05f786650e9cb1c1594b8cb29cb0
     original_message: Preserve public exports and verify both client entry paths
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/__init__.py
       - src/harbor_client/environment.py
@@ -26045,7 +26051,7 @@ patches:
     original_commit: 0aef99d6d3a1dfae76a69853bea5de3c5c30b72b
     original_message: Keep response headers out of ApiError strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/net/transport/api_error.py
     patch_content: |
@@ -26190,7 +26196,7 @@ patches:
     original_commit: 554b6f7e83a0b97433dd5adf9e834ba71bd37e4a
     original_message: Keep credentials out of Request and Response strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/net/transport/request.py
       - src/harbor_client/net/transport/response.py
@@ -26878,7 +26884,7 @@ patches:
     original_commit: a8e5d1c2ba71ee2b477ffd7ff0568a31840cb2ac
     original_message: Show problem detail in typed API error strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/types/utils/base_error.py
     patch_content: |
@@ -27040,7 +27046,7 @@ patches:
     original_commit: e990fe29ca45dcbbbb59479ddefefb19b175fe4a
     original_message: Keep paging past empty batches on the new memberships and tags pagers
     original_author: Amp <amp@ampcode.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -29926,7 +29932,7 @@ patches:
     original_commit: 6455e14b954f8d3650a761ecb1534d8f42e55c44
     original_message: Restore the memberships and tags pager fixes Replay dropped
     original_author: Amp <amp@ampcode.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -32812,7 +32818,7 @@ patches:
     original_commit: eb035e11c4b376748ccd2a10e5f2d3efb2506ec8
     original_message: Fix the new registry-credentials pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/secrets/client.py
     patch_content: |
@@ -34286,7 +34292,7 @@ patches:
     original_commit: 1347619e6ff1701dddd7b8bb6766cc1044fa5a06
     original_message: Fix the new job-outcomes pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/jobs/client.py
     patch_content: |
@@ -37780,7 +37786,7 @@ patches:
     original_commit: 72527e2029d744bee83dbd312e69ea1bc28e3ee0
     original_message: Fix the new collection pagers and nullable delete like the other operations
     original_author: Amp <amp@ampcode.com>
-    base_generation: 02fc499eee78bfe6cb07b72f539cd934348b0ecb
+    base_generation: 11477775a29ac76cb344ddee311c22994dbe5fe7
     files:
       - src/harbor_client/collections/client.py
     patch_content: |
