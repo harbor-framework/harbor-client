@@ -4,6 +4,8 @@ from ..services.utils.base_service import BaseService
 from ..types.utils.sentinel import SENTINEL
 from ..types.utils.cast_models import cast_models
 from ..types.utils.base_model import construct_lenient
+from ..types.trials_resume_response import TrialsResumeResponse_adapter
+from ..types.trials_pause_response import TrialsPauseResponse_adapter
 from ..types.trials_list_bad_request_response import (
     TrialsListBadRequestResponse_adapter,
 )
@@ -51,6 +53,8 @@ from ..types import (
     TrialsListRequestRetried,
     TrialsListRequestSort,
     TrialsListRequestTerminal,
+    TrialsPauseResponse,
+    TrialsResumeResponse,
     TrialSummary,
     UnauthorizedEncoded,
 )
@@ -354,7 +358,6 @@ class TrialsClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[TrialSummary]
         """
-        self = self._for_one_call()
 
         Validator(str).is_array().is_optional().validate(task, "task")
         Validator(RunState).is_array().is_optional().validate(state, "state")
@@ -454,6 +457,9 @@ class TrialsClient(BaseService):
                     else construct_lenient(TrialPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -950,8 +956,8 @@ class TrialsClient(BaseService):
         *,
         idempotency_key: str,
         request_options: Optional[RequestOptions] = None,
-    ) -> TrialResponse:
-        """Pause this physical trial. Reusing the same Idempotency-Key does not reapply the command.
+    ) -> TrialsPauseResponse:
+        """Pause this trial. For an experimental snapshot trial, save a checkpoint and park the trial. Reuse the Idempotency-Key to retry the same operation.
 
         :param trial_id: trial_id
         :type trial_id: str
@@ -961,7 +967,7 @@ class TrialsClient(BaseService):
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
         :return: The parsed response data.
-        :rtype: TrialResponse
+        :rtype: TrialsPauseResponse
         """
 
         Validator(str).validate(trial_id, "trial_id")
@@ -997,9 +1003,9 @@ class TrialsClient(BaseService):
             None
             if response in (b"", "")
             else (
-                TrialResponse.model_validate(response)
+                TrialsPauseResponse_adapter.validate_python(response)
                 if should_validate_response(resolved_config)
-                else construct_lenient(TrialResponse, response)
+                else construct_lenient(TrialsPauseResponse, response)
             )
         )
 
@@ -1010,8 +1016,8 @@ class TrialsClient(BaseService):
         *,
         idempotency_key: str,
         request_options: Optional[RequestOptions] = None,
-    ) -> TrialResponse:
-        """Resume this physical trial. Reusing the same Idempotency-Key does not reapply the command.
+    ) -> TrialsResumeResponse:
+        """Resume this trial. For an experimental snapshot trial, restore its durable pause checkpoint. Reuse the Idempotency-Key to retry the same operation.
 
         :param trial_id: trial_id
         :type trial_id: str
@@ -1021,7 +1027,7 @@ class TrialsClient(BaseService):
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
         :return: The parsed response data.
-        :rtype: TrialResponse
+        :rtype: TrialsResumeResponse
         """
 
         Validator(str).validate(trial_id, "trial_id")
@@ -1059,9 +1065,9 @@ class TrialsClient(BaseService):
             None
             if response in (b"", "")
             else (
-                TrialResponse.model_validate(response)
+                TrialsResumeResponse_adapter.validate_python(response)
                 if should_validate_response(resolved_config)
-                else construct_lenient(TrialResponse, response)
+                else construct_lenient(TrialsResumeResponse, response)
             )
         )
 
@@ -1625,7 +1631,7 @@ class RawTrialsClient:
         *,
         idempotency_key: str,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[TrialResponse]:
+    ) -> HttpResponse[TrialsPauseResponse]:
         data = TrialsClient.pause(
             self._client,
             trial_id,
@@ -1640,7 +1646,7 @@ class RawTrialsClient:
         *,
         idempotency_key: str,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[TrialResponse]:
+    ) -> HttpResponse[TrialsResumeResponse]:
         data = TrialsClient.resume(
             self._client,
             trial_id,
@@ -1815,11 +1821,7 @@ class AsyncTrialsClient(TrialsClient):
         )
 
         async def _paginate():
-            pages = iter(sync_pager.iter_pages())
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    break
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -2017,7 +2019,7 @@ class AsyncTrialsClient(TrialsClient):
         *,
         idempotency_key: str,
         request_options: Optional[RequestOptions] = None,
-    ) -> Awaitable[TrialResponse]:  # type: ignore[override]
+    ) -> Awaitable[TrialsPauseResponse]:  # type: ignore[override]
         return to_async(super().pause)(
             trial_id, idempotency_key=idempotency_key, request_options=request_options
         )
@@ -2028,7 +2030,7 @@ class AsyncTrialsClient(TrialsClient):
         *,
         idempotency_key: str,
         request_options: Optional[RequestOptions] = None,
-    ) -> Awaitable[TrialResponse]:  # type: ignore[override]
+    ) -> Awaitable[TrialsResumeResponse]:  # type: ignore[override]
         return to_async(super().resume)(
             trial_id, idempotency_key=idempotency_key, request_options=request_options
         )
@@ -2385,7 +2387,7 @@ class AsyncRawTrialsClient:
         *,
         idempotency_key: str,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[TrialResponse]:
+    ) -> HttpResponse[TrialsPauseResponse]:
         data = await AsyncTrialsClient.pause(
             self._client,
             trial_id,
@@ -2400,7 +2402,7 @@ class AsyncRawTrialsClient:
         *,
         idempotency_key: str,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[TrialResponse]:
+    ) -> HttpResponse[TrialsResumeResponse]:
         data = await AsyncTrialsClient.resume(
             self._client,
             trial_id,
