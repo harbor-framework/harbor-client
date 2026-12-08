@@ -14,6 +14,8 @@ class RelaySession(BaseModel):
     :type relay_url: str
     :param connector_url: Complete WebSocket URL for the training connector. Authenticate with the session owner's Harbor API key.
     :type connector_url: str
+    :param session_websocket_url: Complete WebSocket URL for the training connector. Same value as connector_url.
+    :type session_websocket_url: str
     """
 
     session_id: str = Field(
@@ -22,4 +24,7 @@ class RelaySession(BaseModel):
     relay_url: str = Field(description="HTTP address scoped to this relay session.")
     connector_url: str = Field(
         description="Complete WebSocket URL for the training connector. Authenticate with the session owner's Harbor API key."
+    )
+    session_websocket_url: str = Field(
+        description="Complete WebSocket URL for the training connector. Same value as connector_url."
     )

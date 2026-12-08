@@ -40,6 +40,8 @@ class SubmitJobResponse(BaseModel):
     :type relay_url: str, optional
     :param connector_url: Complete WebSocket URL for the training connector. Authenticate with the session owner's Harbor API key., defaults to None
     :type connector_url: str, optional
+    :param session_websocket_url: Complete WebSocket URL for the training connector. Same value as connector_url., defaults to None
+    :type session_websocket_url: str, optional
     """
 
     job_id: str
@@ -59,4 +61,8 @@ class SubmitJobResponse(BaseModel):
     connector_url: Optional[str] = Field(
         default=None,
         description="Complete WebSocket URL for the training connector. Authenticate with the session owner's Harbor API key.",
+    )
+    session_websocket_url: Optional[str] = Field(
+        default=None,
+        description="Complete WebSocket URL for the training connector. Same value as connector_url.",
     )
