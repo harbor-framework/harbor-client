@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Harbor API",
-    "version": "2026-12-04.display-updates",
-    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-04.display-updates` header with every request. This is the latest version."
+    "version": "2026-12-07.websocket-trial-summary",
+    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-07.websocket-trial-summary` header with every request. This is the latest version."
   },
   "paths": {
     "/v1/organizations/{organization_id}": {
@@ -29,9 +29,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -174,9 +174,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -321,9 +321,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -460,9 +460,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -605,9 +605,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -802,9 +802,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -986,9 +986,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -1139,9 +1139,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -1293,9 +1293,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -1466,9 +1466,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -1646,9 +1646,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -1848,9 +1848,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -1997,9 +1997,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -2162,9 +2162,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -2346,9 +2346,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -2507,9 +2507,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -2684,9 +2684,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -2856,9 +2856,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -3022,9 +3022,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -3171,9 +3171,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -3308,9 +3308,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -3466,9 +3466,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -3604,9 +3604,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -3743,9 +3743,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -4230,9 +4230,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -4373,9 +4373,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -4879,9 +4879,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -5317,9 +5317,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -5740,9 +5740,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -6144,9 +6144,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -6549,9 +6549,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -6698,9 +6698,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -6711,11 +6711,28 @@
         ],
         "responses": {
           "200": {
-            "description": "TrialResponse",
+            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TrialResponse"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TrialResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
                 }
               }
             }
@@ -6821,7 +6838,7 @@
             }
           }
         },
-        "description": "Pause this physical trial. Reusing the same Idempotency-Key does not reapply the command."
+        "description": "Pause this trial. For an experimental snapshot trial, save a checkpoint and park the trial. Reuse the Idempotency-Key to retry the same operation."
       }
     },
     "/v1/rollouts/{rollout_id}/pause": {
@@ -6857,9 +6874,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -7016,9 +7033,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -7029,11 +7046,28 @@
         ],
         "responses": {
           "200": {
-            "description": "TrialResponse",
+            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TrialResponse"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/TrialResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
                 }
               }
             }
@@ -7139,7 +7173,7 @@
             }
           }
         },
-        "description": "Resume this physical trial. Reusing the same Idempotency-Key does not reapply the command."
+        "description": "Resume this trial. For an experimental snapshot trial, restore its durable pause checkpoint. Reuse the Idempotency-Key to retry the same operation."
       }
     },
     "/v1/rollouts/{rollout_id}/resume": {
@@ -7175,9 +7209,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -7334,9 +7368,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -7503,9 +7537,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -7672,9 +7706,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -7841,9 +7875,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -7991,9 +8025,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -8199,9 +8233,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -8353,9 +8387,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -8630,9 +8664,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -8784,9 +8818,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -8963,9 +8997,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -9109,9 +9143,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -9248,9 +9282,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -9420,9 +9454,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -9598,9 +9632,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -9799,9 +9833,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -9964,9 +9998,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -10153,9 +10187,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -10304,9 +10338,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -10462,9 +10496,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -10607,9 +10641,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -10736,9 +10770,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -10913,9 +10947,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -11091,9 +11125,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -11258,9 +11292,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -11412,9 +11446,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -11541,9 +11575,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -11679,9 +11713,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -11830,9 +11864,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -11967,9 +12001,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -12142,9 +12176,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -12299,9 +12333,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -12447,9 +12481,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -12613,9 +12647,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -12771,9 +12805,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -12953,9 +12987,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -13145,9 +13179,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -13347,9 +13381,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -13505,9 +13539,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -13663,9 +13697,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -13997,9 +14031,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -14308,9 +14342,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -14573,9 +14607,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -14718,9 +14752,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -14985,9 +15019,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -15897,9 +15931,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -16704,9 +16738,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -16850,9 +16884,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -16989,9 +17023,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -17126,9 +17160,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -17459,9 +17493,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -17598,9 +17632,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -17791,9 +17825,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -17972,9 +18006,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -18115,9 +18149,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -18384,9 +18418,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -18538,9 +18572,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -18742,9 +18776,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -18894,9 +18928,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -19118,9 +19152,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -19346,9 +19380,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -19519,6 +19553,9 @@
                       "retry": {
                         "$ref": "#/components/schemas/HostedRetryConfig"
                       },
+                      "experimental_snapshots": {
+                        "type": "boolean"
+                      },
                       "credential_mode": {
                         "type": "string",
                         "enum": [
@@ -19621,9 +19658,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -19799,9 +19836,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -19976,9 +20013,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -20105,9 +20142,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -20263,9 +20300,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-04.display-updates"
+                "2026-12-07.websocket-trial-summary"
               ],
-              "default": "2026-12-04.display-updates"
+              "default": "2026-12-07.websocket-trial-summary"
             }
           }
         ],
@@ -23797,12 +23834,17 @@
           "connector_url": {
             "type": "string",
             "description": "Complete WebSocket URL for the training connector. Authenticate with the session owner's Harbor API key."
+          },
+          "session_websocket_url": {
+            "type": "string",
+            "description": "Complete WebSocket URL for the training connector. Same value as connector_url."
           }
         },
         "required": [
           "session_id",
           "relay_url",
-          "connector_url"
+          "connector_url",
+          "session_websocket_url"
         ],
         "additionalProperties": false
       },
@@ -27561,6 +27603,10 @@
           "connector_url": {
             "type": "string",
             "description": "Complete WebSocket URL for the training connector. Authenticate with the session owner's Harbor API key."
+          },
+          "session_websocket_url": {
+            "type": "string",
+            "description": "Complete WebSocket URL for the training connector. Same value as connector_url."
           }
         },
         "required": [
@@ -28005,6 +28051,9 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "experimental_snapshots": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -30189,6 +30238,9 @@
       "TrialDetail": {
         "type": "object",
         "properties": {
+          "experimental_snapshots": {
+            "type": "boolean"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -30810,6 +30862,9 @@
                 "type": "null"
               }
             ]
+          },
+          "experimental_snapshots": {
+            "type": "boolean"
           }
         },
         "required": [
