@@ -16,6 +16,8 @@ class HostedSubmissionRetryConfig(BaseModel):
     :type include_exceptions: List[str], optional
     :param exclude_exceptions: exclude_exceptions, defaults to None
     :type exclude_exceptions: List[str], optional
+    :param resume_from_latest_snapshot: Defaults to true when experimental_snapshots is true. Set false to retry from scratch. Checkpoint retries also start fresh if no usable checkpoint exists., defaults to None
+    :type resume_from_latest_snapshot: bool, optional
     :param wait_multiplier: wait_multiplier, defaults to None
     :type wait_multiplier: float, optional
     :param min_wait_sec: min_wait_sec, defaults to None
@@ -27,6 +29,7 @@ class HostedSubmissionRetryConfig(BaseModel):
     max_retries: Optional[float] = Field(default=None)
     include_exceptions: Optional[List[str]] = Field(default=None)
     exclude_exceptions: Optional[List[str]] = Field(default=None)
+    resume_from_latest_snapshot: Optional[bool] = Field(default=None)
     wait_multiplier: Optional[float] = Field(default=None)
     min_wait_sec: Optional[float] = Field(default=None)
     max_wait_sec: Optional[float] = Field(default=None)

@@ -11,7 +11,9 @@ import pytest
 from jsonschema import Draft202012Validator
 from pydantic import ValidationError as ModelValidationError
 
+from harbor_client.jobs.types.submit_job_request_config import SubmitJobRequestConfig
 from harbor_client.net.transport.api_error import ApiError
+from harbor_client.types import HostedSubmissionRetryConfig
 from harbor_client.validation import (
     _schema,
     ContractError,
@@ -215,6 +217,42 @@ def test_open_agent_config_stays_open_and_valid_submission_works():
             )
         )
     assert sent[0]["config"]["agents"][0]["future_field"] == {"allowed": True}
+
+
+@pytest.mark.parametrize(
+    "checkpoint_retry",
+    [{}, {"resume_from_latest_snapshot": False}, {"resume_from_latest_snapshot": True}],
+    ids=["server-default", "start-fresh", "explicit-resume"],
+)
+def test_submit_serializes_checkpoint_retry_policy(checkpoint_retry):
+    sent = []
+    payload = response_fixture("/v1/jobs/submit", "post")
+
+    def handler(request):
+        sent.append(json.loads(request.content))
+        assert request.headers["Harbor-API-Version"] == SPEC["info"]["version"]
+        return httpx.Response(200, json=payload)
+
+    assert "resume_from_latest_snapshot" in HostedSubmissionRetryConfig.model_fields
+    retry = HostedSubmissionRetryConfig(
+        max_retries=2,
+        include_exceptions=["WorkerLeaseExpiredError"],
+        exclude_exceptions=["AgentTimeoutError"],
+        **checkpoint_retry,
+    )
+    config = SubmitJobRequestConfig.model_validate(
+        {"agents": [{"name": "oracle"}], "experimental_snapshots": True, "retry": retry}
+    )
+    with sync_client(token="key", transport=httpx.MockTransport(handler)) as client:
+        client.jobs.submit(**submit_request(config))
+
+    assert sent[0]["config"]["experimental_snapshots"] is True
+    assert sent[0]["config"]["retry"] == {
+        "max_retries": 2,
+        "include_exceptions": ["WorkerLeaseExpiredError"],
+        "exclude_exceptions": ["AgentTimeoutError"],
+        **checkpoint_retry,
+    }
 
 
 @pytest.mark.parametrize("value", [0, "invalid", [], True])

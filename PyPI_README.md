@@ -1,10 +1,10 @@
-# HarborApiClient Python SDK 0.10.0<a id="harborapiclient-python-sdk-0100"></a>
+# HarborApiClient Python SDK 0.11.0<a id="harborapiclient-python-sdk-0100"></a>
 
 Welcome to the HarborApiClient SDK documentation. This guide will help you get started with integrating and using the HarborApiClient SDK in your project.
 
 ## Versions<a id="versions"></a>
 
-- SDK version: `0.10.0`
+- SDK version: `0.11.0`
 
 ## About the API<a id="about-the-api"></a>
 
