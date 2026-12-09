@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Harbor API",
-    "version": "2026-12-07.websocket-trial-summary-relay-url",
-    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-07.websocket-trial-summary-relay-url` header with every request. This is the latest version."
+    "version": "2026-12-08.checkpoint-retries",
+    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-08.checkpoint-retries` header with every request. This is the latest version."
   },
   "paths": {
     "/v1/organizations/{organization_id}": {
@@ -29,9 +29,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -174,9 +174,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -321,9 +321,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -460,9 +460,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -605,9 +605,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -802,9 +802,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -986,9 +986,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -1139,9 +1139,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -1293,9 +1293,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -1466,9 +1466,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -1646,9 +1646,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -1848,9 +1848,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -1997,9 +1997,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -2162,9 +2162,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -2346,9 +2346,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -2507,9 +2507,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -2684,9 +2684,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -2856,9 +2856,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -3022,9 +3022,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -3171,9 +3171,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -3308,9 +3308,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -3466,9 +3466,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -3604,9 +3604,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -3743,9 +3743,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -4230,9 +4230,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -4373,9 +4373,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -4879,9 +4879,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -5317,9 +5317,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -5740,9 +5740,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -6144,9 +6144,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -6549,9 +6549,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -6698,9 +6698,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -6874,9 +6874,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -7033,9 +7033,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -7209,9 +7209,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -7368,9 +7368,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -7537,9 +7537,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -7706,9 +7706,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -7875,9 +7875,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -8025,9 +8025,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -8233,9 +8233,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -8387,9 +8387,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -8664,9 +8664,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -8818,9 +8818,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -8997,9 +8997,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -9143,9 +9143,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -9282,9 +9282,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -9454,9 +9454,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -9632,9 +9632,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -9833,9 +9833,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -9998,9 +9998,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -10187,9 +10187,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -10338,9 +10338,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -10496,9 +10496,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -10641,9 +10641,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -10770,9 +10770,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -10947,9 +10947,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -11125,9 +11125,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -11292,9 +11292,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -11446,9 +11446,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -11575,9 +11575,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -11713,9 +11713,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -11864,9 +11864,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -12001,9 +12001,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -12176,9 +12176,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -12333,9 +12333,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -12481,9 +12481,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -12647,9 +12647,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -12805,9 +12805,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -12987,9 +12987,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -13179,9 +13179,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -13381,9 +13381,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -13539,9 +13539,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -13697,9 +13697,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -14031,9 +14031,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -14342,9 +14342,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -14607,9 +14607,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -14752,9 +14752,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -15019,9 +15019,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -15931,9 +15931,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -16738,9 +16738,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -16884,9 +16884,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -17023,9 +17023,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -17160,9 +17160,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -17493,9 +17493,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -17632,9 +17632,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -17825,9 +17825,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -18006,9 +18006,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -18149,9 +18149,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -18418,9 +18418,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -18572,9 +18572,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -18776,9 +18776,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -18928,9 +18928,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -19152,9 +19152,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -19380,9 +19380,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -19658,9 +19658,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -19836,9 +19836,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -20013,9 +20013,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -20142,9 +20142,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -20300,9 +20300,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-08.checkpoint-retries"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-08.checkpoint-retries"
             }
           }
         ],
@@ -28303,6 +28303,10 @@
                 "type": "null"
               }
             ]
+          },
+          "resume_from_latest_snapshot": {
+            "type": "boolean",
+            "description": "Resume eligible retries from the latest usable checkpoint when experimental_snapshots is true. A retry starts fresh if no usable checkpoint exists."
           },
           "wait_multiplier": {
             "type": "number"
