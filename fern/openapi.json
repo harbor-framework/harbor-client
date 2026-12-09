@@ -28306,7 +28306,7 @@
           },
           "resume_from_latest_snapshot": {
             "type": "boolean",
-            "description": "Resume eligible retries from the latest usable checkpoint when experimental_snapshots is true. A retry starts fresh if no usable checkpoint exists."
+            "description": "Defaults to true when experimental_snapshots is true. Set false to retry from scratch. Checkpoint retries also start fresh if no usable checkpoint exists."
           },
           "wait_multiplier": {
             "type": "number"

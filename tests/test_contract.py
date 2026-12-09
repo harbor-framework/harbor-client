@@ -219,7 +219,12 @@ def test_open_agent_config_stays_open_and_valid_submission_works():
     assert sent[0]["config"]["agents"][0]["future_field"] == {"allowed": True}
 
 
-def test_submit_serializes_checkpoint_retry_policy():
+@pytest.mark.parametrize(
+    "checkpoint_retry",
+    [{}, {"resume_from_latest_snapshot": False}, {"resume_from_latest_snapshot": True}],
+    ids=["server-default", "start-fresh", "explicit-resume"],
+)
+def test_submit_serializes_checkpoint_retry_policy(checkpoint_retry):
     sent = []
     payload = response_fixture("/v1/jobs/submit", "post")
 
@@ -233,7 +238,7 @@ def test_submit_serializes_checkpoint_retry_policy():
         max_retries=2,
         include_exceptions=["WorkerLeaseExpiredError"],
         exclude_exceptions=["AgentTimeoutError"],
-        resume_from_latest_snapshot=True,
+        **checkpoint_retry,
     )
     config = SubmitJobRequestConfig.model_validate(
         {"agents": [{"name": "oracle"}], "experimental_snapshots": True, "retry": retry}
@@ -246,7 +251,7 @@ def test_submit_serializes_checkpoint_retry_policy():
         "max_retries": 2,
         "include_exceptions": ["WorkerLeaseExpiredError"],
         "exclude_exceptions": ["AgentTimeoutError"],
-        "resume_from_latest_snapshot": True,
+        **checkpoint_retry,
     }
 
 

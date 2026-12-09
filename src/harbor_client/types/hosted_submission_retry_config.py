@@ -16,7 +16,7 @@ class HostedSubmissionRetryConfig(BaseModel):
     :type include_exceptions: List[str], optional
     :param exclude_exceptions: exclude_exceptions, defaults to None
     :type exclude_exceptions: List[str], optional
-    :param resume_from_latest_snapshot: Resume eligible retries from the latest usable checkpoint when experimental_snapshots is true. A retry starts fresh if no usable checkpoint exists., defaults to None
+    :param resume_from_latest_snapshot: Defaults to true when experimental_snapshots is true. Set false to retry from scratch. Checkpoint retries also start fresh if no usable checkpoint exists., defaults to None
     :type resume_from_latest_snapshot: bool, optional
     :param wait_multiplier: wait_multiplier, defaults to None
     :type wait_multiplier: float, optional

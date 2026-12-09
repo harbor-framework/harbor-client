@@ -77,6 +77,10 @@ The client validates requests and responses against the API contract it was buil
 
 Per call, pass `request_options={"timeout_in_seconds": 30, "max_retries": 2}`, or `additional_headers` and `additional_query_parameters`.
 
+## Hosted trial retries
+
+Use `config.retry` in `client.jobs.submit(...)` to set the trial retry budget and exception filters. With `config.experimental_snapshots=True`, Harbor restores eligible retries from the latest usable checkpoint by default. Set `config.retry.resume_from_latest_snapshot=False` to have those retries start fresh. Harbor also starts fresh when no usable checkpoint is available.
+
 ## File transfers
 
 `StorageTransfers` uploads and downloads task, dataset, job and trial files through signed storage grants, including resumable TUS uploads:
