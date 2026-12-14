@@ -77,6 +77,8 @@ The client validates requests and responses against the API contract it was buil
 
 Per call, pass `request_options={"timeout_in_seconds": 30, "max_retries": 2}`, or `additional_headers` and `additional_query_parameters`.
 
+Retryable responses use `Retry-After` when the server sends it. Upload preparation and completion also retry `503` responses by default because they replay the same request body or upload ID. Other POSTs do not retry by default. Set `max_retries` to `0` to disable retries for an individual call.
+
 ## File transfers
 
 `StorageTransfers` uploads and downloads task, dataset, job and trial files through signed storage grants, including resumable TUS uploads:
