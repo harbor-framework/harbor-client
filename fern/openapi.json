@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Harbor API",
-    "version": "2026-12-07.websocket-trial-summary-relay-url",
-    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-07.websocket-trial-summary-relay-url` header with every request. This is the latest version."
+    "version": "2026-12-07.websocket-trial-summary-relay-url-leaderboards",
+    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-07.websocket-trial-summary-relay-url-leaderboards` header with every request. This is the latest version."
   },
   "paths": {
     "/v1/organizations/{organization_id}": {
@@ -29,9 +29,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -174,9 +174,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -321,9 +321,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -460,9 +460,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -605,9 +605,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -802,9 +802,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -986,9 +986,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -1139,9 +1139,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -1293,9 +1293,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -1466,9 +1466,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -1646,9 +1646,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -1848,9 +1848,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -1997,9 +1997,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -2162,9 +2162,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -2346,9 +2346,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -2507,9 +2507,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -2684,9 +2684,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -2856,9 +2856,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -3022,9 +3022,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -3171,9 +3171,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -3308,9 +3308,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -3466,9 +3466,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -3604,9 +3604,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -3743,9 +3743,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -4230,9 +4230,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -4373,9 +4373,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -4879,9 +4879,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -5317,9 +5317,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -5740,9 +5740,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -6144,9 +6144,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -6549,9 +6549,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -6698,9 +6698,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -6874,9 +6874,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -7033,9 +7033,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -7209,9 +7209,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -7368,9 +7368,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -7537,9 +7537,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -7706,9 +7706,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -7875,9 +7875,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -8025,9 +8025,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -8233,9 +8233,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -8387,9 +8387,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -8664,9 +8664,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -8818,9 +8818,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -8997,9 +8997,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -9143,9 +9143,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -9282,9 +9282,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -9454,9 +9454,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -9632,9 +9632,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -9833,9 +9833,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -9998,9 +9998,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -10187,9 +10187,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -10338,9 +10338,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -10496,9 +10496,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -10641,9 +10641,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -10770,9 +10770,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -10947,9 +10947,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -11125,9 +11125,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -11292,9 +11292,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -11446,9 +11446,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -11575,9 +11575,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -11713,9 +11713,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -11864,9 +11864,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -12001,9 +12001,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -12176,9 +12176,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -12333,9 +12333,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -12481,9 +12481,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -12647,9 +12647,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -12805,9 +12805,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -12987,9 +12987,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -13179,9 +13179,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -13381,9 +13381,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -13539,9 +13539,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -13697,9 +13697,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -14031,9 +14031,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -14342,9 +14342,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -14607,9 +14607,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -14752,9 +14752,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -15019,9 +15019,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -15931,9 +15931,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -16738,9 +16738,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -16884,9 +16884,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -17023,9 +17023,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -17160,9 +17160,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -17493,9 +17493,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -17632,9 +17632,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -17825,9 +17825,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -18006,9 +18006,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -18149,9 +18149,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -18418,9 +18418,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -18549,6 +18549,581 @@
         }
       }
     },
+    "/v1/dataset-versions/{dataset_version_id}/default-leaderboard": {
+      "get": {
+        "tags": [
+          "leaderboards"
+        ],
+        "operationId": "leaderboards.getDefault",
+        "parameters": [
+          {
+            "name": "dataset_version_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              ],
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "description": "DefaultLeaderboardLookup",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultLeaderboardLookup"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/leaderboards/publications/check": {
+      "post": {
+        "tags": [
+          "leaderboards"
+        ],
+        "operationId": "leaderboards.checkPublication",
+        "parameters": [
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              ],
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CheckLeaderboardPublicationResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckLeaderboardPublicationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckLeaderboardPublicationRequest"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/leaderboards/publications": {
+      "post": {
+        "tags": [
+          "leaderboards"
+        ],
+        "operationId": "leaderboards.publishJob",
+        "parameters": [
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              ],
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CreateLeaderboardPublicationResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateLeaderboardPublicationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLeaderboardPublicationRequest"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/leaderboards/publications/{job_id}": {
+      "get": {
+        "tags": [
+          "leaderboards"
+        ],
+        "operationId": "leaderboards.getPublication",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              ],
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "LeaderboardPublicationLookup",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaderboardPublicationLookup"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/sessions": {
       "post": {
         "tags": [
@@ -18572,9 +19147,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -18776,9 +19351,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -18928,9 +19503,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -19152,9 +19727,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -19380,9 +19955,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -19658,9 +20233,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -19836,9 +20411,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -20013,9 +20588,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -20142,9 +20717,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -20300,9 +20875,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url"
+                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url"
+              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
             }
           }
         ],
@@ -23840,6 +24415,189 @@
           "session_id",
           "relay_url",
           "session_websocket_url"
+        ],
+        "additionalProperties": false
+      },
+      "LeaderboardPublicationLookup": {
+        "type": "object",
+        "properties": {
+          "publication": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeaderboardPublicationDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "publication"
+        ],
+        "additionalProperties": false
+      },
+      "LeaderboardPublicationDetail": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LeaderboardPublicationStatus"
+          },
+          "last_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "leaderboard_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "org": {
+            "type": "string"
+          },
+          "dataset": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "status",
+          "last_error",
+          "leaderboard_id",
+          "name",
+          "org",
+          "dataset",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "LeaderboardPublicationStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "publishing",
+          "published",
+          "partially_published",
+          "retry",
+          "needs_attention",
+          "canceled"
+        ]
+      },
+      "CreateLeaderboardPublicationResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LeaderboardPublicationStatus"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "CreateLeaderboardPublicationRequest": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      },
+      "CheckLeaderboardPublicationResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      },
+      "CheckLeaderboardPublicationRequest": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "type": "object"
+          },
+          "dataset_version_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          }
+        },
+        "required": [
+          "config"
+        ],
+        "additionalProperties": false
+      },
+      "DefaultLeaderboardLookup": {
+        "type": "object",
+        "properties": {
+          "leaderboard": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DefaultLeaderboardSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "leaderboard"
+        ],
+        "additionalProperties": false
+      },
+      "DefaultLeaderboardSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
         ],
         "additionalProperties": false
       },
