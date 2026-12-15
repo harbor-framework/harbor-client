@@ -1001,6 +1001,30 @@ Create a personal API key using a signed-in user session. Harbor API keys and ex
 - `page_size`
 - `cursor`
 
+### `client.leaderboards.get_default`
+
+`GET /v1/dataset-versions/{dataset_version_id}/default-leaderboard`
+
+**Parameters:**
+
+- `dataset_version_id` (required)
+
+### `client.leaderboards.check_publication`
+
+`POST /v1/leaderboards/publications/check`
+
+### `client.leaderboards.publish_job`
+
+`POST /v1/leaderboards/publications`
+
+### `client.leaderboards.get_publication`
+
+`GET /v1/leaderboards/publications/{job_id}`
+
+**Parameters:**
+
+- `job_id` (required)
+
 ## SessionsClient
 
 ### `client.sessions.create`
