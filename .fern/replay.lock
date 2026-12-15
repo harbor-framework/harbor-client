@@ -214,14 +214,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 6.17.0
-current_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+  - commit_sha: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    tree_hash: 0392b98ff4ff1ee6d8b3358657e10ba5d311105f
+    timestamp: 2026-12-15T21:31:58.379Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 6.17.0
+current_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
 patches:
   - id: patch-dfc12c0a
-    content_hash: sha256:0931fdbedf9c8b6a72765f5bf70876bb733c9ab351459441c7b91bc104ed8c9c
+    content_hash: sha256:55a5145a35a22915a1c468d6a39b861eb74daa9bd08e7dfc3db87cac36e613b3
     original_commit: dfc12c0a7350b8f9b13312b9009ba99c34d071a0
     original_message: Preserve SDK contract fixes and standalone package checks
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - pyproject.toml
       - src/harbor_client/api_keys/client.py
@@ -242,7 +248,7 @@ patches:
       - src/harbor_client/types/utils/cast_models.py
     patch_content: |
       diff --git a/pyproject.toml b/pyproject.toml
-      index 10e61bc..15e57fe 100644
+      index cc2e35f..15cd539 100644
       --- a/pyproject.toml
       +++ b/pyproject.toml
       @@ -1,3 +1,9 @@
@@ -257,7 +263,7 @@ patches:
        build-backend = "setuptools.build_meta"
       @@ -6,8 +12,8 @@ build-backend = "setuptools.build_meta"
        name = "harbor-framework-client"
-       version = "0.10.1"
+       version = "0.11.0"
        description = """Typed synchronous and asynchronous clients for the Harbor API."""
       -readme = "PyPI_README.md"
       -requires-python = ">=3.9"
@@ -423,10 +429,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/leaderboards/client.py b/src/harbor_client/leaderboards/client.py
-      index 9a56895..b4a79ab 100644
+      index 62aeacb..e850555 100644
       --- a/src/harbor_client/leaderboards/client.py
       +++ b/src/harbor_client/leaderboards/client.py
-      @@ -457,6 +457,7 @@ class LeaderboardsClient(BaseService):
+      @@ -507,6 +507,7 @@ class LeaderboardsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[LeaderboardRankedRow]
                """
@@ -434,7 +440,7 @@ patches:
        
                Validator(str).is_optional().validate(leaderboard_id, "leaderboard_id")
                Validator(LeaderboardPackageSelectorEncoded).is_optional().validate(
-      @@ -509,9 +510,6 @@ class LeaderboardsClient(BaseService):
+      @@ -559,9 +560,6 @@ class LeaderboardsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -444,7 +450,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -548,6 +546,7 @@ class LeaderboardsClient(BaseService):
+      @@ -598,6 +596,7 @@ class LeaderboardsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[LeaderboardSummary]
                """
@@ -452,7 +458,7 @@ patches:
        
                Validator(str).is_optional().validate(page_size, "page_size")
                Validator(str).is_optional().validate(cursor, "cursor")
-      @@ -594,9 +593,6 @@ class LeaderboardsClient(BaseService):
+      @@ -644,9 +643,6 @@ class LeaderboardsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -462,7 +468,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -719,6 +715,7 @@ class LeaderboardsClient(BaseService):
+      @@ -769,6 +765,7 @@ class LeaderboardsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[LeaderboardTrialLink]
                """
@@ -470,7 +476,7 @@ patches:
        
                Validator(str).validate(row_id, "row_id")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -763,9 +760,6 @@ class LeaderboardsClient(BaseService):
+      @@ -813,9 +810,6 @@ class LeaderboardsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -480,7 +486,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1075,7 +1069,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
+      @@ -1409,7 +1403,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
                )
        
                async def _paginate():
@@ -493,7 +499,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1106,7 +1104,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
+      @@ -1440,7 +1438,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
                )
        
                async def _paginate():
@@ -506,7 +512,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1173,7 +1175,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
+      @@ -1507,7 +1509,11 @@ class AsyncLeaderboardsClient(LeaderboardsClient):
                )
        
                async def _paginate():
@@ -520,7 +526,7 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/net/transport/serializer.py b/src/harbor_client/net/transport/serializer.py
-      index 7bb2e56..d8ef400 100644
+      index 467a822..6d392ed 100644
       --- a/src/harbor_client/net/transport/serializer.py
       +++ b/src/harbor_client/net/transport/serializer.py
       @@ -481,7 +481,7 @@ class Serializer:
@@ -886,7 +892,7 @@ patches:
 
         [project]
         name = "harbor-framework-client"
-        version = "0.10.1"
+        version = "0.11.0"
         description = """Typed synchronous and asynchronous clients for the Harbor API."""
         readme = "README.md"
         requires-python = ">=3.12"
@@ -4840,14 +4846,20 @@ patches:
         from ..types import (
             BadGatewayEncoded,
             BadRequestEncoded,
+            CheckLeaderboardPublicationRequest,
+            CheckLeaderboardPublicationResponse,
             ConflictEncoded,
+            CreateLeaderboardPublicationRequest,
+            CreateLeaderboardPublicationResponse,
             CreateLeaderboardResponse,
             CreateLeaderboardRowInput,
+            DefaultLeaderboardLookup,
             ForbiddenEncoded,
             GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             LeaderboardDetail,
             LeaderboardPackageSelectorEncoded,
+            LeaderboardPublicationLookup,
             LeaderboardRankedRow,
             LeaderboardRowDetail,
             LeaderboardRowsPage,
@@ -4906,6 +4918,10 @@ patches:
                 self._list_config: SdkConfig = {}
                 self._create_config: SdkConfig = {}
                 self._list_trials_config: SdkConfig = {}
+                self._get_default_config: SdkConfig = {}
+                self._check_publication_config: SdkConfig = {}
+                self._publish_job_config: SdkConfig = {}
+                self._get_publication_config: SdkConfig = {}
 
             def set_get_config(self, config: SdkConfig):
                 """
@@ -4985,6 +5001,46 @@ patches:
                 :return: The service instance for method chaining.
                 """
                 self._list_trials_config = config
+                return self
+
+            def set_get_default_config(self, config: SdkConfig):
+                """
+                Sets method-level configuration for get_default.
+
+                :param SdkConfig config: Configuration dictionary to override service-level defaults.
+                :return: The service instance for method chaining.
+                """
+                self._get_default_config = config
+                return self
+
+            def set_check_publication_config(self, config: SdkConfig):
+                """
+                Sets method-level configuration for check_publication.
+
+                :param SdkConfig config: Configuration dictionary to override service-level defaults.
+                :return: The service instance for method chaining.
+                """
+                self._check_publication_config = config
+                return self
+
+            def set_publish_job_config(self, config: SdkConfig):
+                """
+                Sets method-level configuration for publish_job.
+
+                :param SdkConfig config: Configuration dictionary to override service-level defaults.
+                :return: The service instance for method chaining.
+                """
+                self._publish_job_config = config
+                return self
+
+            def set_get_publication_config(self, config: SdkConfig):
+                """
+                Sets method-level configuration for get_publication.
+
+                :param SdkConfig config: Configuration dictionary to override service-level defaults.
+                :return: The service instance for method chaining.
+                """
+                self._get_publication_config = config
                 return self
 
             @property
@@ -5594,6 +5650,242 @@ patches:
 
                 return SyncPager(_paginate(), lambda: self._last_response)
 
+            @cast_models
+            def get_default(
+                self,
+                dataset_version_id: str,
+                *,
+                request_options: Optional[RequestOptions] = None,
+            ) -> DefaultLeaderboardLookup:
+                """get_default
+
+                :param dataset_version_id: dataset_version_id
+                :type dataset_version_id: str
+                ...
+                :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+                ...
+                :return: The parsed response data.
+                :rtype: DefaultLeaderboardLookup
+                """
+
+                Validator(str).validate(dataset_version_id, "dataset_version_id")
+
+                resolved_config = self._get_resolved_config(
+                    self._get_default_config, request_options
+                )
+
+                serialized_request = (
+                    Serializer(
+                        f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/dataset-versions/{{dataset_version_id}}/default-leaderboard",
+                        [self.get_access_token(resolved_config)],
+                        resolved_config,
+                    )
+                    .add_header(
+                        "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+                    )
+                    .add_path("dataset_version_id", dataset_version_id)
+                    .add_error(401, UnauthorizedEncoded)
+                    .add_error(403, ForbiddenEncoded)
+                    .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
+                    .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
+                    .serialize()
+                    .set_method("GET")
+                )
+
+                response, status, content = self.send_request(serialized_request)
+                return (
+                    None
+                    if response in (b"", "")
+                    else (
+                        DefaultLeaderboardLookup.model_validate(response)
+                        if should_validate_response(resolved_config)
+                        else construct_lenient(DefaultLeaderboardLookup, response)
+                    )
+                )
+
+            @cast_models
+            def check_publication(
+                self,
+                *,
+                config: dict,
+                dataset_version_id: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> CheckLeaderboardPublicationResponse:
+                """check_publication
+
+                :param request_body: The request body.
+                :type request_body: CheckLeaderboardPublicationRequest
+                ...
+                :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+                ...
+                :return: The parsed response data.
+                :rtype: CheckLeaderboardPublicationResponse
+                """
+
+                resolved_config = self._get_resolved_config(
+                    self._check_publication_config, request_options
+                )
+
+                request_body = CheckLeaderboardPublicationRequest(
+                    config=config,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"dataset_version_id": dataset_version_id}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                )
+                Validator(CheckLeaderboardPublicationRequest).validate(
+                    request_body, "request_body"
+                )
+                serialized_request = (
+                    Serializer(
+                        f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/leaderboards/publications/check",
+                        [self.get_access_token(resolved_config)],
+                        resolved_config,
+                    )
+                    .add_header(
+                        "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+                    )
+                    .add_error(401, UnauthorizedEncoded)
+                    .add_error(403, ForbiddenEncoded)
+                    .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
+                    .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
+                    .serialize()
+                    .set_method("POST")
+                    .set_body(request_body)
+                )
+
+                response, status, content = self.send_request(serialized_request)
+                return (
+                    None
+                    if response in (b"", "")
+                    else (
+                        CheckLeaderboardPublicationResponse.model_validate(response)
+                        if should_validate_response(resolved_config)
+                        else construct_lenient(CheckLeaderboardPublicationResponse, response)
+                    )
+                )
+
+            @cast_models
+            def publish_job(
+                self, *, job_id: str, request_options: Optional[RequestOptions] = None
+            ) -> CreateLeaderboardPublicationResponse:
+                """publish_job
+
+                :param request_body: The request body.
+                :type request_body: CreateLeaderboardPublicationRequest
+                ...
+                :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+                ...
+                :return: The parsed response data.
+                :rtype: CreateLeaderboardPublicationResponse
+                """
+
+                resolved_config = self._get_resolved_config(
+                    self._publish_job_config, request_options
+                )
+
+                request_body = CreateLeaderboardPublicationRequest(job_id=job_id)
+                Validator(CreateLeaderboardPublicationRequest).validate(
+                    request_body, "request_body"
+                )
+                serialized_request = (
+                    Serializer(
+                        f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/leaderboards/publications",
+                        [self.get_access_token(resolved_config)],
+                        resolved_config,
+                    )
+                    .add_header(
+                        "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+                    )
+                    .add_error(401, UnauthorizedEncoded)
+                    .add_error(403, ForbiddenEncoded)
+                    .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
+                    .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
+                    .serialize()
+                    .set_method("POST")
+                    .set_body(request_body)
+                )
+
+                response, status, content = self.send_request(serialized_request)
+                return (
+                    None
+                    if response in (b"", "")
+                    else (
+                        CreateLeaderboardPublicationResponse.model_validate(response)
+                        if should_validate_response(resolved_config)
+                        else construct_lenient(CreateLeaderboardPublicationResponse, response)
+                    )
+                )
+
+            @cast_models
+            def get_publication(
+                self, job_id: str, *, request_options: Optional[RequestOptions] = None
+            ) -> LeaderboardPublicationLookup:
+                """get_publication
+
+                :param job_id: job_id
+                :type job_id: str
+                ...
+                :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+                ...
+                :return: The parsed response data.
+                :rtype: LeaderboardPublicationLookup
+                """
+
+                Validator(str).validate(job_id, "job_id")
+
+                resolved_config = self._get_resolved_config(
+                    self._get_publication_config, request_options
+                )
+
+                serialized_request = (
+                    Serializer(
+                        f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/leaderboards/publications/{{job_id}}",
+                        [self.get_access_token(resolved_config)],
+                        resolved_config,
+                    )
+                    .add_header(
+                        "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+                    )
+                    .add_path("job_id", job_id)
+                    .add_error(401, UnauthorizedEncoded)
+                    .add_error(403, ForbiddenEncoded)
+                    .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
+                    .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
+                    .serialize()
+                    .set_method("GET")
+                )
+
+                response, status, content = self.send_request(serialized_request)
+                return (
+                    None
+                    if response in (b"", "")
+                    else (
+                        LeaderboardPublicationLookup.model_validate(response)
+                        if should_validate_response(resolved_config)
+                        else construct_lenient(LeaderboardPublicationLookup, response)
+                    )
+                )
+
 
         class RawLeaderboardsClient:
             """
@@ -5793,6 +6085,54 @@ patches:
                     request_options=request_options,
                 )
                 return HttpResponse(data=data, response_source=lambda: data.last_response)
+
+            def get_default(
+                self,
+                dataset_version_id: str,
+                *,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[DefaultLeaderboardLookup]:
+                data = LeaderboardsClient.get_default(
+                    self._client, dataset_version_id, request_options=request_options
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
+
+            def check_publication(
+                self,
+                *,
+                config: dict,
+                dataset_version_id: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[CheckLeaderboardPublicationResponse]:
+                data = LeaderboardsClient.check_publication(
+                    self._client,
+                    config=config,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"dataset_version_id": dataset_version_id}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
+
+            def publish_job(
+                self, *, job_id: str, request_options: Optional[RequestOptions] = None
+            ) -> HttpResponse[CreateLeaderboardPublicationResponse]:
+                data = LeaderboardsClient.publish_job(
+                    self._client, job_id=job_id, request_options=request_options
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
+
+            def get_publication(
+                self, job_id: str, *, request_options: Optional[RequestOptions] = None
+            ) -> HttpResponse[LeaderboardPublicationLookup]:
+                data = LeaderboardsClient.get_publication(
+                    self._client, job_id, request_options=request_options
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
 
 
         class AsyncLeaderboardsClient(LeaderboardsClient):
@@ -6008,6 +6348,49 @@ patches:
 
                 return AsyncPager(_paginate(), lambda: sync_pager.last_response)
 
+            def get_default(
+                self,
+                dataset_version_id: str,
+                *,
+                request_options: Optional[RequestOptions] = None,
+            ) -> Awaitable[DefaultLeaderboardLookup]:  # type: ignore[override]
+                return to_async(super().get_default)(
+                    dataset_version_id, request_options=request_options
+                )
+
+            def check_publication(
+                self,
+                *,
+                config: dict,
+                dataset_version_id: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> Awaitable[CheckLeaderboardPublicationResponse]:  # type: ignore[override]
+                return to_async(super().check_publication)(
+                    config=config,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"dataset_version_id": dataset_version_id}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+
+            def publish_job(
+                self, *, job_id: str, request_options: Optional[RequestOptions] = None
+            ) -> Awaitable[CreateLeaderboardPublicationResponse]:  # type: ignore[override]
+                return to_async(super().publish_job)(
+                    job_id=job_id, request_options=request_options
+                )
+
+            def get_publication(
+                self, job_id: str, *, request_options: Optional[RequestOptions] = None
+            ) -> Awaitable[LeaderboardPublicationLookup]:  # type: ignore[override]
+                return to_async(super().get_publication)(
+                    job_id, request_options=request_options
+                )
+
 
         class AsyncRawLeaderboardsClient:
             """
@@ -6203,6 +6586,54 @@ patches:
                     request_options=request_options,
                 )
                 return HttpResponse(data=data, response_source=lambda: data.last_response)
+
+            async def get_default(
+                self,
+                dataset_version_id: str,
+                *,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[DefaultLeaderboardLookup]:
+                data = await AsyncLeaderboardsClient.get_default(
+                    self._client, dataset_version_id, request_options=request_options
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
+
+            async def check_publication(
+                self,
+                *,
+                config: dict,
+                dataset_version_id: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[CheckLeaderboardPublicationResponse]:
+                data = await AsyncLeaderboardsClient.check_publication(
+                    self._client,
+                    config=config,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"dataset_version_id": dataset_version_id}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
+
+            async def publish_job(
+                self, *, job_id: str, request_options: Optional[RequestOptions] = None
+            ) -> HttpResponse[CreateLeaderboardPublicationResponse]:
+                data = await AsyncLeaderboardsClient.publish_job(
+                    self._client, job_id=job_id, request_options=request_options
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
+
+            async def get_publication(
+                self, job_id: str, *, request_options: Optional[RequestOptions] = None
+            ) -> HttpResponse[LeaderboardPublicationLookup]:
+                data = await AsyncLeaderboardsClient.get_publication(
+                    self._client, job_id, request_options=request_options
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
       src/harbor_client/net/transport/serializer.py: |
         import platform
         from typing import Any, List, Optional, TYPE_CHECKING
@@ -6252,14 +6683,14 @@ patches:
                 self.errors: dict[int, ApiError] = {}
                 self.config: Optional["SdkConfig"] = config
 
-                self.headers["User-Agent"] = "harbor-framework-client/0.10.1"
+                self.headers["User-Agent"] = "harbor-framework-client/0.11.0"
                 self.headers["X-Fern-Language"] = "Python"
                 self.headers["X-Fern-Runtime"] = f"python/{platform.python_version()}"
                 self.headers["X-Fern-Platform"] = (
                     f"{platform.system().lower()}/{platform.release()}"
                 )
                 self.headers["X-Fern-SDK-Name"] = "harbor-framework-client"
-                self.headers["X-Fern-SDK-Version"] = "0.10.1"
+                self.headers["X-Fern-SDK-Version"] = "0.11.0"
 
                 # Apply default headers, FIRST contributor of a header name winning (FSDK-1671).
                 #
@@ -14330,7 +14761,7 @@ patches:
     original_commit: 54e30fcc2e70a5a25ca8ce220dff7fec9d3ac537
     original_message: Align typed execution controls and rollout cursor behavior
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/types/jobs_submit_response.py
@@ -16484,7 +16915,7 @@ patches:
     original_commit: 7c950c27c3f8157028cedf5326ca844a31a54e66
     original_message: Preserve nullable reward-map entries in execution responses
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/types/trial_detail.py
       - src/harbor_client/types/trial_summary.py
@@ -16734,7 +17165,7 @@ patches:
     original_commit: 081259ba6a8b25cae8c12b2fec964f9eaacab618
     original_message: Preserve nullable RewardValue exports and package typing marker
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/types/reward_value.py
     patch_content: |
@@ -16758,7 +17189,7 @@ patches:
     original_commit: bcfdf29264deb0ec4b0f35fdda0a397f93913e94
     original_message: Keep native service ordering and limit Replay edits to pager fixes
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/jobs/client.py
       - src/harbor_client/rollouts/client.py
@@ -24718,7 +25149,7 @@ patches:
     original_commit: d332059a9eac2c02fb2fc3b50005cdea1c8b04ad
     original_message: Use one checked public client over Fern generated bases
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/base_client.py
     patch_content: |
@@ -25907,7 +26338,7 @@ patches:
     original_commit: aff4821ec02f05f786650e9cb1c1594b8cb29cb0
     original_message: Preserve public exports and verify both client entry paths
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/__init__.py
       - src/harbor_client/environment.py
@@ -26057,7 +26488,7 @@ patches:
     original_commit: 0aef99d6d3a1dfae76a69853bea5de3c5c30b72b
     original_message: Keep response headers out of ApiError strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/net/transport/api_error.py
     patch_content: |
@@ -26202,7 +26633,7 @@ patches:
     original_commit: 554b6f7e83a0b97433dd5adf9e834ba71bd37e4a
     original_message: Keep credentials out of Request and Response strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/net/transport/request.py
       - src/harbor_client/net/transport/response.py
@@ -26890,7 +27321,7 @@ patches:
     original_commit: a8e5d1c2ba71ee2b477ffd7ff0568a31840cb2ac
     original_message: Show problem detail in typed API error strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/types/utils/base_error.py
     patch_content: |
@@ -27052,7 +27483,7 @@ patches:
     original_commit: e990fe29ca45dcbbbb59479ddefefb19b175fe4a
     original_message: Keep paging past empty batches on the new memberships and tags pagers
     original_author: Amp <amp@ampcode.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -29938,7 +30369,7 @@ patches:
     original_commit: 6455e14b954f8d3650a761ecb1534d8f42e55c44
     original_message: Restore the memberships and tags pager fixes Replay dropped
     original_author: Amp <amp@ampcode.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -32824,7 +33255,7 @@ patches:
     original_commit: eb035e11c4b376748ccd2a10e5f2d3efb2506ec8
     original_message: Fix the new registry-credentials pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/secrets/client.py
     patch_content: |
@@ -34298,7 +34729,7 @@ patches:
     original_commit: 1347619e6ff1701dddd7b8bb6766cc1044fa5a06
     original_message: Fix the new job-outcomes pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/jobs/client.py
     patch_content: |
@@ -37792,7 +38223,7 @@ patches:
     original_commit: 72527e2029d744bee83dbd312e69ea1bc28e3ee0
     original_message: Fix the new collection pagers and nullable delete like the other operations
     original_author: Amp <amp@ampcode.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/collections/client.py
     patch_content: |
@@ -40607,7 +41038,7 @@ patches:
     original_commit: f3bdccc00ced6554fb091e7e36d6a13e58a0ca03
     original_message: Honor Retry-After for API reads and upload retries
     original_author: Sam Vance <sam@harborframework.com>
-    base_generation: 8a5d73af9ddf52c22874984eb840dc6f06783711
+    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
     files:
       - src/harbor_client/net/request_chain/handlers/http_handler.py
       - src/harbor_client/storage/client.py
@@ -41553,6 +41984,7 @@ patches:
                     self._client, upload_id, request_options=request_options
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
+    user_owned: true
 dismissals:
   - patch_id: patch-1ca0ca5e
     original_commit: 1ca0ca5efc2d21a821fc189acd0fad4c40c5d374
