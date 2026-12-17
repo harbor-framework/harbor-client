@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Harbor API",
-    "version": "2026-12-07.websocket-trial-summary-relay-url-leaderboards",
-    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-07.websocket-trial-summary-relay-url-leaderboards` header with every request. This is the latest version."
+    "version": "2026-12-16.leaderboard-status",
+    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-16.leaderboard-status` header with every request. This is the latest version."
   },
   "paths": {
     "/v1/organizations/{organization_id}": {
@@ -29,9 +29,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -174,9 +174,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -321,9 +321,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -460,9 +460,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -605,9 +605,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -802,9 +802,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -986,9 +986,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -1139,9 +1139,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -1293,9 +1293,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -1466,9 +1466,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -1646,9 +1646,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -1848,9 +1848,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -1997,9 +1997,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -2162,9 +2162,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -2346,9 +2346,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -2507,9 +2507,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -2684,9 +2684,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -2856,9 +2856,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -3022,9 +3022,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -3171,9 +3171,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -3308,9 +3308,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -3466,9 +3466,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -3604,9 +3604,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -3743,9 +3743,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -4230,9 +4230,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -4373,9 +4373,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -4879,9 +4879,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -5317,9 +5317,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -5740,9 +5740,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -6144,9 +6144,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -6549,9 +6549,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -6698,9 +6698,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -6874,9 +6874,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -7033,9 +7033,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -7209,9 +7209,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -7368,9 +7368,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -7537,9 +7537,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -7706,9 +7706,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -7875,9 +7875,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -8025,9 +8025,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -8233,9 +8233,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -8387,9 +8387,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -8664,9 +8664,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -8818,9 +8818,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -8997,9 +8997,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -9143,9 +9143,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -9282,9 +9282,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -9454,9 +9454,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -9632,9 +9632,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -9833,9 +9833,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -9998,9 +9998,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -10187,9 +10187,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -10338,9 +10338,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -10496,9 +10496,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -10641,9 +10641,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -10770,9 +10770,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -10947,9 +10947,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -11125,9 +11125,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -11292,9 +11292,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -11446,9 +11446,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -11575,9 +11575,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -11713,9 +11713,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -11864,9 +11864,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -12001,9 +12001,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -12176,9 +12176,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -12333,9 +12333,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -12481,9 +12481,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -12647,9 +12647,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -12805,9 +12805,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -12987,9 +12987,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -13179,9 +13179,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -13381,9 +13381,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -13539,9 +13539,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -13697,9 +13697,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -14031,9 +14031,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -14342,9 +14342,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -14607,9 +14607,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -14752,9 +14752,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -15019,9 +15019,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -15931,9 +15931,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -16738,9 +16738,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -16884,9 +16884,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -17023,9 +17023,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -17160,9 +17160,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -17493,9 +17493,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -17632,9 +17632,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -17825,9 +17825,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -18006,9 +18006,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -18149,9 +18149,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -18418,9 +18418,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -18572,9 +18572,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -18702,9 +18702,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -18851,9 +18851,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -19009,9 +19009,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -19147,9 +19147,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -19351,9 +19351,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -19503,9 +19503,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -19727,9 +19727,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -19955,9 +19955,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -20233,9 +20233,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -20411,9 +20411,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -20588,9 +20588,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -20717,9 +20717,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
@@ -20875,9 +20875,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-16.leaderboard-status"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-16.leaderboard-status"
             }
           }
         ],
