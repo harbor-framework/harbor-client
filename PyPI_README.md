@@ -1,10 +1,10 @@
-# HarborApiClient Python SDK 0.11.0<a id="harborapiclient-python-sdk-0110"></a>
+# HarborApiClient Python SDK 0.12.0<a id="harborapiclient-python-sdk-0120"></a>
 
 Welcome to the HarborApiClient SDK documentation. This guide will help you get started with integrating and using the HarborApiClient SDK in your project.
 
 ## Versions<a id="versions"></a>
 
-- SDK version: `0.11.0`
+- SDK version: `0.12.0`
 
 ## About the API<a id="about-the-api"></a>
 
@@ -148,7 +148,7 @@ response = client.jobs.list(
     ],
     created_after="created_after",
     created_before="created_before",
-    organization_id="fcBCdCFA-eDB5-8d4B-16eB-F6A21cfecCe6",
+    organization_id="3FAED7BA-C240-b3A2-6676-738D80e6F482",
     page_size="50",
     cursor="cursor",
     sort="id",
@@ -210,7 +210,7 @@ async def main():
     source=source,
     created_after="created_after",
     created_before="created_before",
-    organization_id="fcBCdCFA-eDB5-8d4B-16eB-F6A21cfecCe6",
+    organization_id="3FAED7BA-C240-b3A2-6676-738D80e6F482",
     page_size="50",
     cursor="cursor",
     sort="id"
@@ -265,6 +265,7 @@ The SDK includes several models that represent the data structures used in API r
 | PackagesUpdateOrganizationAccessRequest           |                                                                                                                                                                                                                                                                                                                                                |
 | UpdatePackageAccessResponse                       |                                                                                                                                                                                                                                                                                                                                                |
 | PackageAccess                                     |                                                                                                                                                                                                                                                                                                                                                |
+| PackagesGetVersionRequestIncludePrivateTaskCount  | For dataset versions, when false, skips counting private tasks and returns 0.                                                                                                                                                                                                                                                                  |
 | PackageVersionFilePage                            |                                                                                                                                                                                                                                                                                                                                                |
 | PackagesListTagsResponse                          |                                                                                                                                                                                                                                                                                                                                                |
 | TagPackageVersionRequest                          |                                                                                                                                                                                                                                                                                                                                                |

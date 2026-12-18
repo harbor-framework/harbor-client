@@ -27,6 +27,7 @@ from ..types import (
     InternalServerErrorEncoded,
     NotFoundEncoded,
     PackageAccess,
+    PackagesGetVersionRequestIncludePrivateTaskCount,
     PackagesListTagsBadRequestResponse,
     PackagesListTagsResponse,
     PackagesListVersionCatalogBadRequestResponse,
@@ -500,6 +501,7 @@ class PackagesClient(BaseService):
         name: str,
         ref: str,
         *,
+        include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> PackageVersionDetail:
         """get_version
@@ -510,6 +512,8 @@ class PackagesClient(BaseService):
         :type name: str
         :param ref: ref
         :type ref: str
+        :param include_private_task_count: include_private_task_count, defaults to None
+        :type include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount, optional
         ...
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
@@ -520,6 +524,11 @@ class PackagesClient(BaseService):
         Validator(str).validate(organization_name, "organization_name")
         Validator(str).validate(name, "name")
         Validator(str).validate(ref, "ref")
+        Validator(
+            PackagesGetVersionRequestIncludePrivateTaskCount
+        ).is_optional().validate(
+            include_private_task_count, "include_private_task_count"
+        )
 
         resolved_config = self._get_resolved_config(
             self._get_version_config, request_options
@@ -537,6 +546,7 @@ class PackagesClient(BaseService):
             .add_path("organization_name", organization_name)
             .add_path("name", name)
             .add_path("ref", ref)
+            .add_query("include_private_task_count", include_private_task_count)
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
@@ -656,7 +666,6 @@ class PackagesClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[RegistryVersionFile]
         """
-        self = self._for_one_call()
 
         Validator(str).validate(organization_name, "organization_name")
         Validator(str).validate(name, "name")
@@ -704,6 +713,9 @@ class PackagesClient(BaseService):
                     else construct_lenient(PackageVersionFilePage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -786,6 +798,9 @@ class PackagesClient(BaseService):
                     else construct_lenient(PackagesListTagsResponse, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -1026,7 +1041,6 @@ class PackagesClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[PackageVersionSummary]
         """
-        self = self._for_one_call()
 
         Validator(PackagesListVersionCatalogRequestType).validate(type, "type")
         Validator(str).is_optional().validate(page_size, "page_size")
@@ -1076,6 +1090,9 @@ class PackagesClient(BaseService):
                     else construct_lenient(PackageVersionCatalogPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -1176,7 +1193,6 @@ class PackagesClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[RegistryPackageVersion]
         """
-        self = self._for_one_call()
 
         Validator(str).validate(organization_name, "organization_name")
         Validator(str).validate(name, "name")
@@ -1226,6 +1242,9 @@ class PackagesClient(BaseService):
                     else construct_lenient(RegistryPackageVersionPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -1463,10 +1482,24 @@ class RawPackagesClient:
         name: str,
         ref: str,
         *,
+        include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[PackageVersionDetail]:
         data = PackagesClient.get_version(
-            self._client, organization_name, name, ref, request_options=request_options
+            self._client,
+            organization_name,
+            name,
+            ref,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "include_private_task_count": include_private_task_count
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
 
@@ -1797,10 +1830,23 @@ class AsyncPackagesClient(PackagesClient):
         name: str,
         ref: str,
         *,
+        include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[PackageVersionDetail]:  # type: ignore[override]
         return to_async(super().get_version)(
-            organization_name, name, ref, request_options=request_options
+            organization_name,
+            name,
+            ref,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "include_private_task_count": include_private_task_count
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
 
     def get_version_manifest(
@@ -1840,11 +1886,7 @@ class AsyncPackagesClient(PackagesClient):
         )
 
         async def _paginate():
-            pages = sync_pager.iter_pages()
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    return
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -1872,11 +1914,7 @@ class AsyncPackagesClient(PackagesClient):
         )
 
         async def _paginate():
-            pages = sync_pager.iter_pages()
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    return
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -1962,11 +2000,7 @@ class AsyncPackagesClient(PackagesClient):
         )
 
         async def _paginate():
-            pages = sync_pager.iter_pages()
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    return
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -2010,11 +2044,7 @@ class AsyncPackagesClient(PackagesClient):
         )
 
         async def _paginate():
-            pages = sync_pager.iter_pages()
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    return
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -2151,10 +2181,24 @@ class AsyncRawPackagesClient:
         name: str,
         ref: str,
         *,
+        include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[PackageVersionDetail]:
         data = await AsyncPackagesClient.get_version(
-            self._client, organization_name, name, ref, request_options=request_options
+            self._client,
+            organization_name,
+            name,
+            ref,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "include_private_task_count": include_private_task_count
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
 

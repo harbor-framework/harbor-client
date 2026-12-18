@@ -56,6 +56,7 @@ _MODEL_TO_MODULE = {
     "PackageVersionDetail": "package_version_detail",
     "PackageVersionDetail_Task": "package_version_detail",
     "PackageVersionDetail_Dataset": "package_version_detail",
+    "PackagesGetVersionRequestIncludePrivateTaskCount": "packages_get_version_request_include_private_task_count",
     "PackageVersionManifest": "package_version_manifest",
     "PackageVersionManifest_Task": "package_version_manifest",
     "PackageVersionManifest_Dataset": "package_version_manifest",
