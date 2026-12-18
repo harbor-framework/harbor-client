@@ -78,6 +78,7 @@
 - `organization_name` (required)
 - `name` (required)
 - `ref` (required)
+- `include_private_task_count`
 
 ### `client.packages.get_version_manifest`
 

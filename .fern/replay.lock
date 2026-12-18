@@ -220,14 +220,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 6.17.0
-current_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+  - commit_sha: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
+    tree_hash: 7e2adee579b556e96551799b60e0583326772c41
+    timestamp: 2026-12-18T08:24:00.268Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 6.17.0
+current_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
 patches:
   - id: patch-dfc12c0a
-    content_hash: sha256:55a5145a35a22915a1c468d6a39b861eb74daa9bd08e7dfc3db87cac36e613b3
+    content_hash: sha256:ffe476fbf363b0f6429d31009b3ad3e81a240047f0b68e94c310e0646f0825ea
     original_commit: dfc12c0a7350b8f9b13312b9009ba99c34d071a0
     original_message: Preserve SDK contract fixes and standalone package checks
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - pyproject.toml
       - src/harbor_client/api_keys/client.py
@@ -248,7 +254,7 @@ patches:
       - src/harbor_client/types/utils/cast_models.py
     patch_content: |
       diff --git a/pyproject.toml b/pyproject.toml
-      index cc2e35f..15cd539 100644
+      index 62c69fa..18d2372 100644
       --- a/pyproject.toml
       +++ b/pyproject.toml
       @@ -1,3 +1,9 @@
@@ -263,7 +269,7 @@ patches:
        build-backend = "setuptools.build_meta"
       @@ -6,8 +12,8 @@ build-backend = "setuptools.build_meta"
        name = "harbor-framework-client"
-       version = "0.11.0"
+       version = "0.12.0"
        description = """Typed synchronous and asynchronous clients for the Harbor API."""
       -readme = "PyPI_README.md"
       -requires-python = ">=3.9"
@@ -526,7 +532,7 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/net/transport/serializer.py b/src/harbor_client/net/transport/serializer.py
-      index 467a822..6d392ed 100644
+      index 97e9571..9c0e0cf 100644
       --- a/src/harbor_client/net/transport/serializer.py
       +++ b/src/harbor_client/net/transport/serializer.py
       @@ -481,7 +481,7 @@ class Serializer:
@@ -539,10 +545,10 @@ patches:
                    return str(data).lower()
                if isinstance(data, (int, float)):
       diff --git a/src/harbor_client/packages/client.py b/src/harbor_client/packages/client.py
-      index e1d9738..1f36532 100644
+      index cacd62e..b908cb2 100644
       --- a/src/harbor_client/packages/client.py
       +++ b/src/harbor_client/packages/client.py
-      @@ -656,6 +656,7 @@ class PackagesClient(BaseService):
+      @@ -666,6 +666,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryVersionFile]
                """
@@ -550,7 +556,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -704,9 +705,6 @@ class PackagesClient(BaseService):
+      @@ -714,9 +715,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -560,7 +566,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -789,9 +787,6 @@ class PackagesClient(BaseService):
+      @@ -799,9 +797,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -570,7 +576,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1031,6 +1026,7 @@ class PackagesClient(BaseService):
+      @@ -1041,6 +1036,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[PackageVersionSummary]
                """
@@ -578,7 +584,7 @@ patches:
        
                Validator(PackagesListVersionCatalogRequestType).validate(type, "type")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1081,9 +1077,6 @@ class PackagesClient(BaseService):
+      @@ -1091,9 +1087,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -588,7 +594,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1183,6 +1176,7 @@ class PackagesClient(BaseService):
+      @@ -1193,6 +1186,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryPackageVersion]
                """
@@ -596,7 +602,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -1233,9 +1227,6 @@ class PackagesClient(BaseService):
+      @@ -1243,9 +1237,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -606,7 +612,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1849,7 +1840,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1886,7 +1877,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -619,7 +625,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1877,7 +1872,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1914,7 +1909,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -632,7 +638,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1963,7 +1962,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -2000,7 +1999,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -645,7 +651,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2007,7 +2010,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -2044,7 +2047,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -892,7 +898,7 @@ patches:
 
         [project]
         name = "harbor-framework-client"
-        version = "0.11.0"
+        version = "0.12.0"
         description = """Typed synchronous and asynchronous clients for the Harbor API."""
         readme = "README.md"
         requires-python = ">=3.12"
@@ -6683,14 +6689,14 @@ patches:
                 self.errors: dict[int, ApiError] = {}
                 self.config: Optional["SdkConfig"] = config
 
-                self.headers["User-Agent"] = "harbor-framework-client/0.11.0"
+                self.headers["User-Agent"] = "harbor-framework-client/0.12.0"
                 self.headers["X-Fern-Language"] = "Python"
                 self.headers["X-Fern-Runtime"] = f"python/{platform.python_version()}"
                 self.headers["X-Fern-Platform"] = (
                     f"{platform.system().lower()}/{platform.release()}"
                 )
                 self.headers["X-Fern-SDK-Name"] = "harbor-framework-client"
-                self.headers["X-Fern-SDK-Version"] = "0.11.0"
+                self.headers["X-Fern-SDK-Version"] = "0.12.0"
 
                 # Apply default headers, FIRST contributor of a header name winning (FSDK-1671).
                 #
@@ -7155,6 +7161,7 @@ patches:
             InternalServerErrorEncoded,
             NotFoundEncoded,
             PackageAccess,
+            PackagesGetVersionRequestIncludePrivateTaskCount,
             PackagesListTagsBadRequestResponse,
             PackagesListTagsResponse,
             PackagesListVersionCatalogBadRequestResponse,
@@ -7628,6 +7635,7 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> PackageVersionDetail:
                 """get_version
@@ -7638,6 +7646,8 @@ patches:
                 :type name: str
                 :param ref: ref
                 :type ref: str
+                :param include_private_task_count: include_private_task_count, defaults to None
+                :type include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -7648,6 +7658,11 @@ patches:
                 Validator(str).validate(organization_name, "organization_name")
                 Validator(str).validate(name, "name")
                 Validator(str).validate(ref, "ref")
+                Validator(
+                    PackagesGetVersionRequestIncludePrivateTaskCount
+                ).is_optional().validate(
+                    include_private_task_count, "include_private_task_count"
+                )
 
                 resolved_config = self._get_resolved_config(
                     self._get_version_config, request_options
@@ -7665,6 +7680,7 @@ patches:
                     .add_path("organization_name", organization_name)
                     .add_path("name", name)
                     .add_path("ref", ref)
+                    .add_query("include_private_task_count", include_private_task_count)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -8591,10 +8607,24 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[PackageVersionDetail]:
                 data = PackagesClient.get_version(
-                    self._client, organization_name, name, ref, request_options=request_options
+                    self._client,
+                    organization_name,
+                    name,
+                    ref,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "include_private_task_count": include_private_task_count
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
@@ -8925,10 +8955,23 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> Awaitable[PackageVersionDetail]:  # type: ignore[override]
                 return to_async(super().get_version)(
-                    organization_name, name, ref, request_options=request_options
+                    organization_name,
+                    name,
+                    ref,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "include_private_task_count": include_private_task_count
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
 
             def get_version_manifest(
@@ -9279,10 +9322,24 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[PackageVersionDetail]:
                 data = await AsyncPackagesClient.get_version(
-                    self._client, organization_name, name, ref, request_options=request_options
+                    self._client,
+                    organization_name,
+                    name,
+                    ref,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "include_private_task_count": include_private_task_count
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
@@ -14761,7 +14818,7 @@ patches:
     original_commit: 54e30fcc2e70a5a25ca8ce220dff7fec9d3ac537
     original_message: Align typed execution controls and rollout cursor behavior
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/types/jobs_submit_response.py
@@ -16915,7 +16972,7 @@ patches:
     original_commit: 7c950c27c3f8157028cedf5326ca844a31a54e66
     original_message: Preserve nullable reward-map entries in execution responses
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/types/trial_detail.py
       - src/harbor_client/types/trial_summary.py
@@ -17165,7 +17222,7 @@ patches:
     original_commit: 081259ba6a8b25cae8c12b2fec964f9eaacab618
     original_message: Preserve nullable RewardValue exports and package typing marker
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/types/reward_value.py
     patch_content: |
@@ -17189,7 +17246,7 @@ patches:
     original_commit: bcfdf29264deb0ec4b0f35fdda0a397f93913e94
     original_message: Keep native service ordering and limit Replay edits to pager fixes
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/jobs/client.py
       - src/harbor_client/rollouts/client.py
@@ -25149,7 +25206,7 @@ patches:
     original_commit: d332059a9eac2c02fb2fc3b50005cdea1c8b04ad
     original_message: Use one checked public client over Fern generated bases
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/base_client.py
     patch_content: |
@@ -26338,7 +26395,7 @@ patches:
     original_commit: aff4821ec02f05f786650e9cb1c1594b8cb29cb0
     original_message: Preserve public exports and verify both client entry paths
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/__init__.py
       - src/harbor_client/environment.py
@@ -26488,7 +26545,7 @@ patches:
     original_commit: 0aef99d6d3a1dfae76a69853bea5de3c5c30b72b
     original_message: Keep response headers out of ApiError strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/net/transport/api_error.py
     patch_content: |
@@ -26633,7 +26690,7 @@ patches:
     original_commit: 554b6f7e83a0b97433dd5adf9e834ba71bd37e4a
     original_message: Keep credentials out of Request and Response strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/net/transport/request.py
       - src/harbor_client/net/transport/response.py
@@ -27321,7 +27378,7 @@ patches:
     original_commit: a8e5d1c2ba71ee2b477ffd7ff0568a31840cb2ac
     original_message: Show problem detail in typed API error strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/types/utils/base_error.py
     patch_content: |
@@ -27479,11 +27536,11 @@ patches:
                 return super().__str__()
     user_owned: true
   - id: patch-e990fe29
-    content_hash: sha256:8ee2fce9dc4ac86bec8f3324c71d96df6dbc4fcfc8c05f79cc70b8ad20d3bc0c
+    content_hash: sha256:60e78a592c10bc012ac404feccab00b379158b21b044c81c57c086af86e184aa
     original_commit: e990fe29ca45dcbbbb59479ddefefb19b175fe4a
     original_message: Keep paging past empty batches on the new memberships and tags pagers
     original_author: Amp <amp@ampcode.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -27516,10 +27573,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/packages/client.py b/src/harbor_client/packages/client.py
-      index e1d9738..1f36532 100644
+      index cacd62e..b908cb2 100644
       --- a/src/harbor_client/packages/client.py
       +++ b/src/harbor_client/packages/client.py
-      @@ -656,6 +656,7 @@ class PackagesClient(BaseService):
+      @@ -666,6 +666,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryVersionFile]
                """
@@ -27527,7 +27584,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -704,9 +705,6 @@ class PackagesClient(BaseService):
+      @@ -714,9 +715,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -27537,7 +27594,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -789,9 +787,6 @@ class PackagesClient(BaseService):
+      @@ -799,9 +797,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -27547,7 +27604,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1031,6 +1026,7 @@ class PackagesClient(BaseService):
+      @@ -1041,6 +1036,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[PackageVersionSummary]
                """
@@ -27555,7 +27612,7 @@ patches:
        
                Validator(PackagesListVersionCatalogRequestType).validate(type, "type")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1081,9 +1077,6 @@ class PackagesClient(BaseService):
+      @@ -1091,9 +1087,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -27565,7 +27622,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1183,6 +1176,7 @@ class PackagesClient(BaseService):
+      @@ -1193,6 +1186,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryPackageVersion]
                """
@@ -27573,7 +27630,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -1233,9 +1227,6 @@ class PackagesClient(BaseService):
+      @@ -1243,9 +1237,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -27583,7 +27640,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1849,7 +1840,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1886,7 +1877,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -27596,7 +27653,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1877,7 +1872,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1914,7 +1909,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -27609,7 +27666,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1963,7 +1962,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -2000,7 +1999,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -27622,7 +27679,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2007,7 +2010,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -2044,7 +2047,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -27994,6 +28051,7 @@ patches:
             InternalServerErrorEncoded,
             NotFoundEncoded,
             PackageAccess,
+            PackagesGetVersionRequestIncludePrivateTaskCount,
             PackagesListTagsBadRequestResponse,
             PackagesListTagsResponse,
             PackagesListVersionCatalogBadRequestResponse,
@@ -28467,6 +28525,7 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> PackageVersionDetail:
                 """get_version
@@ -28477,6 +28536,8 @@ patches:
                 :type name: str
                 :param ref: ref
                 :type ref: str
+                :param include_private_task_count: include_private_task_count, defaults to None
+                :type include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -28487,6 +28548,11 @@ patches:
                 Validator(str).validate(organization_name, "organization_name")
                 Validator(str).validate(name, "name")
                 Validator(str).validate(ref, "ref")
+                Validator(
+                    PackagesGetVersionRequestIncludePrivateTaskCount
+                ).is_optional().validate(
+                    include_private_task_count, "include_private_task_count"
+                )
 
                 resolved_config = self._get_resolved_config(
                     self._get_version_config, request_options
@@ -28504,6 +28570,7 @@ patches:
                     .add_path("organization_name", organization_name)
                     .add_path("name", name)
                     .add_path("ref", ref)
+                    .add_query("include_private_task_count", include_private_task_count)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -29430,10 +29497,24 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[PackageVersionDetail]:
                 data = PackagesClient.get_version(
-                    self._client, organization_name, name, ref, request_options=request_options
+                    self._client,
+                    organization_name,
+                    name,
+                    ref,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "include_private_task_count": include_private_task_count
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
@@ -29764,10 +29845,23 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> Awaitable[PackageVersionDetail]:  # type: ignore[override]
                 return to_async(super().get_version)(
-                    organization_name, name, ref, request_options=request_options
+                    organization_name,
+                    name,
+                    ref,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "include_private_task_count": include_private_task_count
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
 
             def get_version_manifest(
@@ -30118,10 +30212,24 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[PackageVersionDetail]:
                 data = await AsyncPackagesClient.get_version(
-                    self._client, organization_name, name, ref, request_options=request_options
+                    self._client,
+                    organization_name,
+                    name,
+                    ref,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "include_private_task_count": include_private_task_count
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
@@ -30365,11 +30473,11 @@ patches:
                 return HttpResponse(data=data, response=self._client._last_response)
     user_owned: true
   - id: patch-6455e14b
-    content_hash: sha256:8ee2fce9dc4ac86bec8f3324c71d96df6dbc4fcfc8c05f79cc70b8ad20d3bc0c
+    content_hash: sha256:60e78a592c10bc012ac404feccab00b379158b21b044c81c57c086af86e184aa
     original_commit: 6455e14b954f8d3650a761ecb1534d8f42e55c44
     original_message: Restore the memberships and tags pager fixes Replay dropped
     original_author: Amp <amp@ampcode.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -30402,10 +30510,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/packages/client.py b/src/harbor_client/packages/client.py
-      index e1d9738..1f36532 100644
+      index cacd62e..b908cb2 100644
       --- a/src/harbor_client/packages/client.py
       +++ b/src/harbor_client/packages/client.py
-      @@ -656,6 +656,7 @@ class PackagesClient(BaseService):
+      @@ -666,6 +666,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryVersionFile]
                """
@@ -30413,7 +30521,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -704,9 +705,6 @@ class PackagesClient(BaseService):
+      @@ -714,9 +715,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -30423,7 +30531,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -789,9 +787,6 @@ class PackagesClient(BaseService):
+      @@ -799,9 +797,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -30433,7 +30541,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1031,6 +1026,7 @@ class PackagesClient(BaseService):
+      @@ -1041,6 +1036,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[PackageVersionSummary]
                """
@@ -30441,7 +30549,7 @@ patches:
        
                Validator(PackagesListVersionCatalogRequestType).validate(type, "type")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1081,9 +1077,6 @@ class PackagesClient(BaseService):
+      @@ -1091,9 +1087,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -30451,7 +30559,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1183,6 +1176,7 @@ class PackagesClient(BaseService):
+      @@ -1193,6 +1186,7 @@ class PackagesClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[RegistryPackageVersion]
                """
@@ -30459,7 +30567,7 @@ patches:
        
                Validator(str).validate(organization_name, "organization_name")
                Validator(str).validate(name, "name")
-      @@ -1233,9 +1227,6 @@ class PackagesClient(BaseService):
+      @@ -1243,9 +1237,6 @@ class PackagesClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -30469,7 +30577,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1849,7 +1840,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1886,7 +1877,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -30482,7 +30590,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1877,7 +1872,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -1914,7 +1909,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -30495,7 +30603,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -1963,7 +1962,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -2000,7 +1999,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -30508,7 +30616,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2007,7 +2010,11 @@ class AsyncPackagesClient(PackagesClient):
+      @@ -2044,7 +2047,11 @@ class AsyncPackagesClient(PackagesClient):
                )
        
                async def _paginate():
@@ -30880,6 +30988,7 @@ patches:
             InternalServerErrorEncoded,
             NotFoundEncoded,
             PackageAccess,
+            PackagesGetVersionRequestIncludePrivateTaskCount,
             PackagesListTagsBadRequestResponse,
             PackagesListTagsResponse,
             PackagesListVersionCatalogBadRequestResponse,
@@ -31353,6 +31462,7 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> PackageVersionDetail:
                 """get_version
@@ -31363,6 +31473,8 @@ patches:
                 :type name: str
                 :param ref: ref
                 :type ref: str
+                :param include_private_task_count: include_private_task_count, defaults to None
+                :type include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -31373,6 +31485,11 @@ patches:
                 Validator(str).validate(organization_name, "organization_name")
                 Validator(str).validate(name, "name")
                 Validator(str).validate(ref, "ref")
+                Validator(
+                    PackagesGetVersionRequestIncludePrivateTaskCount
+                ).is_optional().validate(
+                    include_private_task_count, "include_private_task_count"
+                )
 
                 resolved_config = self._get_resolved_config(
                     self._get_version_config, request_options
@@ -31390,6 +31507,7 @@ patches:
                     .add_path("organization_name", organization_name)
                     .add_path("name", name)
                     .add_path("ref", ref)
+                    .add_query("include_private_task_count", include_private_task_count)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -32316,10 +32434,24 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[PackageVersionDetail]:
                 data = PackagesClient.get_version(
-                    self._client, organization_name, name, ref, request_options=request_options
+                    self._client,
+                    organization_name,
+                    name,
+                    ref,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "include_private_task_count": include_private_task_count
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
@@ -32650,10 +32782,23 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> Awaitable[PackageVersionDetail]:  # type: ignore[override]
                 return to_async(super().get_version)(
-                    organization_name, name, ref, request_options=request_options
+                    organization_name,
+                    name,
+                    ref,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "include_private_task_count": include_private_task_count
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
 
             def get_version_manifest(
@@ -33004,10 +33149,24 @@ patches:
                 name: str,
                 ref: str,
                 *,
+                include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[PackageVersionDetail]:
                 data = await AsyncPackagesClient.get_version(
-                    self._client, organization_name, name, ref, request_options=request_options
+                    self._client,
+                    organization_name,
+                    name,
+                    ref,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {
+                                "include_private_task_count": include_private_task_count
+                            }.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
@@ -33255,7 +33414,7 @@ patches:
     original_commit: eb035e11c4b376748ccd2a10e5f2d3efb2506ec8
     original_message: Fix the new registry-credentials pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/secrets/client.py
     patch_content: |
@@ -34729,7 +34888,7 @@ patches:
     original_commit: 1347619e6ff1701dddd7b8bb6766cc1044fa5a06
     original_message: Fix the new job-outcomes pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/jobs/client.py
     patch_content: |
@@ -38223,7 +38382,7 @@ patches:
     original_commit: 72527e2029d744bee83dbd312e69ea1bc28e3ee0
     original_message: Fix the new collection pagers and nullable delete like the other operations
     original_author: Amp <amp@ampcode.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/collections/client.py
     patch_content: |
@@ -41038,7 +41197,7 @@ patches:
     original_commit: f3bdccc00ced6554fb091e7e36d6a13e58a0ca03
     original_message: Honor Retry-After for API reads and upload retries
     original_author: Sam Vance <sam@harborframework.com>
-    base_generation: 3ddc4a1ffaa8b6f6c73eeaef05c2da45eba63e68
+    base_generation: 53367ce9fa6b92a00b19f2d5713d2b27d43d3d52
     files:
       - src/harbor_client/net/request_chain/handlers/http_handler.py
       - src/harbor_client/storage/client.py

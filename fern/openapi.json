@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Harbor API",
-    "version": "2026-12-07.websocket-trial-summary-relay-url-leaderboards",
-    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-07.websocket-trial-summary-relay-url-leaderboards` header with every request. This is the latest version."
+    "version": "2026-12-17.dataset-page-reads",
+    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-17.dataset-page-reads` header with every request. This is the latest version."
   },
   "paths": {
     "/v1/organizations/{organization_id}": {
@@ -29,9 +29,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -174,9 +174,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -321,9 +321,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -460,9 +460,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -605,9 +605,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -802,9 +802,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -986,9 +986,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -1133,15 +1133,28 @@
             "required": true
           },
           {
+            "name": "include_private_task_count",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "For dataset versions, when false, skips counting private tasks and returns 0."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -1293,9 +1306,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -1466,9 +1479,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -1646,9 +1659,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -1848,9 +1861,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -1997,9 +2010,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -2162,9 +2175,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -2346,9 +2359,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -2507,9 +2520,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -2684,9 +2697,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -2856,9 +2869,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -3022,9 +3035,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -3171,9 +3184,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -3308,9 +3321,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -3466,9 +3479,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -3604,9 +3617,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -3743,9 +3756,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -4230,9 +4243,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -4373,9 +4386,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -4879,9 +4892,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -5317,9 +5330,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -5740,9 +5753,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -6144,9 +6157,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -6549,9 +6562,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -6698,9 +6711,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -6874,9 +6887,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -7033,9 +7046,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -7209,9 +7222,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -7368,9 +7381,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -7537,9 +7550,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -7706,9 +7719,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -7875,9 +7888,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -8025,9 +8038,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -8233,9 +8246,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -8387,9 +8400,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -8664,9 +8677,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -8818,9 +8831,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -8997,9 +9010,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -9143,9 +9156,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -9282,9 +9295,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -9454,9 +9467,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -9632,9 +9645,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -9833,9 +9846,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -9998,9 +10011,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -10187,9 +10200,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -10338,9 +10351,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -10496,9 +10509,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -10641,9 +10654,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -10770,9 +10783,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -10947,9 +10960,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -11125,9 +11138,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -11292,9 +11305,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -11446,9 +11459,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -11575,9 +11588,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -11713,9 +11726,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -11864,9 +11877,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -12001,9 +12014,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -12176,9 +12189,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -12333,9 +12346,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -12481,9 +12494,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -12647,9 +12660,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -12805,9 +12818,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -12987,9 +13000,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -13179,9 +13192,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -13381,9 +13394,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -13539,9 +13552,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -13697,9 +13710,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -14031,9 +14044,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -14342,9 +14355,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -14607,9 +14620,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -14752,9 +14765,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -15019,9 +15032,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -15931,9 +15944,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -16738,9 +16751,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -16884,9 +16897,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -17023,9 +17036,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -17160,9 +17173,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -17493,9 +17506,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -17632,9 +17645,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -17825,9 +17838,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -18006,9 +18019,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -18149,9 +18162,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -18418,9 +18431,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -18572,9 +18585,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -18702,9 +18715,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -18851,9 +18864,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -19009,9 +19022,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -19147,9 +19160,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -19351,9 +19364,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -19503,9 +19516,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -19727,9 +19740,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -19955,9 +19968,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -20233,9 +20246,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -20411,9 +20424,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -20588,9 +20601,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -20717,9 +20730,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -20875,9 +20888,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-17.dataset-page-reads"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-17.dataset-page-reads"
             }
           }
         ],
@@ -33073,6 +33086,20 @@
           "is_member": {
             "type": "boolean"
           },
+          "can_manage_access": {
+            "type": "boolean"
+          },
+          "default_leaderboard_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "private_task_count": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -33109,6 +33136,8 @@
           "task_count",
           "revisions",
           "is_member",
+          "can_manage_access",
+          "default_leaderboard_id",
           "private_task_count",
           "readme"
         ],

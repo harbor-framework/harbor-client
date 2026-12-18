@@ -4,6 +4,9 @@ from .packages_set_visibility_request_visibility import (
 from .packages_update_organization_access_request_action import (
     PackagesUpdateOrganizationAccessRequestAction,
 )
+from .packages_get_version_request_include_private_task_count import (
+    PackagesGetVersionRequestIncludePrivateTaskCount,
+)
 from .packages_list_version_files_bad_request_response import (
     PackagesListVersionFilesBadRequestResponse,
     PackagesListVersionFilesBadRequestResponse_BadRequest,
@@ -42,6 +45,7 @@ from .packages_list_versions_bad_request_response import (
 __all__ = [
     "PackagesSetVisibilityRequestVisibility",
     "PackagesUpdateOrganizationAccessRequestAction",
+    "PackagesGetVersionRequestIncludePrivateTaskCount",
     "PackagesListVersionFilesBadRequestResponse",
     "PackagesListVersionFilesBadRequestResponse_BadRequest",
     "PackagesListVersionFilesBadRequestResponse_InvalidPageSize",

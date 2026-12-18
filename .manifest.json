@@ -25,7 +25,7 @@
       "sdkName": "HarborAPIClient",
       "apiName": "api",
       "organizationName": "harbor",
-      "sdkVersion": "0.11.0"
+      "sdkVersion": "0.12.0"
     },
     "api": {
       "baseUrl": "https://api.harborframework.com/functions/v1/api",
@@ -238,6 +238,7 @@
     ".github/workflows/ci.yml",
     "src/harbor_client/packages/types/packages_set_visibility_request_visibility.py",
     "src/harbor_client/packages/types/packages_update_organization_access_request_action.py",
+    "src/harbor_client/packages/types/packages_get_version_request_include_private_task_count.py",
     "src/harbor_client/packages/types/packages_list_version_files_bad_request_response.py",
     "src/harbor_client/packages/types/packages_list_tags_response.py",
     "src/harbor_client/packages/types/packages_list_tags_bad_request_response.py",
@@ -470,6 +471,7 @@
     "src/harbor_client/secrets/__init__.py",
     "src/harbor_client/storage/__init__.py",
     "src/harbor_client/types/package_version_detail.py",
+    "src/harbor_client/types/packages_get_version_request_include_private_task_count.py",
     "src/harbor_client/types/package_version_manifest.py",
     "src/harbor_client/types/packages_list_version_catalog_request_type.py",
     "src/harbor_client/types/packages_list_version_catalog_request_include_yanked.py",
