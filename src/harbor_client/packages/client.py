@@ -27,6 +27,16 @@ from ..types import (
     InternalServerErrorEncoded,
     NotFoundEncoded,
     PackageAccess,
+    PackageGrantResult,
+    PackageGrants,
+    PackageResourcePermissions,
+    PackagesCreateGrantRequest,
+    PackagesCreateShareLinkRequest,
+    PackagesCreateShareLinkResponse,
+    PackagesDeleteGrantRequestDryRun,
+    PackagesGetShareLinkResponse,
+    PackagesGetVersionRequestIncludePrivateTaskCount,
+    PackagesListShareLinksResponse,
     PackagesListTagsBadRequestResponse,
     PackagesListTagsResponse,
     PackagesListVersionCatalogBadRequestResponse,
@@ -35,10 +45,16 @@ from ..types import (
     PackagesListVersionFilesBadRequestResponse,
     PackagesListVersionsBadRequestResponse,
     PackagesListVersionsRequestIncludeYanked,
+    PackagesRedeemShareLinkRequest,
+    PackagesRedeemShareLinkResponse,
+    PackagesRevokeShareLinkResponse,
     PackagesSetVisibilityRequest,
     PackagesSetVisibilityRequestVisibility,
+    PackagesUpdateGrantRequest,
     PackagesUpdateOrganizationAccessRequest,
     PackagesUpdateOrganizationAccessRequestAction,
+    PackagesUpdateShareLinkRequest,
+    PackagesUpdateShareLinkResponse,
     PackageTag,
     PackageVersionCatalogPage,
     PackageVersionDetail,
@@ -85,6 +101,10 @@ class PackagesClient(BaseService):
         """Initialize the resource client, its child clients and method-level configs."""
         super().__init__(*args, **kwargs)
         self._raw_client = self.with_raw_response
+        self._list_grants_config: SdkConfig = {}
+        self._create_grant_config: SdkConfig = {}
+        self._update_grant_config: SdkConfig = {}
+        self._delete_grant_config: SdkConfig = {}
         self._set_visibility_config: SdkConfig = {}
         self._update_organization_access_config: SdkConfig = {}
         self._get_access_config: SdkConfig = {}
@@ -96,10 +116,57 @@ class PackagesClient(BaseService):
         self._reserve_temporary_task_config: SdkConfig = {}
         self._get_private_task_count_config: SdkConfig = {}
         self._list_version_catalog_config: SdkConfig = {}
+        self._list_share_links_config: SdkConfig = {}
+        self._create_share_link_config: SdkConfig = {}
+        self._get_share_link_config: SdkConfig = {}
+        self._update_share_link_config: SdkConfig = {}
+        self._revoke_share_link_config: SdkConfig = {}
+        self._redeem_share_link_config: SdkConfig = {}
         self._get_config: SdkConfig = {}
+        self._get_permissions_config: SdkConfig = {}
         self._list_versions_config: SdkConfig = {}
         self._download_archive_config: SdkConfig = {}
         self._download_file_config: SdkConfig = {}
+
+    def set_list_grants_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for list_grants.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._list_grants_config = config
+        return self
+
+    def set_create_grant_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for create_grant.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._create_grant_config = config
+        return self
+
+    def set_update_grant_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for update_grant.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._update_grant_config = config
+        return self
+
+    def set_delete_grant_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for delete_grant.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._delete_grant_config = config
+        return self
 
     def set_set_visibility_config(self, config: SdkConfig):
         """
@@ -211,6 +278,66 @@ class PackagesClient(BaseService):
         self._list_version_catalog_config = config
         return self
 
+    def set_list_share_links_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for list_share_links.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._list_share_links_config = config
+        return self
+
+    def set_create_share_link_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for create_share_link.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._create_share_link_config = config
+        return self
+
+    def set_get_share_link_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for get_share_link.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._get_share_link_config = config
+        return self
+
+    def set_update_share_link_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for update_share_link.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._update_share_link_config = config
+        return self
+
+    def set_revoke_share_link_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for revoke_share_link.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._revoke_share_link_config = config
+        return self
+
+    def set_redeem_share_link_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for redeem_share_link.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._redeem_share_link_config = config
+        return self
+
     def set_get_config(self, config: SdkConfig):
         """
         Sets method-level configuration for get.
@@ -219,6 +346,16 @@ class PackagesClient(BaseService):
         :return: The service instance for method chaining.
         """
         self._get_config = config
+        return self
+
+    def set_get_permissions_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for get_permissions.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._get_permissions_config = config
         return self
 
     def set_list_versions_config(self, config: SdkConfig):
@@ -259,6 +396,307 @@ class PackagesClient(BaseService):
         the bare deserialized body.
         """
         return RawPackagesClient(self)
+
+    @cast_models
+    def list_grants(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        request_options: Optional[RequestOptions] = None,
+    ) -> PackageGrants:
+        """list_grants
+
+        :param organization_name: organization_name
+        :type organization_name: str
+        :param name: name
+        :type name: str
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: PackageGrants
+        """
+
+        Validator(str).validate(organization_name, "organization_name")
+        Validator(str).validate(name, "name")
+
+        resolved_config = self._get_resolved_config(
+            self._list_grants_config, request_options
+        )
+
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/packages/{{organization_name}}/{{name}}/grants",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_path("organization_name", organization_name)
+            .add_path("name", name)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("GET")
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                PackageGrants.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(PackageGrants, response)
+            )
+        )
+
+    @cast_models
+    def create_grant(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        organization_id: str,
+        expires_at: Union[Any, None] = SENTINEL,
+        confirm_non_member_organization: bool = SENTINEL,
+        dry_run: bool = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> PackageGrantResult:
+        """create_grant
+
+        :param request_body: The request body.
+        :type request_body: PackagesCreateGrantRequest
+        :param organization_name: organization_name
+        :type organization_name: str
+        :param name: name
+        :type name: str
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: PackageGrantResult
+        """
+
+        Validator(str).validate(organization_name, "organization_name")
+        Validator(str).validate(name, "name")
+
+        resolved_config = self._get_resolved_config(
+            self._create_grant_config, request_options
+        )
+
+        request_body = PackagesCreateGrantRequest(
+            organization_id=organization_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "expires_at": expires_at,
+                        "confirm_non_member_organization": confirm_non_member_organization,
+                        "dry_run": dry_run,
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+        )
+        Validator(PackagesCreateGrantRequest).validate(request_body, "request_body")
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/packages/{{organization_name}}/{{name}}/grants",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_path("organization_name", organization_name)
+            .add_path("name", name)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("POST")
+            .set_body(request_body)
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                PackageGrantResult.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(PackageGrantResult, response)
+            )
+        )
+
+    @cast_models
+    def update_grant(
+        self,
+        organization_name: str,
+        name: str,
+        grant_id: str,
+        *,
+        expires_at: Union[Any, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> PackageGrantResult:
+        """update_grant
+
+        :param request_body: The request body.
+        :type request_body: PackagesUpdateGrantRequest
+        :param organization_name: organization_name
+        :type organization_name: str
+        :param name: name
+        :type name: str
+        :param grant_id: grant_id
+        :type grant_id: str
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: PackageGrantResult
+        """
+
+        Validator(str).validate(organization_name, "organization_name")
+        Validator(str).validate(name, "name")
+        Validator(str).validate(grant_id, "grant_id")
+
+        resolved_config = self._get_resolved_config(
+            self._update_grant_config, request_options
+        )
+
+        request_body = PackagesUpdateGrantRequest(
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_at": expires_at}.items()
+                    if v is not SENTINEL
+                }
+            )
+        )
+        Validator(PackagesUpdateGrantRequest).validate(request_body, "request_body")
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/packages/{{organization_name}}/{{name}}/grants/{{grant_id}}",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_path("organization_name", organization_name)
+            .add_path("name", name)
+            .add_path("grant_id", grant_id)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("PATCH")
+            .set_body(request_body)
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                PackageGrantResult.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(PackageGrantResult, response)
+            )
+        )
+
+    @cast_models
+    def delete_grant(
+        self,
+        organization_name: str,
+        name: str,
+        grant_id: str,
+        *,
+        dry_run: PackagesDeleteGrantRequestDryRun = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> PackageGrantResult:
+        """delete_grant
+
+        :param organization_name: organization_name
+        :type organization_name: str
+        :param name: name
+        :type name: str
+        :param grant_id: grant_id
+        :type grant_id: str
+        :param dry_run: dry_run, defaults to None
+        :type dry_run: PackagesDeleteGrantRequestDryRun, optional
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: PackageGrantResult
+        """
+
+        Validator(str).validate(organization_name, "organization_name")
+        Validator(str).validate(name, "name")
+        Validator(str).validate(grant_id, "grant_id")
+        Validator(PackagesDeleteGrantRequestDryRun).is_optional().validate(
+            dry_run, "dry_run"
+        )
+
+        resolved_config = self._get_resolved_config(
+            self._delete_grant_config, request_options
+        )
+
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/packages/{{organization_name}}/{{name}}/grants/{{grant_id}}",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_path("organization_name", organization_name)
+            .add_path("name", name)
+            .add_path("grant_id", grant_id)
+            .add_query("dry_run", dry_run)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("DELETE")
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                PackageGrantResult.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(PackageGrantResult, response)
+            )
+        )
 
     @cast_models
     def set_visibility(
@@ -500,6 +938,7 @@ class PackagesClient(BaseService):
         name: str,
         ref: str,
         *,
+        include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> PackageVersionDetail:
         """get_version
@@ -510,6 +949,8 @@ class PackagesClient(BaseService):
         :type name: str
         :param ref: ref
         :type ref: str
+        :param include_private_task_count: include_private_task_count, defaults to None
+        :type include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount, optional
         ...
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
@@ -520,6 +961,11 @@ class PackagesClient(BaseService):
         Validator(str).validate(organization_name, "organization_name")
         Validator(str).validate(name, "name")
         Validator(str).validate(ref, "ref")
+        Validator(
+            PackagesGetVersionRequestIncludePrivateTaskCount
+        ).is_optional().validate(
+            include_private_task_count, "include_private_task_count"
+        )
 
         resolved_config = self._get_resolved_config(
             self._get_version_config, request_options
@@ -537,6 +983,7 @@ class PackagesClient(BaseService):
             .add_path("organization_name", organization_name)
             .add_path("name", name)
             .add_path("ref", ref)
+            .add_query("include_private_task_count", include_private_task_count)
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
@@ -1088,6 +1535,404 @@ class PackagesClient(BaseService):
         return SyncPager(_paginate(), lambda: self._last_response)
 
     @cast_models
+    def list_share_links(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        request_options: Optional[RequestOptions] = None,
+    ) -> PackagesListShareLinksResponse:
+        """list_share_links
+
+        :param organization_name: organization_name
+        :type organization_name: str
+        :param name: name
+        :type name: str
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: PackagesListShareLinksResponse
+        """
+
+        Validator(str).validate(organization_name, "organization_name")
+        Validator(str).validate(name, "name")
+
+        resolved_config = self._get_resolved_config(
+            self._list_share_links_config, request_options
+        )
+
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/packages/{{organization_name}}/{{name}}/share-links",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_path("organization_name", organization_name)
+            .add_path("name", name)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("GET")
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                PackagesListShareLinksResponse.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(PackagesListShareLinksResponse, response)
+            )
+        )
+
+    @cast_models
+    def create_share_link(
+        self,
+        organization_name: str,
+        name_: str,
+        *,
+        name: str,
+        password: str,
+        expires_in_days: Union[int, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> PackagesCreateShareLinkResponse:
+        """create_share_link
+
+        :param request_body: The request body.
+        :type request_body: PackagesCreateShareLinkRequest
+        :param organization_name: organization_name
+        :type organization_name: str
+        :param name_: name_
+        :type name_: str
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: PackagesCreateShareLinkResponse
+        """
+
+        Validator(str).validate(organization_name, "organization_name")
+        Validator(str).validate(name_, "name_")
+
+        resolved_config = self._get_resolved_config(
+            self._create_share_link_config, request_options
+        )
+
+        request_body = PackagesCreateShareLinkRequest(
+            name=name,
+            password=password,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_in_days": expires_in_days}.items()
+                    if v is not SENTINEL
+                }
+            ),
+        )
+        Validator(PackagesCreateShareLinkRequest).validate(request_body, "request_body")
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/packages/{{organization_name}}/{{name}}/share-links",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_path("organization_name", organization_name)
+            .add_path("name", name_)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("POST")
+            .set_body(request_body)
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                PackagesCreateShareLinkResponse.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(PackagesCreateShareLinkResponse, response)
+            )
+        )
+
+    @cast_models
+    def get_share_link(
+        self, link_id: str, *, request_options: Optional[RequestOptions] = None
+    ) -> PackagesGetShareLinkResponse:
+        """get_share_link
+
+        :param link_id: link_id
+        :type link_id: str
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: PackagesGetShareLinkResponse
+        """
+
+        Validator(str).validate(link_id, "link_id")
+
+        resolved_config = self._get_resolved_config(
+            self._get_share_link_config, request_options
+        )
+
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/share-links/{{link_id}}",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_path("link_id", link_id)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("GET")
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                PackagesGetShareLinkResponse.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(PackagesGetShareLinkResponse, response)
+            )
+        )
+
+    @cast_models
+    def update_share_link(
+        self,
+        link_id: str,
+        *,
+        expires_at: Union[Any, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> PackagesUpdateShareLinkResponse:
+        """update_share_link
+
+        :param request_body: The request body.
+        :type request_body: PackagesUpdateShareLinkRequest
+        :param link_id: link_id
+        :type link_id: str
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: PackagesUpdateShareLinkResponse
+        """
+
+        Validator(str).validate(link_id, "link_id")
+
+        resolved_config = self._get_resolved_config(
+            self._update_share_link_config, request_options
+        )
+
+        request_body = PackagesUpdateShareLinkRequest(
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_at": expires_at}.items()
+                    if v is not SENTINEL
+                }
+            )
+        )
+        Validator(PackagesUpdateShareLinkRequest).validate(request_body, "request_body")
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/share-links/{{link_id}}",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_path("link_id", link_id)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("PATCH")
+            .set_body(request_body)
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                PackagesUpdateShareLinkResponse.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(PackagesUpdateShareLinkResponse, response)
+            )
+        )
+
+    @cast_models
+    def revoke_share_link(
+        self, link_id: str, *, request_options: Optional[RequestOptions] = None
+    ) -> PackagesRevokeShareLinkResponse:
+        """revoke_share_link
+
+        :param link_id: link_id
+        :type link_id: str
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: PackagesRevokeShareLinkResponse
+        """
+
+        Validator(str).validate(link_id, "link_id")
+
+        resolved_config = self._get_resolved_config(
+            self._revoke_share_link_config, request_options
+        )
+
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/share-links/{{link_id}}",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_path("link_id", link_id)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("DELETE")
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                PackagesRevokeShareLinkResponse.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(PackagesRevokeShareLinkResponse, response)
+            )
+        )
+
+    @cast_models
+    def redeem_share_link(
+        self,
+        link_id: str,
+        *,
+        password: str = SENTINEL,
+        organization_id: str = SENTINEL,
+        session: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> PackagesRedeemShareLinkResponse:
+        """redeem_share_link
+
+        :param request_body: The request body.
+        :type request_body: PackagesRedeemShareLinkRequest
+        :param link_id: link_id
+        :type link_id: str
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: PackagesRedeemShareLinkResponse
+        """
+
+        Validator(str).validate(link_id, "link_id")
+
+        resolved_config = self._get_resolved_config(
+            self._redeem_share_link_config, request_options
+        )
+
+        request_body = PackagesRedeemShareLinkRequest(
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "password": password,
+                        "organization_id": organization_id,
+                        "session": session,
+                    }.items()
+                    if v is not SENTINEL
+                }
+            )
+        )
+        Validator(PackagesRedeemShareLinkRequest).validate(request_body, "request_body")
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/share-links/{{link_id}}/grants",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_path("link_id", link_id)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("POST")
+            .set_body(request_body)
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                PackagesRedeemShareLinkResponse.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(PackagesRedeemShareLinkResponse, response)
+            )
+        )
+
+    @cast_models
     def get(
         self,
         organization_name: str,
@@ -1144,6 +1989,73 @@ class PackagesClient(BaseService):
                 RegistryPackage.model_validate(response)
                 if should_validate_response(resolved_config)
                 else construct_lenient(RegistryPackage, response)
+            )
+        )
+
+    @cast_models
+    def get_permissions(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        organization_id: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> PackageResourcePermissions:
+        """get_permissions
+
+        :param organization_name: organization_name
+        :type organization_name: str
+        :param name: name
+        :type name: str
+        :param organization_id: organization_id, defaults to None
+        :type organization_id: str, optional
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: PackageResourcePermissions
+        """
+
+        Validator(str).validate(organization_name, "organization_name")
+        Validator(str).validate(name, "name")
+        Validator(str).is_optional().validate(organization_id, "organization_id")
+
+        resolved_config = self._get_resolved_config(
+            self._get_permissions_config, request_options
+        )
+
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/packages/{{organization_name}}/{{name}}/permissions",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_path("organization_name", organization_name)
+            .add_path("name", name)
+            .add_query("organization_id", organization_id)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("GET")
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                PackageResourcePermissions.model_validate(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(PackageResourcePermissions, response)
             )
         )
 
@@ -1385,6 +2297,95 @@ class RawPackagesClient:
         self._client = client
         self._client_wrapper = client._client_wrapper
 
+    def list_grants(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackageGrants]:
+        data = PackagesClient.list_grants(
+            self._client, organization_name, name, request_options=request_options
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    def create_grant(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        organization_id: str,
+        expires_at: Union[Any, None] = SENTINEL,
+        confirm_non_member_organization: bool = SENTINEL,
+        dry_run: bool = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackageGrantResult]:
+        data = PackagesClient.create_grant(
+            self._client,
+            organization_name,
+            name,
+            organization_id=organization_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "expires_at": expires_at,
+                        "confirm_non_member_organization": confirm_non_member_organization,
+                        "dry_run": dry_run,
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    def update_grant(
+        self,
+        organization_name: str,
+        name: str,
+        grant_id: str,
+        *,
+        expires_at: Union[Any, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackageGrantResult]:
+        data = PackagesClient.update_grant(
+            self._client,
+            organization_name,
+            name,
+            grant_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_at": expires_at}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    def delete_grant(
+        self,
+        organization_name: str,
+        name: str,
+        grant_id: str,
+        *,
+        dry_run: PackagesDeleteGrantRequestDryRun = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackageGrantResult]:
+        data = PackagesClient.delete_grant(
+            self._client,
+            organization_name,
+            name,
+            grant_id,
+            **dict[str, Any](
+                {k: v for k, v in {"dry_run": dry_run}.items() if v is not SENTINEL}
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
     def set_visibility(
         self,
         organization_name: str,
@@ -1463,10 +2464,24 @@ class RawPackagesClient:
         name: str,
         ref: str,
         *,
+        include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[PackageVersionDetail]:
         data = PackagesClient.get_version(
-            self._client, organization_name, name, ref, request_options=request_options
+            self._client,
+            organization_name,
+            name,
+            ref,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "include_private_task_count": include_private_task_count
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
 
@@ -1620,6 +2635,109 @@ class RawPackagesClient:
         )
         return HttpResponse(data=data, response_source=lambda: data.last_response)
 
+    def list_share_links(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackagesListShareLinksResponse]:
+        data = PackagesClient.list_share_links(
+            self._client, organization_name, name, request_options=request_options
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    def create_share_link(
+        self,
+        organization_name: str,
+        name_: str,
+        *,
+        name: str,
+        password: str,
+        expires_in_days: Union[int, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackagesCreateShareLinkResponse]:
+        data = PackagesClient.create_share_link(
+            self._client,
+            organization_name,
+            name_,
+            name=name,
+            password=password,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_in_days": expires_in_days}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    def get_share_link(
+        self, link_id: str, *, request_options: Optional[RequestOptions] = None
+    ) -> HttpResponse[PackagesGetShareLinkResponse]:
+        data = PackagesClient.get_share_link(
+            self._client, link_id, request_options=request_options
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    def update_share_link(
+        self,
+        link_id: str,
+        *,
+        expires_at: Union[Any, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackagesUpdateShareLinkResponse]:
+        data = PackagesClient.update_share_link(
+            self._client,
+            link_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_at": expires_at}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    def revoke_share_link(
+        self, link_id: str, *, request_options: Optional[RequestOptions] = None
+    ) -> HttpResponse[PackagesRevokeShareLinkResponse]:
+        data = PackagesClient.revoke_share_link(
+            self._client, link_id, request_options=request_options
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    def redeem_share_link(
+        self,
+        link_id: str,
+        *,
+        password: str = SENTINEL,
+        organization_id: str = SENTINEL,
+        session: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackagesRedeemShareLinkResponse]:
+        data = PackagesClient.redeem_share_link(
+            self._client,
+            link_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "password": password,
+                        "organization_id": organization_id,
+                        "session": session,
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
     def get(
         self,
         organization_name: str,
@@ -1629,6 +2747,29 @@ class RawPackagesClient:
     ) -> HttpResponse[RegistryPackage]:
         data = PackagesClient.get(
             self._client, organization_name, name, request_options=request_options
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    def get_permissions(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        organization_id: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackageResourcePermissions]:
+        data = PackagesClient.get_permissions(
+            self._client,
+            organization_name,
+            name,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"organization_id": organization_id}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
 
@@ -1724,6 +2865,88 @@ class AsyncPackagesClient(PackagesClient):
         """
         return AsyncRawPackagesClient(self)
 
+    def list_grants(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[PackageGrants]:  # type: ignore[override]
+        return to_async(super().list_grants)(
+            organization_name, name, request_options=request_options
+        )
+
+    def create_grant(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        organization_id: str,
+        expires_at: Union[Any, None] = SENTINEL,
+        confirm_non_member_organization: bool = SENTINEL,
+        dry_run: bool = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[PackageGrantResult]:  # type: ignore[override]
+        return to_async(super().create_grant)(
+            organization_name,
+            name,
+            organization_id=organization_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "expires_at": expires_at,
+                        "confirm_non_member_organization": confirm_non_member_organization,
+                        "dry_run": dry_run,
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+
+    def update_grant(
+        self,
+        organization_name: str,
+        name: str,
+        grant_id: str,
+        *,
+        expires_at: Union[Any, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[PackageGrantResult]:  # type: ignore[override]
+        return to_async(super().update_grant)(
+            organization_name,
+            name,
+            grant_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_at": expires_at}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+
+    def delete_grant(
+        self,
+        organization_name: str,
+        name: str,
+        grant_id: str,
+        *,
+        dry_run: PackagesDeleteGrantRequestDryRun = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[PackageGrantResult]:  # type: ignore[override]
+        return to_async(super().delete_grant)(
+            organization_name,
+            name,
+            grant_id,
+            **dict[str, Any](
+                {k: v for k, v in {"dry_run": dry_run}.items() if v is not SENTINEL}
+            ),
+            request_options=request_options,
+        )
+
     def set_visibility(
         self,
         organization_name: str,
@@ -1797,10 +3020,23 @@ class AsyncPackagesClient(PackagesClient):
         name: str,
         ref: str,
         *,
+        include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[PackageVersionDetail]:  # type: ignore[override]
         return to_async(super().get_version)(
-            organization_name, name, ref, request_options=request_options
+            organization_name,
+            name,
+            ref,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "include_private_task_count": include_private_task_count
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
 
     def get_version_manifest(
@@ -1971,6 +3207,100 @@ class AsyncPackagesClient(PackagesClient):
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
 
+    def list_share_links(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[PackagesListShareLinksResponse]:  # type: ignore[override]
+        return to_async(super().list_share_links)(
+            organization_name, name, request_options=request_options
+        )
+
+    def create_share_link(
+        self,
+        organization_name: str,
+        name_: str,
+        *,
+        name: str,
+        password: str,
+        expires_in_days: Union[int, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[PackagesCreateShareLinkResponse]:  # type: ignore[override]
+        return to_async(super().create_share_link)(
+            organization_name,
+            name_,
+            name=name,
+            password=password,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_in_days": expires_in_days}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+
+    def get_share_link(
+        self, link_id: str, *, request_options: Optional[RequestOptions] = None
+    ) -> Awaitable[PackagesGetShareLinkResponse]:  # type: ignore[override]
+        return to_async(super().get_share_link)(
+            link_id, request_options=request_options
+        )
+
+    def update_share_link(
+        self,
+        link_id: str,
+        *,
+        expires_at: Union[Any, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[PackagesUpdateShareLinkResponse]:  # type: ignore[override]
+        return to_async(super().update_share_link)(
+            link_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_at": expires_at}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+
+    def revoke_share_link(
+        self, link_id: str, *, request_options: Optional[RequestOptions] = None
+    ) -> Awaitable[PackagesRevokeShareLinkResponse]:  # type: ignore[override]
+        return to_async(super().revoke_share_link)(
+            link_id, request_options=request_options
+        )
+
+    def redeem_share_link(
+        self,
+        link_id: str,
+        *,
+        password: str = SENTINEL,
+        organization_id: str = SENTINEL,
+        session: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[PackagesRedeemShareLinkResponse]:  # type: ignore[override]
+        return to_async(super().redeem_share_link)(
+            link_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "password": password,
+                        "organization_id": organization_id,
+                        "session": session,
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+
     def get(
         self,
         organization_name: str,
@@ -1980,6 +3310,27 @@ class AsyncPackagesClient(PackagesClient):
     ) -> Awaitable[RegistryPackage]:  # type: ignore[override]
         return to_async(super().get)(
             organization_name, name, request_options=request_options
+        )
+
+    def get_permissions(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        organization_id: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[PackageResourcePermissions]:  # type: ignore[override]
+        return to_async(super().get_permissions)(
+            organization_name,
+            name,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"organization_id": organization_id}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
 
     def list_versions(
@@ -2073,6 +3424,95 @@ class AsyncRawPackagesClient:
         self._client = client
         self._client_wrapper = client._client_wrapper
 
+    async def list_grants(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackageGrants]:
+        data = await AsyncPackagesClient.list_grants(
+            self._client, organization_name, name, request_options=request_options
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    async def create_grant(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        organization_id: str,
+        expires_at: Union[Any, None] = SENTINEL,
+        confirm_non_member_organization: bool = SENTINEL,
+        dry_run: bool = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackageGrantResult]:
+        data = await AsyncPackagesClient.create_grant(
+            self._client,
+            organization_name,
+            name,
+            organization_id=organization_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "expires_at": expires_at,
+                        "confirm_non_member_organization": confirm_non_member_organization,
+                        "dry_run": dry_run,
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    async def update_grant(
+        self,
+        organization_name: str,
+        name: str,
+        grant_id: str,
+        *,
+        expires_at: Union[Any, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackageGrantResult]:
+        data = await AsyncPackagesClient.update_grant(
+            self._client,
+            organization_name,
+            name,
+            grant_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_at": expires_at}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    async def delete_grant(
+        self,
+        organization_name: str,
+        name: str,
+        grant_id: str,
+        *,
+        dry_run: PackagesDeleteGrantRequestDryRun = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackageGrantResult]:
+        data = await AsyncPackagesClient.delete_grant(
+            self._client,
+            organization_name,
+            name,
+            grant_id,
+            **dict[str, Any](
+                {k: v for k, v in {"dry_run": dry_run}.items() if v is not SENTINEL}
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
     async def set_visibility(
         self,
         organization_name: str,
@@ -2151,10 +3591,24 @@ class AsyncRawPackagesClient:
         name: str,
         ref: str,
         *,
+        include_private_task_count: PackagesGetVersionRequestIncludePrivateTaskCount = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[PackageVersionDetail]:
         data = await AsyncPackagesClient.get_version(
-            self._client, organization_name, name, ref, request_options=request_options
+            self._client,
+            organization_name,
+            name,
+            ref,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "include_private_task_count": include_private_task_count
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
 
@@ -2308,6 +3762,109 @@ class AsyncRawPackagesClient:
         )
         return HttpResponse(data=data, response_source=lambda: data.last_response)
 
+    async def list_share_links(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackagesListShareLinksResponse]:
+        data = await AsyncPackagesClient.list_share_links(
+            self._client, organization_name, name, request_options=request_options
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    async def create_share_link(
+        self,
+        organization_name: str,
+        name_: str,
+        *,
+        name: str,
+        password: str,
+        expires_in_days: Union[int, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackagesCreateShareLinkResponse]:
+        data = await AsyncPackagesClient.create_share_link(
+            self._client,
+            organization_name,
+            name_,
+            name=name,
+            password=password,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_in_days": expires_in_days}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    async def get_share_link(
+        self, link_id: str, *, request_options: Optional[RequestOptions] = None
+    ) -> HttpResponse[PackagesGetShareLinkResponse]:
+        data = await AsyncPackagesClient.get_share_link(
+            self._client, link_id, request_options=request_options
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    async def update_share_link(
+        self,
+        link_id: str,
+        *,
+        expires_at: Union[Any, None] = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackagesUpdateShareLinkResponse]:
+        data = await AsyncPackagesClient.update_share_link(
+            self._client,
+            link_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"expires_at": expires_at}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    async def revoke_share_link(
+        self, link_id: str, *, request_options: Optional[RequestOptions] = None
+    ) -> HttpResponse[PackagesRevokeShareLinkResponse]:
+        data = await AsyncPackagesClient.revoke_share_link(
+            self._client, link_id, request_options=request_options
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    async def redeem_share_link(
+        self,
+        link_id: str,
+        *,
+        password: str = SENTINEL,
+        organization_id: str = SENTINEL,
+        session: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackagesRedeemShareLinkResponse]:
+        data = await AsyncPackagesClient.redeem_share_link(
+            self._client,
+            link_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {
+                        "password": password,
+                        "organization_id": organization_id,
+                        "session": session,
+                    }.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
     async def get(
         self,
         organization_name: str,
@@ -2317,6 +3874,29 @@ class AsyncRawPackagesClient:
     ) -> HttpResponse[RegistryPackage]:
         data = await AsyncPackagesClient.get(
             self._client, organization_name, name, request_options=request_options
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
+    async def get_permissions(
+        self,
+        organization_name: str,
+        name: str,
+        *,
+        organization_id: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[PackageResourcePermissions]:
+        data = await AsyncPackagesClient.get_permissions(
+            self._client,
+            organization_name,
+            name,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"organization_id": organization_id}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
 

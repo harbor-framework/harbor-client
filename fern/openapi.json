@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Harbor API",
-    "version": "2026-12-07.websocket-trial-summary-relay-url-leaderboards",
-    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-07.websocket-trial-summary-relay-url-leaderboards` header with every request. This is the latest version."
+    "version": "2026-12-18.link-views",
+    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-18.link-views` header with every request. This is the latest version."
   },
   "paths": {
     "/v1/organizations/{organization_id}": {
@@ -29,9 +29,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -174,9 +174,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -321,9 +321,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -460,9 +460,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -575,6 +575,714 @@
         }
       }
     },
+    "/v1/packages/{organization_name}/{name}/grants": {
+      "get": {
+        "tags": [
+          "packages"
+        ],
+        "operationId": "packages.listGrants",
+        "parameters": [
+          {
+            "name": "organization_name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-18.link-views"
+              ],
+              "default": "2026-12-18.link-views"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackageGrants"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "packages"
+        ],
+        "operationId": "packages.createGrant",
+        "parameters": [
+          {
+            "name": "organization_name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-18.link-views"
+              ],
+              "default": "2026-12-18.link-views"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackageGrantResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "organization_id": {
+                    "type": "string",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                  },
+                  "expires_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "allOf": [
+                          {
+                            "format": "date-time"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "confirm_non_member_organization": {
+                    "type": "boolean"
+                  },
+                  "dry_run": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "organization_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/packages/{organization_name}/{name}/grants/{grant_id}": {
+      "patch": {
+        "tags": [
+          "packages"
+        ],
+        "operationId": "packages.updateGrant",
+        "parameters": [
+          {
+            "name": "organization_name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "grant_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-18.link-views"
+              ],
+              "default": "2026-12-18.link-views"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackageGrantResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expires_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "allOf": [
+                          {
+                            "format": "date-time"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "expires_at"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "delete": {
+        "tags": [
+          "packages"
+        ],
+        "operationId": "packages.deleteGrant",
+        "parameters": [
+          {
+            "name": "organization_name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "grant_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "dry_run",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "required": false
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-18.link-views"
+              ],
+              "default": "2026-12-18.link-views"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackageGrantResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/packages/{organization_name}/{name}/visibility": {
       "patch": {
         "tags": [
@@ -605,9 +1313,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -802,9 +1510,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -986,9 +1694,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -1133,15 +1841,28 @@
             "required": true
           },
           {
+            "name": "include_private_task_count",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "For dataset versions, when false, skips counting private tasks and returns 0."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -1293,9 +2014,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -1466,9 +2187,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -1646,9 +2367,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -1848,9 +2569,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -1997,9 +2718,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -2162,9 +2883,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -2346,9 +3067,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -2477,6 +3198,1198 @@
         }
       }
     },
+    "/v1/packages/{organization_name}/{name}/share-links": {
+      "get": {
+        "tags": [
+          "packages"
+        ],
+        "operationId": "packages.listShareLinks",
+        "parameters": [
+          {
+            "name": "organization_name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-18.link-views"
+              ],
+              "default": "2026-12-18.link-views"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "links": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "expires_at": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "view_count": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "last_viewed_at": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "expires_at",
+                          "created_at",
+                          "view_count",
+                          "last_viewed_at"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "links"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "packages"
+        ],
+        "operationId": "packages.createShareLink",
+        "parameters": [
+          {
+            "name": "organization_name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-18.link-views"
+              ],
+              "default": "2026-12-18.link-views"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "view_count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "last_viewed_at": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "expires_at",
+                    "created_at",
+                    "view_count",
+                    "last_viewed_at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 6,
+                    "maxLength": 128
+                  },
+                  "expires_in_days": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 365
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "password"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/v1/share-links/{link_id}": {
+      "patch": {
+        "tags": [
+          "packages"
+        ],
+        "operationId": "packages.updateShareLink",
+        "parameters": [
+          {
+            "name": "link_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-18.link-views"
+              ],
+              "default": "2026-12-18.link-views"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "view_count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "last_viewed_at": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "expires_at",
+                    "created_at",
+                    "view_count",
+                    "last_viewed_at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expires_at": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "allOf": [
+                          {
+                            "format": "date-time"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "expires_at"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "delete": {
+        "tags": [
+          "packages"
+        ],
+        "operationId": "packages.revokeShareLink",
+        "parameters": [
+          {
+            "name": "link_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-18.link-views"
+              ],
+              "default": "2026-12-18.link-views"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "view_count": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "last_viewed_at": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "expires_at",
+                    "created_at",
+                    "view_count",
+                    "last_viewed_at"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "packages"
+        ],
+        "operationId": "packages.getShareLink",
+        "parameters": [
+          {
+            "name": "link_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-18.link-views"
+              ],
+              "default": "2026-12-18.link-views"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "organization": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "organization",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/share-links/{link_id}/grants": {
+      "post": {
+        "tags": [
+          "packages"
+        ],
+        "operationId": "packages.redeemShareLink",
+        "parameters": [
+          {
+            "name": "link_id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-18.link-views"
+              ],
+              "default": "2026-12-18.link-views"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "organization": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "session": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "organization",
+                    "name",
+                    "session"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "password": {
+                        "type": "string",
+                        "minLength": 6,
+                        "maxLength": 128
+                      },
+                      "organization_id": {
+                        "type": "string",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                      }
+                    },
+                    "required": [
+                      "password"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "session": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "session"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/v1/packages/{organization_name}/{name}": {
       "get": {
         "tags": [
@@ -2507,9 +4420,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -2521,11 +4434,166 @@
         ],
         "responses": {
           "200": {
-            "description": "RegistryPackage",
+            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RegistryPackage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/packages/{organization_name}/{name}/permissions": {
+      "get": {
+        "tags": [
+          "packages"
+        ],
+        "operationId": "packages.getPermissions",
+        "parameters": [
+          {
+            "name": "organization_name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": false
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-18.link-views"
+              ],
+              "default": "2026-12-18.link-views"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          },
+          {}
+        ],
+        "responses": {
+          "200": {
+            "description": "PackageResourcePermissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackageResourcePermissions"
                 }
               }
             }
@@ -2684,9 +4752,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -2856,9 +4924,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -3022,9 +5090,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -3171,9 +5239,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -3308,9 +5376,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -3466,9 +5534,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -3604,9 +5672,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -3743,9 +5811,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -4230,9 +6298,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -4373,9 +6441,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -4879,9 +6947,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -5317,9 +7385,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -5740,9 +7808,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -6144,9 +8212,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -6549,9 +8617,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -6698,9 +8766,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -6874,9 +8942,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -7033,9 +9101,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -7209,9 +9277,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -7368,9 +9436,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -7537,9 +9605,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -7706,9 +9774,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -7875,9 +9943,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -8025,9 +10093,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -8233,9 +10301,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -8387,9 +10455,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -8664,9 +10732,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -8818,9 +10886,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -8997,9 +11065,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -9143,9 +11211,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -9282,9 +11350,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -9454,9 +11522,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -9632,9 +11700,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -9833,9 +11901,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -9998,9 +12066,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -10187,9 +12255,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -10338,9 +12406,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -10496,9 +12564,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -10641,9 +12709,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -10770,9 +12838,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -10947,9 +13015,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -11125,9 +13193,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -11292,9 +13360,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -11446,9 +13514,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -11575,9 +13643,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -11713,9 +13781,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -11864,9 +13932,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -12001,9 +14069,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -12176,9 +14244,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -12333,9 +14401,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -12481,9 +14549,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -12647,9 +14715,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -12805,9 +14873,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -12987,9 +15055,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -13179,9 +15247,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -13381,9 +15449,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -13539,9 +15607,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -13697,9 +15765,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -14031,9 +16099,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -14342,9 +16410,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -14607,9 +16675,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -14752,9 +16820,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -15019,9 +17087,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -15931,9 +17999,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -16738,9 +18806,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -16884,9 +18952,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -17023,9 +19091,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -17160,9 +19228,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -17493,9 +19561,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -17632,9 +19700,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -17825,9 +19893,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -18006,9 +20074,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -18149,9 +20217,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -18418,9 +20486,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -18572,9 +20640,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -18702,9 +20770,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -18851,9 +20919,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -19009,9 +21077,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -19147,9 +21215,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -19351,9 +21419,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -19503,9 +21571,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -19727,9 +21795,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -19955,9 +22023,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -20233,9 +22301,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -20411,9 +22479,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -20588,9 +22656,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -20717,9 +22785,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -20875,9 +22943,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+                "2026-12-18.link-views"
               ],
-              "default": "2026-12-07.websocket-trial-summary-relay-url-leaderboards"
+              "default": "2026-12-18.link-views"
             }
           }
         ],
@@ -31868,6 +33936,34 @@
         ],
         "additionalProperties": false
       },
+      "PackageResourcePermissions": {
+        "type": "object",
+        "properties": {
+          "can_read": {
+            "type": "boolean"
+          },
+          "can_run": {
+            "type": "boolean"
+          },
+          "can_manage_access": {
+            "type": "boolean"
+          },
+          "can_manage_versions": {
+            "type": "boolean"
+          },
+          "can_manage_leaderboards": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "can_read",
+          "can_run",
+          "can_manage_access",
+          "can_manage_versions",
+          "can_manage_leaderboards"
+        ],
+        "additionalProperties": false
+      },
       "RegistryPackage": {
         "type": "object",
         "properties": {
@@ -31898,6 +33994,9 @@
               "public",
               "private"
             ]
+          },
+          "owner_organization": {
+            "$ref": "#/components/schemas/PackageAccessOrganizationSummary"
           }
         },
         "required": [
@@ -31906,7 +34005,44 @@
           "organization_name",
           "name",
           "type",
-          "visibility"
+          "visibility",
+          "owner_organization"
+        ],
+        "additionalProperties": false
+      },
+      "PackageAccessOrganizationSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "team"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "display_name",
+          "kind"
         ],
         "additionalProperties": false
       },
@@ -33073,6 +35209,20 @@
           "is_member": {
             "type": "boolean"
           },
+          "can_manage_access": {
+            "type": "boolean"
+          },
+          "default_leaderboard_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "private_task_count": {
             "type": "integer",
             "minimum": -9007199254740991,
@@ -33109,6 +35259,8 @@
           "task_count",
           "revisions",
           "is_member",
+          "can_manage_access",
+          "default_leaderboard_id",
           "private_task_count",
           "readme"
         ],
@@ -33585,42 +35737,6 @@
         ],
         "additionalProperties": false
       },
-      "PackageAccessOrganizationSummary": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
-          },
-          "name": {
-            "type": "string"
-          },
-          "display_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "kind": {
-            "type": "string",
-            "enum": [
-              "personal",
-              "team"
-            ]
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "display_name",
-          "kind"
-        ],
-        "additionalProperties": false
-      },
       "UpdatePackageAccessResponse": {
         "type": "object",
         "properties": {
@@ -33785,6 +35901,243 @@
           "remaining_public_sources",
           "affected_third_party_dataset_count",
           "cascaded_packages"
+        ],
+        "additionalProperties": false
+      },
+      "PackageGrantResult": {
+        "type": "object",
+        "properties": {
+          "package_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "package_type": {
+            "type": "string",
+            "enum": [
+              "task",
+              "dataset"
+            ]
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ]
+          },
+          "owner_organization": {
+            "$ref": "#/components/schemas/PackageAccessOrganizationSummary"
+          },
+          "can_manage_access": {
+            "type": "boolean"
+          },
+          "organization_grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivePackageOrganizationGrant"
+            }
+          },
+          "direct_public": {
+            "type": "boolean"
+          },
+          "public_grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackagePublicGrant"
+            }
+          },
+          "dry_run": {
+            "type": "boolean"
+          },
+          "confirmation_required": {
+            "type": "boolean"
+          },
+          "newly_shared_task_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "newly_unshared_task_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "potentially_unavailable_third_party_task_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "package_id",
+          "package_type",
+          "visibility",
+          "owner_organization",
+          "can_manage_access",
+          "organization_grants",
+          "dry_run",
+          "confirmation_required",
+          "newly_shared_task_count",
+          "newly_unshared_task_count",
+          "potentially_unavailable_third_party_task_count"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "dependentRequired": {
+              "direct_public": [
+                "public_grants"
+              ],
+              "public_grants": [
+                "direct_public"
+              ]
+            },
+            "if": {
+              "properties": {
+                "can_manage_access": {
+                  "const": true
+                }
+              },
+              "required": [
+                "can_manage_access"
+              ]
+            },
+            "then": {
+              "required": [
+                "direct_public",
+                "public_grants"
+              ]
+            }
+          }
+        ]
+      },
+      "ActivePackageOrganizationGrant": {
+        "type": "object",
+        "properties": {
+          "source_package_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "source_package_name": {
+            "type": "string"
+          },
+          "source_package_type": {
+            "type": "string",
+            "enum": [
+              "task",
+              "dataset"
+            ]
+          },
+          "is_direct": {
+            "type": "boolean"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_by_user": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PackageAccessGrantCreator"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "recipient_organization": {
+            "$ref": "#/components/schemas/PackageAccessOrganizationSummary"
+          },
+          "grant_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "share_link": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PackageGrantShareLink"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "source_package_id",
+          "source_package_name",
+          "source_package_type",
+          "is_direct",
+          "created_by",
+          "created_by_user",
+          "created_at",
+          "recipient_organization",
+          "grant_id",
+          "expires_at",
+          "share_link"
+        ],
+        "additionalProperties": false
+      },
+      "PackageGrantShareLink": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "PackageGrants": {
+        "type": "object",
+        "properties": {
+          "organization_grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivePackageOrganizationGrant"
+            }
+          },
+          "direct_public": {
+            "type": "boolean"
+          },
+          "public_grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PackagePublicGrant"
+            }
+          }
+        },
+        "required": [
+          "organization_grants"
         ],
         "additionalProperties": false
       },
