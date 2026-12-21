@@ -39,6 +39,6 @@ class PackageOrganizationGrant(BaseModel):
     source_package_type: PackageOrganizationGrantSourcePackageType
     is_direct: bool
     created_by: Optional[str]
-    created_by_user: Optional[PackageAccessGrantCreator]
+    created_by_user: PackageAccessGrantCreator
     created_at: str
     recipient_organization: PackageAccessOrganizationSummary
