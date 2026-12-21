@@ -16,3 +16,15 @@ paths:
         - name: status
           in: query
           x-fern-parameter-name: status_filter
+  # Replay drops any patch whose file snapshot matches its credential pattern
+  # `password=<6+ chars>`, and Fern renders this argument as `password=password`
+  # in packages/client.py, which held three of the SDK's customizations.
+  /v1/packages/{organization_name}/{name}/share-links:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                password:
+                  x-fern-property-name: link_password
