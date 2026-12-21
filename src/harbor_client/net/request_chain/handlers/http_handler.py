@@ -129,10 +129,7 @@ class HttpHandler(BaseHandler):
             response = Response(result)
 
             if response.status >= 400:
-                error = self._error_for_response(request, response)
-                # The retry handler reads Retry-After from `error.response`.
-                error.response = response
-                return None, error
+                return None, self._error_for_response(request, response)
 
             return response, None
         # FSDK-1585: a timeout is its own type, carrying no status. It used to be reported as

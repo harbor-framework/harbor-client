@@ -41,6 +41,45 @@
 
 ## PackagesClient
 
+### `client.packages.list_grants`
+
+`GET /v1/packages/{organization_name}/{name}/grants`
+
+**Parameters:**
+
+- `organization_name` (required)
+- `name` (required)
+
+### `client.packages.create_grant`
+
+`POST /v1/packages/{organization_name}/{name}/grants`
+
+**Parameters:**
+
+- `organization_name` (required)
+- `name` (required)
+
+### `client.packages.update_grant`
+
+`PATCH /v1/packages/{organization_name}/{name}/grants/{grant_id}`
+
+**Parameters:**
+
+- `organization_name` (required)
+- `name` (required)
+- `grant_id` (required)
+
+### `client.packages.delete_grant`
+
+`DELETE /v1/packages/{organization_name}/{name}/grants/{grant_id}`
+
+**Parameters:**
+
+- `organization_name` (required)
+- `name` (required)
+- `grant_id` (required)
+- `dry_run`
+
 ### `client.packages.set_visibility`
 
 `PATCH /v1/packages/{organization_name}/{name}/visibility`
@@ -78,6 +117,20 @@
 - `organization_name` (required)
 - `name` (required)
 - `ref` (required)
+- `include_private_task_count`
+
+### `client.packages.unpublish_version`
+
+`DELETE /v1/packages/{organization_name}/{name}/versions/{ref}`
+
+Deletes a version of a package the caller's organization owns, so its version can be published again. Only within 72 hours of publishing, and never the package's only version, a task version a dataset includes or a queued or running hosted trial uses, or a dataset version a leaderboard uses (409). A version tagged `latest` hands the tag to the newest remaining unyanked version.
+
+**Parameters:**
+
+- `organization_name` (required)
+- `name` (required)
+- `ref` (required)
+- `version_id`
 
 ### `client.packages.get_version_manifest`
 
@@ -147,6 +200,56 @@
 - `organization_id`
 - `include_yanked`
 
+### `client.packages.list_share_links`
+
+`GET /v1/packages/{organization_name}/{name}/share-links`
+
+**Parameters:**
+
+- `organization_name` (required)
+- `name` (required)
+
+### `client.packages.create_share_link`
+
+`POST /v1/packages/{organization_name}/{name}/share-links`
+
+**Parameters:**
+
+- `organization_name` (required)
+- `name_` (required)
+
+### `client.packages.get_share_link`
+
+`GET /v1/share-links/{link_id}`
+
+**Parameters:**
+
+- `link_id` (required)
+
+### `client.packages.update_share_link`
+
+`PATCH /v1/share-links/{link_id}`
+
+**Parameters:**
+
+- `link_id` (required)
+
+### `client.packages.revoke_share_link`
+
+`DELETE /v1/share-links/{link_id}`
+
+**Parameters:**
+
+- `link_id` (required)
+
+### `client.packages.redeem_share_link`
+
+`POST /v1/share-links/{link_id}/grants`
+
+**Parameters:**
+
+- `link_id` (required)
+
 ### `client.packages.get`
 
 `GET /v1/packages/{organization_name}/{name}`
@@ -155,6 +258,16 @@
 
 - `organization_name` (required)
 - `name` (required)
+
+### `client.packages.get_permissions`
+
+`GET /v1/packages/{organization_name}/{name}/permissions`
+
+**Parameters:**
+
+- `organization_name` (required)
+- `name` (required)
+- `organization_id`
 
 ### `client.packages.list_versions`
 
