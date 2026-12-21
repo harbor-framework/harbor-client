@@ -226,14 +226,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 6.17.0
-current_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+  - commit_sha: 85b1d080201cf47d3762e6925b4b17130918f678
+    tree_hash: 832f69a8cb8f5471a502bb1ab5717025e13314fe
+    timestamp: 2026-12-21T19:56:30.031Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 6.17.0
+current_generation: 85b1d080201cf47d3762e6925b4b17130918f678
 patches:
   - id: patch-dfc12c0a
     content_hash: sha256:fa0e7f10c4006eecb0c6ed729eb6a89d82c1df5b9d147777182766880c73741d
     original_commit: dfc12c0a7350b8f9b13312b9009ba99c34d071a0
     original_message: Preserve SDK contract fixes and standalone package checks
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - pyproject.toml
       - src/harbor_client/api_keys/client.py
@@ -16504,7 +16510,7 @@ patches:
     original_commit: 54e30fcc2e70a5a25ca8ce220dff7fec9d3ac537
     original_message: Align typed execution controls and rollout cursor behavior
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/types/jobs_submit_response.py
@@ -18658,7 +18664,7 @@ patches:
     original_commit: 7c950c27c3f8157028cedf5326ca844a31a54e66
     original_message: Preserve nullable reward-map entries in execution responses
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/types/trial_detail.py
       - src/harbor_client/types/trial_summary.py
@@ -18908,7 +18914,7 @@ patches:
     original_commit: 081259ba6a8b25cae8c12b2fec964f9eaacab618
     original_message: Preserve nullable RewardValue exports and package typing marker
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/types/reward_value.py
     patch_content: |
@@ -18932,7 +18938,7 @@ patches:
     original_commit: bcfdf29264deb0ec4b0f35fdda0a397f93913e94
     original_message: Keep native service ordering and limit Replay edits to pager fixes
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/jobs/client.py
       - src/harbor_client/rollouts/client.py
@@ -26892,7 +26898,7 @@ patches:
     original_commit: d332059a9eac2c02fb2fc3b50005cdea1c8b04ad
     original_message: Use one checked public client over Fern generated bases
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/base_client.py
     patch_content: |
@@ -28081,7 +28087,7 @@ patches:
     original_commit: aff4821ec02f05f786650e9cb1c1594b8cb29cb0
     original_message: Preserve public exports and verify both client entry paths
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/__init__.py
       - src/harbor_client/environment.py
@@ -28231,7 +28237,7 @@ patches:
     original_commit: 0aef99d6d3a1dfae76a69853bea5de3c5c30b72b
     original_message: Keep response headers out of ApiError strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/net/transport/api_error.py
     patch_content: |
@@ -28376,7 +28382,7 @@ patches:
     original_commit: 554b6f7e83a0b97433dd5adf9e834ba71bd37e4a
     original_message: Keep credentials out of Request and Response strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/net/transport/request.py
       - src/harbor_client/net/transport/response.py
@@ -29064,7 +29070,7 @@ patches:
     original_commit: a8e5d1c2ba71ee2b477ffd7ff0568a31840cb2ac
     original_message: Show problem detail in typed API error strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/types/utils/base_error.py
     patch_content: |
@@ -29226,7 +29232,7 @@ patches:
     original_commit: e990fe29ca45dcbbbb59479ddefefb19b175fe4a
     original_message: Keep paging past empty batches on the new memberships and tags pagers
     original_author: Amp <amp@ampcode.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -33849,7 +33855,7 @@ patches:
     original_commit: 6455e14b954f8d3650a761ecb1534d8f42e55c44
     original_message: Restore the memberships and tags pager fixes Replay dropped
     original_author: Amp <amp@ampcode.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -38472,7 +38478,7 @@ patches:
     original_commit: eb035e11c4b376748ccd2a10e5f2d3efb2506ec8
     original_message: Fix the new registry-credentials pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/secrets/client.py
     patch_content: |
@@ -39946,7 +39952,7 @@ patches:
     original_commit: 1347619e6ff1701dddd7b8bb6766cc1044fa5a06
     original_message: Fix the new job-outcomes pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/jobs/client.py
     patch_content: |
@@ -43440,7 +43446,7 @@ patches:
     original_commit: 72527e2029d744bee83dbd312e69ea1bc28e3ee0
     original_message: Fix the new collection pagers and nullable delete like the other operations
     original_author: Amp <amp@ampcode.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/collections/client.py
     patch_content: |
@@ -46255,7 +46261,7 @@ patches:
     original_commit: f3bdccc00ced6554fb091e7e36d6a13e58a0ca03
     original_message: Honor Retry-After for API reads and upload retries
     original_author: Sam Vance <sam@harborframework.com>
-    base_generation: fbfc30ad760bb1ea8875148ff81652f06827ebbd
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
     files:
       - src/harbor_client/net/request_chain/handlers/http_handler.py
       - src/harbor_client/storage/client.py
@@ -47202,6 +47208,73 @@ patches:
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
     user_owned: true
+  - id: patch-f1bde96e
+    content_hash: sha256:11bdd757a603b91a1af7b2d2fe2a7c2d4d780b919538df20f922a5ca7af95c97
+    original_commit: f1bde96ec05a2ab20840423fe96f7e4aa4e78454
+    original_message: Accept a null creator on organization grants like public grants
+    original_author: Sam Vance <sam@harborframework.com>
+    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    files:
+      - src/harbor_client/types/package_organization_grant.py
+    patch_content: |
+      diff --git a/src/harbor_client/types/package_organization_grant.py b/src/harbor_client/types/package_organization_grant.py
+      index 99fabb8..5ed2021 100644
+      --- a/src/harbor_client/types/package_organization_grant.py
+      +++ b/src/harbor_client/types/package_organization_grant.py
+      @@ -39,6 +39,6 @@ class PackageOrganizationGrant(BaseModel):
+           source_package_type: PackageOrganizationGrantSourcePackageType
+           is_direct: bool
+           created_by: Optional[str]
+      -    created_by_user: PackageAccessGrantCreator
+      +    created_by_user: Optional[PackageAccessGrantCreator]
+           created_at: str
+           recipient_organization: PackageAccessOrganizationSummary
+    theirs_snapshot:
+      src/harbor_client/types/package_organization_grant.py: |
+        from __future__ import annotations
+        import typing
+        from pydantic import Field
+        from typing import Optional
+        from typing import Any
+        from typing import Union
+        from .utils.base_model import BaseModel
+        from .package_access_grant_creator import PackageAccessGrantCreator
+        from .package_access_organization_summary import PackageAccessOrganizationSummary
+
+        PackageOrganizationGrantSourcePackageType = typing.Union[
+            typing.Literal["task", "dataset"], typing.Any
+        ]
+
+
+        class PackageOrganizationGrant(BaseModel):
+            """PackageOrganizationGrant
+
+            :param source_package_id: source_package_id
+            :type source_package_id: str
+            :param source_package_name: source_package_name
+            :type source_package_name: str
+            :param source_package_type: source_package_type
+            :type source_package_type: PackageOrganizationGrantSourcePackageType
+            :param is_direct: is_direct
+            :type is_direct: bool
+            :param created_by: created_by
+            :type created_by: str
+            :param created_by_user: created_by_user
+            :type created_by_user: PackageAccessGrantCreator
+            :param created_at: created_at
+            :type created_at: str
+            :param recipient_organization: recipient_organization
+            :type recipient_organization: PackageAccessOrganizationSummary
+            """
+
+            source_package_id: str
+            source_package_name: str
+            source_package_type: PackageOrganizationGrantSourcePackageType
+            is_direct: bool
+            created_by: Optional[str]
+            created_by_user: Optional[PackageAccessGrantCreator]
+            created_at: str
+            recipient_organization: PackageAccessOrganizationSummary
 dismissals:
   - patch_id: patch-1ca0ca5e
     original_commit: 1ca0ca5efc2d21a821fc189acd0fad4c40c5d374
