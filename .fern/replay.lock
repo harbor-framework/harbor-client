@@ -232,14 +232,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 6.17.0
-current_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+  - commit_sha: 1d106c8c16cf8191f52471453065574dd75e8ed4
+    tree_hash: 1539875fa0da9c815d53026d4b3c156d5ab1b48d
+    timestamp: 2026-12-22T08:25:31.456Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 6.17.0
+current_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
 patches:
   - id: patch-dfc12c0a
-    content_hash: sha256:fa0e7f10c4006eecb0c6ed729eb6a89d82c1df5b9d147777182766880c73741d
+    content_hash: sha256:8b5aace0b5c6b64edb450ba4d5dcda20d25a5c2a8955bf07656133e86df4b722
     original_commit: dfc12c0a7350b8f9b13312b9009ba99c34d071a0
     original_message: Preserve SDK contract fixes and standalone package checks
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - pyproject.toml
       - src/harbor_client/api_keys/client.py
@@ -260,7 +266,7 @@ patches:
       - src/harbor_client/types/utils/cast_models.py
     patch_content: |
       diff --git a/pyproject.toml b/pyproject.toml
-      index 62c69fa..18d2372 100644
+      index 3e19ab2..64b8ff3 100644
       --- a/pyproject.toml
       +++ b/pyproject.toml
       @@ -1,3 +1,9 @@
@@ -275,7 +281,7 @@ patches:
        build-backend = "setuptools.build_meta"
       @@ -6,8 +12,8 @@ build-backend = "setuptools.build_meta"
        name = "harbor-framework-client"
-       version = "0.12.0"
+       version = "0.13.0"
        description = """Typed synchronous and asynchronous clients for the Harbor API."""
       -readme = "PyPI_README.md"
       -requires-python = ">=3.9"
@@ -538,7 +544,7 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/net/transport/serializer.py b/src/harbor_client/net/transport/serializer.py
-      index 97e9571..9c0e0cf 100644
+      index c9bddcf..d8b1bc6 100644
       --- a/src/harbor_client/net/transport/serializer.py
       +++ b/src/harbor_client/net/transport/serializer.py
       @@ -481,7 +481,7 @@ class Serializer:
@@ -729,10 +735,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/trials/client.py b/src/harbor_client/trials/client.py
-      index c099a83..03940d9 100644
+      index e1b65dd..24807a5 100644
       --- a/src/harbor_client/trials/client.py
       +++ b/src/harbor_client/trials/client.py
-      @@ -358,6 +358,7 @@ class TrialsClient(BaseService):
+      @@ -376,6 +376,7 @@ class TrialsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -740,7 +746,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -458,9 +459,6 @@ class TrialsClient(BaseService):
+      @@ -488,9 +489,6 @@ class TrialsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -750,7 +756,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1821,7 +1819,11 @@ class AsyncTrialsClient(TrialsClient):
+      @@ -1899,7 +1897,11 @@ class AsyncTrialsClient(TrialsClient):
                )
        
                async def _paginate():
@@ -904,7 +910,7 @@ patches:
 
         [project]
         name = "harbor-framework-client"
-        version = "0.12.0"
+        version = "0.13.0"
         description = """Typed synchronous and asynchronous clients for the Harbor API."""
         readme = "README.md"
         requires-python = ">=3.12"
@@ -6695,14 +6701,14 @@ patches:
                 self.errors: dict[int, ApiError] = {}
                 self.config: Optional["SdkConfig"] = config
 
-                self.headers["User-Agent"] = "harbor-framework-client/0.12.0"
+                self.headers["User-Agent"] = "harbor-framework-client/0.13.0"
                 self.headers["X-Fern-Language"] = "Python"
                 self.headers["X-Fern-Runtime"] = f"python/{platform.python_version()}"
                 self.headers["X-Fern-Platform"] = (
                     f"{platform.system().lower()}/{platform.release()}"
                 )
                 self.headers["X-Fern-SDK-Name"] = "harbor-framework-client"
-                self.headers["X-Fern-SDK-Version"] = "0.12.0"
+                self.headers["X-Fern-SDK-Version"] = "0.13.0"
 
                 # Apply default headers, FIRST contributor of a header name winning (FSDK-1671).
                 #
@@ -12721,6 +12727,7 @@ patches:
             TrialsGetFiltersRequestField,
             TrialsGetFiltersRequestOutcome,
             TrialsGetFiltersRequestRetried,
+            TrialsGetFiltersRequestScope,
             TrialsGetFiltersRequestTerminal,
             TrialsGetOptionsRequestAttempts,
             TrialsGetOptionsRequestFailedOnly,
@@ -12730,8 +12737,10 @@ patches:
             TrialsListBadRequestResponse,
             TrialsListRequestAttempts,
             TrialsListRequestFailedOnly,
+            TrialsListRequestIncludeTotal,
             TrialsListRequestOutcome,
             TrialsListRequestRetried,
+            TrialsListRequestScope,
             TrialsListRequestSort,
             TrialsListRequestTerminal,
             TrialsPauseResponse,
@@ -12973,10 +12982,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> SyncPager[TrialSummary]:
                 """list
@@ -13025,6 +13039,8 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: TrialsListRequestScope, optional
                 :param page_size: page_size, defaults to None
                 :type page_size: str, optional
                 :param cursor: cursor, defaults to None
@@ -13033,6 +13049,14 @@ patches:
                 :type sort: TrialsListRequestSort, optional
                 :param reward_key: reward_key, defaults to None
                 :type reward_key: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param organization_id: organization_id, defaults to None
+                :type organization_id: str, optional
+                :param include_total: include_total, defaults to None
+                :type include_total: TrialsListRequestIncludeTotal, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -13075,10 +13099,17 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(TrialsListRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(page_size, "page_size")
                 Validator(str).is_optional().validate(cursor, "cursor")
                 Validator(TrialsListRequestSort).is_optional().validate(sort, "sort")
                 Validator(str).is_optional().validate(reward_key, "reward_key")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(str).is_optional().validate(organization_id, "organization_id")
+                Validator(TrialsListRequestIncludeTotal).is_optional().validate(
+                    include_total, "include_total"
+                )
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
@@ -13117,10 +13148,15 @@ patches:
                             .add_query("job_id", job_id)
                             .add_query("job_ids", job_ids)
                             .add_query("collection_ids", collection_ids)
+                            .add_query("scope", scope)
                             .add_query("page_size", page_size)
                             .add_query("cursor", cursor)
                             .add_query("sort", sort)
                             .add_query("reward_key", reward_key)
+                            .add_query("domain", domain)
+                            .add_query("interface", interface)
+                            .add_query("organization_id", organization_id)
+                            .add_query("include_total", include_total)
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
@@ -13284,7 +13320,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> TrialFilterValuesResponse:
                 """get_filters
@@ -13335,8 +13375,16 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: TrialsGetFiltersRequestScope, optional
                 :param limit: limit, defaults to None
                 :type limit: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param organization_id: organization_id, defaults to None
+                :type organization_id: str, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -13383,7 +13431,11 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(TrialsGetFiltersRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(limit, "limit")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(str).is_optional().validate(organization_id, "organization_id")
 
                 resolved_config = self._get_resolved_config(
                     self._get_filters_config, request_options
@@ -13420,8 +13472,12 @@ patches:
                     .add_query("job_id", job_id)
                     .add_query("job_ids", job_ids)
                     .add_query("collection_ids", collection_ids)
+                    .add_query("scope", scope)
                     .add_query("field", field)
                     .add_query("limit", limit)
+                    .add_query("domain", domain)
+                    .add_query("interface", interface)
+                    .add_query("organization_id", organization_id)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -14065,10 +14121,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[SyncPager[TrialSummary]]:
                 data = TrialsClient.list(
@@ -14099,10 +14160,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14198,7 +14264,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = TrialsClient.get_filters(
@@ -14230,7 +14300,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14455,10 +14529,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
@@ -14488,10 +14567,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14594,7 +14678,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> Awaitable[TrialFilterValuesResponse]:  # type: ignore[override]
                 return to_async(super().get_filters)(
@@ -14625,7 +14713,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14825,10 +14917,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[AsyncPager[TrialSummary]]:
                 data = AsyncTrialsClient.list(
@@ -14859,10 +14956,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14958,7 +15060,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = await AsyncTrialsClient.get_filters(
@@ -14990,7 +15096,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -16506,11 +16616,11 @@ patches:
             return cast(F, wrapper)
     user_owned: true
   - id: patch-54e30fcc
-    content_hash: sha256:a7c1f0a152995c2601518fa17c98884f94f47aa50fb3812e60f1b5831323d6e7
+    content_hash: sha256:6d2d774beb9737767d406f9bca9860263fbe895c4f847a30bf23f1faf32478bd
     original_commit: 54e30fcc2e70a5a25ca8ce220dff7fec9d3ac537
     original_message: Align typed execution controls and rollout cursor behavior
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/types/jobs_submit_response.py
@@ -16518,10 +16628,10 @@ patches:
       - src/harbor_client/types/trial_detail.py
     patch_content: |
       diff --git a/src/harbor_client/rollouts/client.py b/src/harbor_client/rollouts/client.py
-      index c555f8b..057870d 100644
+      index d780b56..e061bde 100644
       --- a/src/harbor_client/rollouts/client.py
       +++ b/src/harbor_client/rollouts/client.py
-      @@ -313,6 +313,7 @@ class RolloutsClient(BaseService):
+      @@ -328,6 +328,7 @@ class RolloutsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -16529,7 +16639,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -413,9 +414,6 @@ class RolloutsClient(BaseService):
+      @@ -438,9 +439,6 @@ class RolloutsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -16539,7 +16649,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1431,7 +1429,11 @@ class AsyncRolloutsClient(RolloutsClient):
+      @@ -1493,7 +1491,11 @@ class AsyncRolloutsClient(RolloutsClient):
                )
        
                async def _paginate():
@@ -16624,6 +16734,7 @@ patches:
             RolloutsGetFiltersRequestField,
             RolloutsGetFiltersRequestOutcome,
             RolloutsGetFiltersRequestRetried,
+            RolloutsGetFiltersRequestScope,
             RolloutsGetFiltersRequestTerminal,
             RolloutsGetOptionsRequestAttempts,
             RolloutsGetOptionsRequestFailedOnly,
@@ -16633,8 +16744,10 @@ patches:
             RolloutsListBadRequestResponse,
             RolloutsListRequestAttempts,
             RolloutsListRequestFailedOnly,
+            RolloutsListRequestIncludeTotal,
             RolloutsListRequestOutcome,
             RolloutsListRequestRetried,
+            RolloutsListRequestScope,
             RolloutsListRequestSort,
             RolloutsListRequestTerminal,
             RunState,
@@ -16847,10 +16960,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> SyncPager[TrialSummary]:
                 """list
@@ -16899,6 +17016,8 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: RolloutsListRequestScope, optional
                 :param page_size: page_size, defaults to None
                 :type page_size: str, optional
                 :param cursor: cursor, defaults to None
@@ -16907,6 +17026,12 @@ patches:
                 :type sort: RolloutsListRequestSort, optional
                 :param reward_key: reward_key, defaults to None
                 :type reward_key: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param include_total: include_total, defaults to None
+                :type include_total: RolloutsListRequestIncludeTotal, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -16949,10 +17074,16 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(RolloutsListRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(page_size, "page_size")
                 Validator(str).is_optional().validate(cursor, "cursor")
                 Validator(RolloutsListRequestSort).is_optional().validate(sort, "sort")
                 Validator(str).is_optional().validate(reward_key, "reward_key")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(RolloutsListRequestIncludeTotal).is_optional().validate(
+                    include_total, "include_total"
+                )
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
@@ -16991,10 +17122,14 @@ patches:
                             .add_query("job_id", job_id)
                             .add_query("job_ids", job_ids)
                             .add_query("collection_ids", collection_ids)
+                            .add_query("scope", scope)
                             .add_query("page_size", page_size)
                             .add_query("cursor", cursor)
                             .add_query("sort", sort)
                             .add_query("reward_key", reward_key)
+                            .add_query("domain", domain)
+                            .add_query("interface", interface)
+                            .add_query("include_total", include_total)
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
@@ -17051,7 +17186,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> TrialFilterValuesResponse:
                 """get_filters
@@ -17102,8 +17240,14 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: RolloutsGetFiltersRequestScope, optional
                 :param limit: limit, defaults to None
                 :type limit: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -17150,7 +17294,10 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(RolloutsGetFiltersRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(limit, "limit")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
 
                 resolved_config = self._get_resolved_config(
                     self._get_filters_config, request_options
@@ -17187,8 +17334,11 @@ patches:
                     .add_query("job_id", job_id)
                     .add_query("job_ids", job_ids)
                     .add_query("collection_ids", collection_ids)
+                    .add_query("scope", scope)
                     .add_query("field", field)
                     .add_query("limit", limit)
+                    .add_query("domain", domain)
+                    .add_query("interface", interface)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -17697,10 +17847,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[SyncPager[TrialSummary]]:
                 data = RolloutsClient.list(
@@ -17731,10 +17885,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -17769,7 +17927,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = RolloutsClient.get_filters(
@@ -17801,7 +17962,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -17984,10 +18148,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
@@ -18017,10 +18185,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -18064,7 +18236,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> Awaitable[TrialFilterValuesResponse]:  # type: ignore[override]
                 return to_async(super().get_filters)(
@@ -18095,7 +18270,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -18259,10 +18437,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[AsyncPager[TrialSummary]]:
                 data = AsyncRolloutsClient.list(
@@ -18293,10 +18475,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -18331,7 +18517,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = await AsyncRolloutsClient.get_filters(
@@ -18363,7 +18552,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -18664,7 +18856,7 @@ patches:
     original_commit: 7c950c27c3f8157028cedf5326ca844a31a54e66
     original_message: Preserve nullable reward-map entries in execution responses
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/types/trial_detail.py
       - src/harbor_client/types/trial_summary.py
@@ -18914,7 +19106,7 @@ patches:
     original_commit: 081259ba6a8b25cae8c12b2fec964f9eaacab618
     original_message: Preserve nullable RewardValue exports and package typing marker
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/types/reward_value.py
     patch_content: |
@@ -18934,11 +19126,11 @@ patches:
         RewardValue = Optional[float]
     user_owned: true
   - id: patch-bcfdf292
-    content_hash: sha256:21a718e229486be94839739869f5d26549a03d8f98911b3c42ec06b85d56a601
+    content_hash: sha256:3848f617ee9dfbe1a23e52aedb07666f913b1d688ce4ec2fedc6da8fe8d2ecff
     original_commit: bcfdf29264deb0ec4b0f35fdda0a397f93913e94
     original_message: Keep native service ordering and limit Replay edits to pager fixes
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/jobs/client.py
       - src/harbor_client/rollouts/client.py
@@ -19034,10 +19226,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/rollouts/client.py b/src/harbor_client/rollouts/client.py
-      index c555f8b..057870d 100644
+      index d780b56..e061bde 100644
       --- a/src/harbor_client/rollouts/client.py
       +++ b/src/harbor_client/rollouts/client.py
-      @@ -313,6 +313,7 @@ class RolloutsClient(BaseService):
+      @@ -328,6 +328,7 @@ class RolloutsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -19045,7 +19237,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -413,9 +414,6 @@ class RolloutsClient(BaseService):
+      @@ -438,9 +439,6 @@ class RolloutsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -19055,7 +19247,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1431,7 +1429,11 @@ class AsyncRolloutsClient(RolloutsClient):
+      @@ -1493,7 +1491,11 @@ class AsyncRolloutsClient(RolloutsClient):
                )
        
                async def _paginate():
@@ -19069,10 +19261,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/trials/client.py b/src/harbor_client/trials/client.py
-      index c099a83..03940d9 100644
+      index e1b65dd..24807a5 100644
       --- a/src/harbor_client/trials/client.py
       +++ b/src/harbor_client/trials/client.py
-      @@ -358,6 +358,7 @@ class TrialsClient(BaseService):
+      @@ -376,6 +376,7 @@ class TrialsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -19080,7 +19272,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -458,9 +459,6 @@ class TrialsClient(BaseService):
+      @@ -488,9 +489,6 @@ class TrialsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -19090,7 +19282,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1821,7 +1819,11 @@ class AsyncTrialsClient(TrialsClient):
+      @@ -1899,7 +1897,11 @@ class AsyncTrialsClient(TrialsClient):
                )
        
                async def _paginate():
@@ -22525,6 +22717,7 @@ patches:
             RolloutsGetFiltersRequestField,
             RolloutsGetFiltersRequestOutcome,
             RolloutsGetFiltersRequestRetried,
+            RolloutsGetFiltersRequestScope,
             RolloutsGetFiltersRequestTerminal,
             RolloutsGetOptionsRequestAttempts,
             RolloutsGetOptionsRequestFailedOnly,
@@ -22534,8 +22727,10 @@ patches:
             RolloutsListBadRequestResponse,
             RolloutsListRequestAttempts,
             RolloutsListRequestFailedOnly,
+            RolloutsListRequestIncludeTotal,
             RolloutsListRequestOutcome,
             RolloutsListRequestRetried,
+            RolloutsListRequestScope,
             RolloutsListRequestSort,
             RolloutsListRequestTerminal,
             RunState,
@@ -22748,10 +22943,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> SyncPager[TrialSummary]:
                 """list
@@ -22800,6 +22999,8 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: RolloutsListRequestScope, optional
                 :param page_size: page_size, defaults to None
                 :type page_size: str, optional
                 :param cursor: cursor, defaults to None
@@ -22808,6 +23009,12 @@ patches:
                 :type sort: RolloutsListRequestSort, optional
                 :param reward_key: reward_key, defaults to None
                 :type reward_key: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param include_total: include_total, defaults to None
+                :type include_total: RolloutsListRequestIncludeTotal, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -22850,10 +23057,16 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(RolloutsListRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(page_size, "page_size")
                 Validator(str).is_optional().validate(cursor, "cursor")
                 Validator(RolloutsListRequestSort).is_optional().validate(sort, "sort")
                 Validator(str).is_optional().validate(reward_key, "reward_key")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(RolloutsListRequestIncludeTotal).is_optional().validate(
+                    include_total, "include_total"
+                )
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
@@ -22892,10 +23105,14 @@ patches:
                             .add_query("job_id", job_id)
                             .add_query("job_ids", job_ids)
                             .add_query("collection_ids", collection_ids)
+                            .add_query("scope", scope)
                             .add_query("page_size", page_size)
                             .add_query("cursor", cursor)
                             .add_query("sort", sort)
                             .add_query("reward_key", reward_key)
+                            .add_query("domain", domain)
+                            .add_query("interface", interface)
+                            .add_query("include_total", include_total)
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
@@ -22952,7 +23169,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> TrialFilterValuesResponse:
                 """get_filters
@@ -23003,8 +23223,14 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: RolloutsGetFiltersRequestScope, optional
                 :param limit: limit, defaults to None
                 :type limit: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -23051,7 +23277,10 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(RolloutsGetFiltersRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(limit, "limit")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
 
                 resolved_config = self._get_resolved_config(
                     self._get_filters_config, request_options
@@ -23088,8 +23317,11 @@ patches:
                     .add_query("job_id", job_id)
                     .add_query("job_ids", job_ids)
                     .add_query("collection_ids", collection_ids)
+                    .add_query("scope", scope)
                     .add_query("field", field)
                     .add_query("limit", limit)
+                    .add_query("domain", domain)
+                    .add_query("interface", interface)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -23598,10 +23830,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[SyncPager[TrialSummary]]:
                 data = RolloutsClient.list(
@@ -23632,10 +23868,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -23670,7 +23910,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = RolloutsClient.get_filters(
@@ -23702,7 +23945,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -23885,10 +24131,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
@@ -23918,10 +24168,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -23965,7 +24219,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> Awaitable[TrialFilterValuesResponse]:  # type: ignore[override]
                 return to_async(super().get_filters)(
@@ -23996,7 +24253,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -24160,10 +24420,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[AsyncPager[TrialSummary]]:
                 data = AsyncRolloutsClient.list(
@@ -24194,10 +24458,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -24232,7 +24500,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = await AsyncRolloutsClient.get_filters(
@@ -24264,7 +24535,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -24444,6 +24718,7 @@ patches:
             TrialsGetFiltersRequestField,
             TrialsGetFiltersRequestOutcome,
             TrialsGetFiltersRequestRetried,
+            TrialsGetFiltersRequestScope,
             TrialsGetFiltersRequestTerminal,
             TrialsGetOptionsRequestAttempts,
             TrialsGetOptionsRequestFailedOnly,
@@ -24453,8 +24728,10 @@ patches:
             TrialsListBadRequestResponse,
             TrialsListRequestAttempts,
             TrialsListRequestFailedOnly,
+            TrialsListRequestIncludeTotal,
             TrialsListRequestOutcome,
             TrialsListRequestRetried,
+            TrialsListRequestScope,
             TrialsListRequestSort,
             TrialsListRequestTerminal,
             TrialsPauseResponse,
@@ -24696,10 +24973,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> SyncPager[TrialSummary]:
                 """list
@@ -24748,6 +25030,8 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: TrialsListRequestScope, optional
                 :param page_size: page_size, defaults to None
                 :type page_size: str, optional
                 :param cursor: cursor, defaults to None
@@ -24756,6 +25040,14 @@ patches:
                 :type sort: TrialsListRequestSort, optional
                 :param reward_key: reward_key, defaults to None
                 :type reward_key: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param organization_id: organization_id, defaults to None
+                :type organization_id: str, optional
+                :param include_total: include_total, defaults to None
+                :type include_total: TrialsListRequestIncludeTotal, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -24798,10 +25090,17 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(TrialsListRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(page_size, "page_size")
                 Validator(str).is_optional().validate(cursor, "cursor")
                 Validator(TrialsListRequestSort).is_optional().validate(sort, "sort")
                 Validator(str).is_optional().validate(reward_key, "reward_key")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(str).is_optional().validate(organization_id, "organization_id")
+                Validator(TrialsListRequestIncludeTotal).is_optional().validate(
+                    include_total, "include_total"
+                )
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
@@ -24840,10 +25139,15 @@ patches:
                             .add_query("job_id", job_id)
                             .add_query("job_ids", job_ids)
                             .add_query("collection_ids", collection_ids)
+                            .add_query("scope", scope)
                             .add_query("page_size", page_size)
                             .add_query("cursor", cursor)
                             .add_query("sort", sort)
                             .add_query("reward_key", reward_key)
+                            .add_query("domain", domain)
+                            .add_query("interface", interface)
+                            .add_query("organization_id", organization_id)
+                            .add_query("include_total", include_total)
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
@@ -25007,7 +25311,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> TrialFilterValuesResponse:
                 """get_filters
@@ -25058,8 +25366,16 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: TrialsGetFiltersRequestScope, optional
                 :param limit: limit, defaults to None
                 :type limit: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param organization_id: organization_id, defaults to None
+                :type organization_id: str, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -25106,7 +25422,11 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(TrialsGetFiltersRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(limit, "limit")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(str).is_optional().validate(organization_id, "organization_id")
 
                 resolved_config = self._get_resolved_config(
                     self._get_filters_config, request_options
@@ -25143,8 +25463,12 @@ patches:
                     .add_query("job_id", job_id)
                     .add_query("job_ids", job_ids)
                     .add_query("collection_ids", collection_ids)
+                    .add_query("scope", scope)
                     .add_query("field", field)
                     .add_query("limit", limit)
+                    .add_query("domain", domain)
+                    .add_query("interface", interface)
+                    .add_query("organization_id", organization_id)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -25788,10 +26112,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[SyncPager[TrialSummary]]:
                 data = TrialsClient.list(
@@ -25822,10 +26151,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -25921,7 +26255,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = TrialsClient.get_filters(
@@ -25953,7 +26291,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26178,10 +26520,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
@@ -26211,10 +26558,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26317,7 +26669,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> Awaitable[TrialFilterValuesResponse]:  # type: ignore[override]
                 return to_async(super().get_filters)(
@@ -26348,7 +26704,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26548,10 +26908,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[AsyncPager[TrialSummary]]:
                 data = AsyncTrialsClient.list(
@@ -26582,10 +26947,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26681,7 +27051,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = await AsyncTrialsClient.get_filters(
@@ -26713,7 +27087,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26898,7 +27276,7 @@ patches:
     original_commit: d332059a9eac2c02fb2fc3b50005cdea1c8b04ad
     original_message: Use one checked public client over Fern generated bases
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/base_client.py
     patch_content: |
@@ -28087,7 +28465,7 @@ patches:
     original_commit: aff4821ec02f05f786650e9cb1c1594b8cb29cb0
     original_message: Preserve public exports and verify both client entry paths
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/__init__.py
       - src/harbor_client/environment.py
@@ -28237,7 +28615,7 @@ patches:
     original_commit: 0aef99d6d3a1dfae76a69853bea5de3c5c30b72b
     original_message: Keep response headers out of ApiError strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/net/transport/api_error.py
     patch_content: |
@@ -28382,7 +28760,7 @@ patches:
     original_commit: 554b6f7e83a0b97433dd5adf9e834ba71bd37e4a
     original_message: Keep credentials out of Request and Response strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/net/transport/request.py
       - src/harbor_client/net/transport/response.py
@@ -29070,7 +29448,7 @@ patches:
     original_commit: a8e5d1c2ba71ee2b477ffd7ff0568a31840cb2ac
     original_message: Show problem detail in typed API error strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/types/utils/base_error.py
     patch_content: |
@@ -29232,7 +29610,7 @@ patches:
     original_commit: e990fe29ca45dcbbbb59479ddefefb19b175fe4a
     original_message: Keep paging past empty batches on the new memberships and tags pagers
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -33855,7 +34233,7 @@ patches:
     original_commit: 6455e14b954f8d3650a761ecb1534d8f42e55c44
     original_message: Restore the memberships and tags pager fixes Replay dropped
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -38478,7 +38856,7 @@ patches:
     original_commit: eb035e11c4b376748ccd2a10e5f2d3efb2506ec8
     original_message: Fix the new registry-credentials pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/secrets/client.py
     patch_content: |
@@ -39952,7 +40330,7 @@ patches:
     original_commit: 1347619e6ff1701dddd7b8bb6766cc1044fa5a06
     original_message: Fix the new job-outcomes pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/jobs/client.py
     patch_content: |
@@ -43446,7 +43824,7 @@ patches:
     original_commit: 72527e2029d744bee83dbd312e69ea1bc28e3ee0
     original_message: Fix the new collection pagers and nullable delete like the other operations
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/collections/client.py
     patch_content: |
@@ -46261,7 +46639,7 @@ patches:
     original_commit: f3bdccc00ced6554fb091e7e36d6a13e58a0ca03
     original_message: Honor Retry-After for API reads and upload retries
     original_author: Sam Vance <sam@harborframework.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/net/request_chain/handlers/http_handler.py
       - src/harbor_client/storage/client.py
@@ -47213,7 +47591,7 @@ patches:
     original_commit: f1bde96ec05a2ab20840423fe96f7e4aa4e78454
     original_message: Accept a null creator on organization grants like public grants
     original_author: Sam Vance <sam@harborframework.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 1d106c8c16cf8191f52471453065574dd75e8ed4
     files:
       - src/harbor_client/types/package_organization_grant.py
     patch_content: |
@@ -47275,6 +47653,7 @@ patches:
             created_by_user: Optional[PackageAccessGrantCreator]
             created_at: str
             recipient_organization: PackageAccessOrganizationSummary
+    user_owned: true
 dismissals:
   - patch_id: patch-1ca0ca5e
     original_commit: 1ca0ca5efc2d21a821fc189acd0fad4c40c5d374
