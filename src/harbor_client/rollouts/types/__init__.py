@@ -3,7 +3,9 @@ from .rollouts_list_request_retried import RolloutsListRequestRetried
 from .rollouts_list_request_attempts import RolloutsListRequestAttempts
 from .rollouts_list_request_failed_only import RolloutsListRequestFailedOnly
 from .rollouts_list_request_terminal import RolloutsListRequestTerminal
+from .rollouts_list_request_scope import RolloutsListRequestScope
 from .rollouts_list_request_sort import RolloutsListRequestSort
+from .rollouts_list_request_include_total import RolloutsListRequestIncludeTotal
 from .rollouts_list_bad_request_response import (
     RolloutsListBadRequestResponse,
     RolloutsListBadRequestResponse_BadRequest,
@@ -17,6 +19,7 @@ from .rollouts_get_filters_request_failed_only import (
     RolloutsGetFiltersRequestFailedOnly,
 )
 from .rollouts_get_filters_request_terminal import RolloutsGetFiltersRequestTerminal
+from .rollouts_get_filters_request_scope import RolloutsGetFiltersRequestScope
 from .rollouts_get_filters_request_field import RolloutsGetFiltersRequestField
 from .rollouts_get_options_request_outcome import RolloutsGetOptionsRequestOutcome
 from .rollouts_get_options_request_retried import RolloutsGetOptionsRequestRetried
@@ -32,7 +35,9 @@ __all__ = [
     "RolloutsListRequestAttempts",
     "RolloutsListRequestFailedOnly",
     "RolloutsListRequestTerminal",
+    "RolloutsListRequestScope",
     "RolloutsListRequestSort",
+    "RolloutsListRequestIncludeTotal",
     "RolloutsListBadRequestResponse",
     "RolloutsListBadRequestResponse_BadRequest",
     "RolloutsListBadRequestResponse_InvalidPageSize",
@@ -42,6 +47,7 @@ __all__ = [
     "RolloutsGetFiltersRequestAttempts",
     "RolloutsGetFiltersRequestFailedOnly",
     "RolloutsGetFiltersRequestTerminal",
+    "RolloutsGetFiltersRequestScope",
     "RolloutsGetFiltersRequestField",
     "RolloutsGetOptionsRequestOutcome",
     "RolloutsGetOptionsRequestRetried",
