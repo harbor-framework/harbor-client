@@ -9,6 +9,7 @@ from typing import Dict
 from .utils.base_model import BaseModel
 from .task_environment_requirement import TaskEnvironmentRequirement
 from .resolved_task_step import ResolvedTaskStep
+from .task_classification import TaskClassification
 
 TaskVersionDetailType = typing.Union[typing.Literal["task"], typing.Any]
 
@@ -82,6 +83,8 @@ class TaskVersionDetail(BaseModel):
     :type yanked_reason: str
     :param visibility: visibility
     :type visibility: TaskVersionDetailVisibility
+    :param classification: Null until the task classifier labels this content.
+    :type classification: TaskClassification
     """
 
     type: TaskVersionDetailType = Field(default="task")
@@ -113,3 +116,6 @@ class TaskVersionDetail(BaseModel):
     yanked_by: Optional[str]
     yanked_reason: Optional[str]
     visibility: TaskVersionDetailVisibility
+    classification: Optional[TaskClassification] = Field(
+        description="Null until the task classifier labels this content."
+    )

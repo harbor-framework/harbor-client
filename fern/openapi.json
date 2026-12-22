@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Harbor API",
-    "version": "2026-12-21.version-unpublish",
-    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-21.version-unpublish` header with every request. This is the latest version."
+    "version": "2026-12-21.version-unpublish-task-trials-public-trials-labels",
+    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-21.version-unpublish-task-trials-public-trials-labels` header with every request. This is the latest version."
   },
   "paths": {
     "/v1/organizations/{organization_id}": {
@@ -29,9 +29,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -174,9 +174,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -321,9 +321,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -460,9 +460,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -605,9 +605,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -748,9 +748,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -953,9 +953,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -1158,9 +1158,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -1313,9 +1313,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -1510,9 +1510,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -1694,9 +1694,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -1860,9 +1860,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -2023,9 +2023,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -2187,9 +2187,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -2360,9 +2360,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -2540,9 +2540,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -2742,9 +2742,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -2891,9 +2891,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -3056,9 +3056,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -3240,9 +3240,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -3401,9 +3401,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -3605,9 +3605,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -3829,9 +3829,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -4045,9 +4045,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -4230,9 +4230,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -4382,9 +4382,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -4593,9 +4593,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -4748,9 +4748,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -4925,9 +4925,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -5097,9 +5097,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -5263,9 +5263,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -5412,9 +5412,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -5549,9 +5549,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -5707,9 +5707,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -5845,9 +5845,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -5984,9 +5984,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -6374,6 +6374,18 @@
             "required": false
           },
           {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public"
+              ],
+              "description": "public: trials of public jobs only, from every organization, for signed-out callers too, instead of the trials of jobs the caller created, owns or had shared. Combined with job_id, job_ids and collection_ids by intersection. Without them, lists sort by created_at or id and filter only by agent_name, model_name, reasoning_effort, source, task, state, domain, interface, created_after, created_before, attempts and q of 3 or more characters; filter values cover agent_name, model_name, reasoning_effort, source and task, narrowed only by each other and attempts, with each count capped at 10,000."
+            },
+            "required": false
+          },
+          {
             "name": "page_size",
             "in": "query",
             "schema": {
@@ -6465,15 +6477,64 @@
             "required": false
           },
           {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content has any of these domains, such as law, as its domain or second domain. Repeat for several; any of them matches. Unlabeled content matches no domain."
+            },
+            "required": false
+          },
+          {
+            "name": "interface",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content needs any of these interfaces, such as browser. Repeat for several; any of them matches. Combined with domain by AND. Unlabeled content matches no interface."
+            },
+            "required": false
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+              "description": "Keep only trials of jobs this organization owns. Excludes jobs shared with the organization and intersects with all other filters. Supports sorting and filter counts within the caller's accessible trials."
+            },
+            "required": false
+          },
+          {
+            "name": "include_total",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "true: also count every trial the list matches, as `total`, capped at 10,000. Without it the page has no `total`."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -6614,9 +6675,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -7023,6 +7084,18 @@
             "required": false
           },
           {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public"
+              ],
+              "description": "public: trials of public jobs only, from every organization, for signed-out callers too, instead of the trials of jobs the caller created, owns or had shared. Combined with job_id, job_ids and collection_ids by intersection. Without them, lists sort by created_at or id and filter only by agent_name, model_name, reasoning_effort, source, task, state, domain, interface, created_after, created_before, attempts and q of 3 or more characters; filter values cover agent_name, model_name, reasoning_effort, source and task, narrowed only by each other and attempts, with each count capped at 10,000."
+            },
+            "required": false
+          },
+          {
             "name": "page_size",
             "in": "query",
             "schema": {
@@ -7114,15 +7187,54 @@
             "required": false
           },
           {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content has any of these domains, such as law, as its domain or second domain. Repeat for several; any of them matches. Unlabeled content matches no domain."
+            },
+            "required": false
+          },
+          {
+            "name": "interface",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content needs any of these interfaces, such as browser. Repeat for several; any of them matches. Combined with domain by AND. Unlabeled content matches no interface."
+            },
+            "required": false
+          },
+          {
+            "name": "include_total",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "true: also count every trial the list matches, as `total`, capped at 10,000. Without it the page has no `total`."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -7525,6 +7637,18 @@
             "required": false
           },
           {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public"
+              ],
+              "description": "public: trials of public jobs only, from every organization, for signed-out callers too, instead of the trials of jobs the caller created, owns or had shared. Combined with job_id, job_ids and collection_ids by intersection. Without them, lists sort by created_at or id and filter only by agent_name, model_name, reasoning_effort, source, task, state, domain, interface, created_after, created_before, attempts and q of 3 or more characters; filter values cover agent_name, model_name, reasoning_effort, source and task, narrowed only by each other and attempts, with each count capped at 10,000."
+            },
+            "required": false
+          },
+          {
             "name": "field",
             "in": "query",
             "schema": {
@@ -7552,15 +7676,51 @@
             "required": false
           },
           {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content has any of these domains, such as law, as its domain or second domain. Repeat for several; any of them matches. Unlabeled content matches no domain."
+            },
+            "required": false
+          },
+          {
+            "name": "interface",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content needs any of these interfaces, such as browser. Repeat for several; any of them matches. Combined with domain by AND. Unlabeled content matches no interface."
+            },
+            "required": false
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+              "description": "Keep only trials of jobs this organization owns. Excludes jobs shared with the organization and intersects with all other filters. Supports sorting and filter counts within the caller's accessible trials."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -7948,6 +8108,18 @@
             "required": false
           },
           {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public"
+              ],
+              "description": "public: trials of public jobs only, from every organization, for signed-out callers too, instead of the trials of jobs the caller created, owns or had shared. Combined with job_id, job_ids and collection_ids by intersection. Without them, lists sort by created_at or id and filter only by agent_name, model_name, reasoning_effort, source, task, state, domain, interface, created_after, created_before, attempts and q of 3 or more characters; filter values cover agent_name, model_name, reasoning_effort, source and task, narrowed only by each other and attempts, with each count capped at 10,000."
+            },
+            "required": false
+          },
+          {
             "name": "field",
             "in": "query",
             "schema": {
@@ -7975,15 +8147,41 @@
             "required": false
           },
           {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content has any of these domains, such as law, as its domain or second domain. Repeat for several; any of them matches. Unlabeled content matches no domain."
+            },
+            "required": false
+          },
+          {
+            "name": "interface",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content needs any of these interfaces, such as browser. Repeat for several; any of them matches. Combined with domain by AND. Unlabeled content matches no interface."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -8385,9 +8583,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -8790,9 +8988,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -8939,9 +9137,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -9115,9 +9313,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -9274,9 +9472,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -9450,9 +9648,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -9609,9 +9807,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -9778,9 +9976,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -9947,9 +10145,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -10116,9 +10314,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -10266,9 +10464,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -10474,9 +10672,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -10628,9 +10826,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -10905,9 +11103,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -11059,9 +11257,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -11238,9 +11436,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -11384,9 +11582,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -11523,9 +11721,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -11695,9 +11893,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -11873,9 +12071,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -12074,9 +12272,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -12239,9 +12437,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -12428,9 +12626,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -12579,9 +12777,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -12737,9 +12935,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -12882,9 +13080,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -13011,9 +13209,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -13188,9 +13386,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -13366,9 +13564,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -13533,9 +13731,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -13687,9 +13885,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -13816,9 +14014,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -13954,9 +14152,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -14105,9 +14303,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -14242,9 +14440,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -14417,9 +14615,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -14574,9 +14772,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -14722,9 +14920,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -14888,9 +15086,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -15046,9 +15244,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -15228,9 +15426,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -15420,9 +15618,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -15622,9 +15820,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -15780,9 +15978,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -15938,9 +16136,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -16272,9 +16470,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -16583,9 +16781,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -16848,9 +17046,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -16993,9 +17191,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -17260,9 +17458,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -18172,9 +18370,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -18979,9 +19177,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -19125,9 +19323,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -19264,9 +19462,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -19401,9 +19599,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -19734,9 +19932,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -19873,9 +20071,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -20066,9 +20264,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -20247,9 +20445,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -20390,9 +20588,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -20659,9 +20857,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -20813,9 +21011,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -20943,9 +21141,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -21092,9 +21290,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -21250,9 +21448,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -21388,9 +21586,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -21592,9 +21790,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -21744,9 +21942,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -21968,9 +22166,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -22196,9 +22394,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -22474,9 +22672,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -22652,9 +22850,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -22829,9 +23027,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -22958,9 +23156,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -23116,9 +23314,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-21.version-unpublish-task-trials-public-trials-labels"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-21.version-unpublish-task-trials-public-trials-labels"
             }
           }
         ],
@@ -33712,7 +33910,8 @@
           "total": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "Every trial the list matches, at most 10,000. Only with include_total=true."
           },
           "next_cursor": {
             "anyOf": [
@@ -33739,7 +33938,6 @@
         },
         "required": [
           "items",
-          "total",
           "next_cursor",
           "prev_cursor"
         ],
@@ -35131,6 +35329,17 @@
               "private"
             ]
           },
+          "classification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TaskClassification"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until the task classifier labels this content."
+          },
           "files": {
             "type": "array",
             "items": {
@@ -35167,9 +35376,44 @@
           "yanked_by",
           "yanked_reason",
           "visibility",
+          "classification",
           "files"
         ],
         "additionalProperties": false
+      },
+      "TaskClassification": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "The subject area the task tests, such as coding, science or law."
+          },
+          "second_domain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A runner-up domain nearly tied with domain, or null."
+          },
+          "interfaces": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the agent must use to succeed, such as terminal or browser."
+          }
+        },
+        "required": [
+          "domain",
+          "second_domain",
+          "interfaces"
+        ],
+        "additionalProperties": false,
+        "description": "Labels of the task's content, shared by every version with the same content_hash."
       },
       "ResolvedTaskStep": {
         "type": "object",
@@ -35660,6 +35904,17 @@
               "public",
               "private"
             ]
+          },
+          "classification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TaskClassification"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until the task classifier labels this content."
           }
         },
         "required": [
@@ -35690,7 +35945,8 @@
           "yanked_at",
           "yanked_by",
           "yanked_reason",
-          "visibility"
+          "visibility",
+          "classification"
         ],
         "additionalProperties": false
       },
