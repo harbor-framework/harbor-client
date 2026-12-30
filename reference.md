@@ -549,10 +549,15 @@ Returns complete matching rows with a soft target of 1000 trials per page. page_
 - `job_id`
 - `job_ids`
 - `collection_ids`
+- `scope`
 - `page_size`
 - `cursor`
 - `sort`
 - `reward_key`
+- `domain`
+- `interface`
+- `organization_id`
+- `include_total`
 
 ### `client.trials.create`
 
@@ -587,7 +592,11 @@ Returns complete matching rows with a soft target of 1000 trials per page. page_
 - `job_id`
 - `job_ids`
 - `collection_ids`
+- `scope`
 - `limit`
+- `domain`
+- `interface`
+- `organization_id`
 
 ### `client.trials.get_options`
 
@@ -720,10 +729,14 @@ Retry this physical trial. Reusing the same Idempotency-Key does not reapply the
 - `job_id`
 - `job_ids`
 - `collection_ids`
+- `scope`
 - `page_size`
 - `cursor`
 - `sort`
 - `reward_key`
+- `domain`
+- `interface`
+- `include_total`
 
 ### `client.rollouts.get_filters`
 
@@ -754,7 +767,10 @@ Retry this physical trial. Reusing the same Idempotency-Key does not reapply the
 - `job_id`
 - `job_ids`
 - `collection_ids`
+- `scope`
 - `limit`
+- `domain`
+- `interface`
 
 ### `client.rollouts.get_options`
 

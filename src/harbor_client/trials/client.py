@@ -40,6 +40,7 @@ from ..types import (
     TrialsGetFiltersRequestField,
     TrialsGetFiltersRequestOutcome,
     TrialsGetFiltersRequestRetried,
+    TrialsGetFiltersRequestScope,
     TrialsGetFiltersRequestTerminal,
     TrialsGetOptionsRequestAttempts,
     TrialsGetOptionsRequestFailedOnly,
@@ -49,8 +50,10 @@ from ..types import (
     TrialsListBadRequestResponse,
     TrialsListRequestAttempts,
     TrialsListRequestFailedOnly,
+    TrialsListRequestIncludeTotal,
     TrialsListRequestOutcome,
     TrialsListRequestRetried,
+    TrialsListRequestScope,
     TrialsListRequestSort,
     TrialsListRequestTerminal,
     TrialsPauseResponse,
@@ -292,10 +295,15 @@ class TrialsClient(BaseService):
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsListRequestScope = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: TrialsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
+        include_total: TrialsListRequestIncludeTotal = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> SyncPager[TrialSummary]:
         """list
@@ -344,6 +352,8 @@ class TrialsClient(BaseService):
         :type job_ids: List[str], optional
         :param collection_ids: collection_ids, defaults to None
         :type collection_ids: List[str], optional
+        :param scope: scope, defaults to None
+        :type scope: TrialsListRequestScope, optional
         :param page_size: page_size, defaults to None
         :type page_size: str, optional
         :param cursor: cursor, defaults to None
@@ -352,6 +362,14 @@ class TrialsClient(BaseService):
         :type sort: TrialsListRequestSort, optional
         :param reward_key: reward_key, defaults to None
         :type reward_key: str, optional
+        :param domain: domain, defaults to None
+        :type domain: List[str], optional
+        :param interface: interface, defaults to None
+        :type interface: List[str], optional
+        :param organization_id: organization_id, defaults to None
+        :type organization_id: str, optional
+        :param include_total: include_total, defaults to None
+        :type include_total: TrialsListRequestIncludeTotal, optional
         ...
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
@@ -394,10 +412,17 @@ class TrialsClient(BaseService):
         Validator(str).is_array().is_optional().validate(
             collection_ids, "collection_ids"
         )
+        Validator(TrialsListRequestScope).is_optional().validate(scope, "scope")
         Validator(str).is_optional().validate(page_size, "page_size")
         Validator(str).is_optional().validate(cursor, "cursor")
         Validator(TrialsListRequestSort).is_optional().validate(sort, "sort")
         Validator(str).is_optional().validate(reward_key, "reward_key")
+        Validator(str).is_array().is_optional().validate(domain, "domain")
+        Validator(str).is_array().is_optional().validate(interface, "interface")
+        Validator(str).is_optional().validate(organization_id, "organization_id")
+        Validator(TrialsListRequestIncludeTotal).is_optional().validate(
+            include_total, "include_total"
+        )
 
         resolved_config = self._get_resolved_config(self._list_config, request_options)
 
@@ -436,10 +461,15 @@ class TrialsClient(BaseService):
                     .add_query("job_id", job_id)
                     .add_query("job_ids", job_ids)
                     .add_query("collection_ids", collection_ids)
+                    .add_query("scope", scope)
                     .add_query("page_size", page_size)
                     .add_query("cursor", cursor)
                     .add_query("sort", sort)
                     .add_query("reward_key", reward_key)
+                    .add_query("domain", domain)
+                    .add_query("interface", interface)
+                    .add_query("organization_id", organization_id)
+                    .add_query("include_total", include_total)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -603,7 +633,11 @@ class TrialsClient(BaseService):
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsGetFiltersRequestScope = SENTINEL,
         limit: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> TrialFilterValuesResponse:
         """get_filters
@@ -654,8 +688,16 @@ class TrialsClient(BaseService):
         :type job_ids: List[str], optional
         :param collection_ids: collection_ids, defaults to None
         :type collection_ids: List[str], optional
+        :param scope: scope, defaults to None
+        :type scope: TrialsGetFiltersRequestScope, optional
         :param limit: limit, defaults to None
         :type limit: str, optional
+        :param domain: domain, defaults to None
+        :type domain: List[str], optional
+        :param interface: interface, defaults to None
+        :type interface: List[str], optional
+        :param organization_id: organization_id, defaults to None
+        :type organization_id: str, optional
         ...
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
@@ -702,7 +744,11 @@ class TrialsClient(BaseService):
         Validator(str).is_array().is_optional().validate(
             collection_ids, "collection_ids"
         )
+        Validator(TrialsGetFiltersRequestScope).is_optional().validate(scope, "scope")
         Validator(str).is_optional().validate(limit, "limit")
+        Validator(str).is_array().is_optional().validate(domain, "domain")
+        Validator(str).is_array().is_optional().validate(interface, "interface")
+        Validator(str).is_optional().validate(organization_id, "organization_id")
 
         resolved_config = self._get_resolved_config(
             self._get_filters_config, request_options
@@ -739,8 +785,12 @@ class TrialsClient(BaseService):
             .add_query("job_id", job_id)
             .add_query("job_ids", job_ids)
             .add_query("collection_ids", collection_ids)
+            .add_query("scope", scope)
             .add_query("field", field)
             .add_query("limit", limit)
+            .add_query("domain", domain)
+            .add_query("interface", interface)
+            .add_query("organization_id", organization_id)
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
@@ -1384,10 +1434,15 @@ class RawTrialsClient:
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsListRequestScope = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: TrialsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
+        include_total: TrialsListRequestIncludeTotal = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[SyncPager[TrialSummary]]:
         data = TrialsClient.list(
@@ -1418,10 +1473,15 @@ class RawTrialsClient:
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
                         "reward_key": reward_key,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
+                        "include_total": include_total,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -1517,7 +1577,11 @@ class RawTrialsClient:
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsGetFiltersRequestScope = SENTINEL,
         limit: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[TrialFilterValuesResponse]:
         data = TrialsClient.get_filters(
@@ -1549,7 +1613,11 @@ class RawTrialsClient:
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "limit": limit,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -1774,10 +1842,15 @@ class AsyncTrialsClient(TrialsClient):
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsListRequestScope = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: TrialsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
+        include_total: TrialsListRequestIncludeTotal = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
         sync_pager = super().list(
@@ -1807,10 +1880,15 @@ class AsyncTrialsClient(TrialsClient):
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
                         "reward_key": reward_key,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
+                        "include_total": include_total,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -1913,7 +1991,11 @@ class AsyncTrialsClient(TrialsClient):
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsGetFiltersRequestScope = SENTINEL,
         limit: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[TrialFilterValuesResponse]:  # type: ignore[override]
         return to_async(super().get_filters)(
@@ -1944,7 +2026,11 @@ class AsyncTrialsClient(TrialsClient):
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "limit": limit,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -2144,10 +2230,15 @@ class AsyncRawTrialsClient:
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsListRequestScope = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: TrialsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
+        include_total: TrialsListRequestIncludeTotal = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[AsyncPager[TrialSummary]]:
         data = AsyncTrialsClient.list(
@@ -2178,10 +2269,15 @@ class AsyncRawTrialsClient:
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
                         "reward_key": reward_key,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
+                        "include_total": include_total,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -2277,7 +2373,11 @@ class AsyncRawTrialsClient:
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsGetFiltersRequestScope = SENTINEL,
         limit: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[TrialFilterValuesResponse]:
         data = await AsyncTrialsClient.get_filters(
@@ -2309,7 +2409,11 @@ class AsyncRawTrialsClient:
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "limit": limit,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
                     }.items()
                     if v is not SENTINEL
                 }
