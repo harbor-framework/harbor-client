@@ -315,6 +315,7 @@ class CollectionsClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[CollectionDetail]
         """
+        self = self._for_one_call()
 
         Validator(str).is_optional().validate(page_size, "page_size")
         Validator(str).is_optional().validate(cursor, "cursor")
@@ -366,9 +367,6 @@ class CollectionsClient(BaseService):
                     else construct_lenient(CollectionPage, response)
                 )
                 current_page = parsed_response.items
-
-                if not current_page:
-                    break
 
                 yield current_page
 
@@ -495,6 +493,7 @@ class CollectionsClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[CollectionTrialSummary]
         """
+        self = self._for_one_call()
 
         Validator(str).validate(collection_id, "collection_id")
         Validator(str).is_optional().validate(page_size, "page_size")
@@ -554,9 +553,6 @@ class CollectionsClient(BaseService):
                     else construct_lenient(CollectionTrialPage, response)
                 )
                 current_page = parsed_response.items
-
-                if not current_page:
-                    break
 
                 yield current_page
 
@@ -767,7 +763,7 @@ class CollectionsClient(BaseService):
     @cast_models
     def delete(
         self, collection_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> Any:
+    ) -> Optional[Any]:
         """delete
 
         :param collection_id: collection_id
@@ -1101,6 +1097,7 @@ class CollectionsClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[CollectionFollowingMember]
         """
+        self = self._for_one_call()
 
         Validator(str).validate(collection_id, "collection_id")
         Validator(str).is_optional().validate(page_size, "page_size")
@@ -1146,9 +1143,6 @@ class CollectionsClient(BaseService):
                     else construct_lenient(CollectionFollowingMemberPage, response)
                 )
                 current_page = parsed_response.items
-
-                if not current_page:
-                    break
 
                 yield current_page
 
@@ -1316,6 +1310,7 @@ class CollectionsClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[CollectionManifestFile]
         """
+        self = self._for_one_call()
 
         Validator(str).validate(collection_id, "collection_id")
         Validator(str).is_optional().validate(page_size, "page_size")
@@ -1359,9 +1354,6 @@ class CollectionsClient(BaseService):
                     else construct_lenient(CollectionManifestPage, response)
                 )
                 current_page = parsed_response.items
-
-                if not current_page:
-                    break
 
                 yield current_page
 
@@ -1417,6 +1409,7 @@ class CollectionsClient(BaseService):
         :return: The parsed response data.
         :rtype: SyncPager[CollectionsListOutcomesResponseItemsItem]
         """
+        self = self._for_one_call()
 
         Validator(str).validate(collection_id, "collection_id")
         Validator(str).is_optional().validate(page_size, "page_size")
@@ -1478,9 +1471,6 @@ class CollectionsClient(BaseService):
                     else construct_lenient(CollectionsListOutcomesResponse, response)
                 )
                 current_page = parsed_response.items
-
-                if not current_page:
-                    break
 
                 yield current_page
 
@@ -1657,7 +1647,7 @@ class RawCollectionsClient:
 
     def delete(
         self, collection_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[Any]:
+    ) -> HttpResponse[Optional[Any]]:
         data = CollectionsClient.delete(
             self._client, collection_id, request_options=request_options
         )
@@ -1908,7 +1898,11 @@ class AsyncCollectionsClient(CollectionsClient):
         )
 
         async def _paginate():
-            for page in sync_pager.iter_pages():
+            pages = iter(sync_pager.iter_pages())
+            while True:
+                page = await to_async(next)(pages, None)
+                if page is None:
+                    break
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -1976,7 +1970,11 @@ class AsyncCollectionsClient(CollectionsClient):
         )
 
         async def _paginate():
-            for page in sync_pager.iter_pages():
+            pages = iter(sync_pager.iter_pages())
+            while True:
+                page = await to_async(next)(pages, None)
+                if page is None:
+                    break
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -2028,7 +2026,7 @@ class AsyncCollectionsClient(CollectionsClient):
 
     def delete(
         self, collection_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> Awaitable[Any]:  # type: ignore[override]
+    ) -> Awaitable[Optional[Any]]:  # type: ignore[override]
         return to_async(super().delete)(collection_id, request_options=request_options)
 
     def unfollow(
@@ -2121,7 +2119,11 @@ class AsyncCollectionsClient(CollectionsClient):
         )
 
         async def _paginate():
-            for page in sync_pager.iter_pages():
+            pages = iter(sync_pager.iter_pages())
+            while True:
+                page = await to_async(next)(pages, None)
+                if page is None:
+                    break
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -2182,7 +2184,11 @@ class AsyncCollectionsClient(CollectionsClient):
         )
 
         async def _paginate():
-            for page in sync_pager.iter_pages():
+            pages = iter(sync_pager.iter_pages())
+            while True:
+                page = await to_async(next)(pages, None)
+                if page is None:
+                    break
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -2225,7 +2231,11 @@ class AsyncCollectionsClient(CollectionsClient):
         )
 
         async def _paginate():
-            for page in sync_pager.iter_pages():
+            pages = iter(sync_pager.iter_pages())
+            while True:
+                page = await to_async(next)(pages, None)
+                if page is None:
+                    break
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -2391,7 +2401,7 @@ class AsyncRawCollectionsClient:
 
     async def delete(
         self, collection_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[Any]:
+    ) -> HttpResponse[Optional[Any]]:
         data = await AsyncCollectionsClient.delete(
             self._client, collection_id, request_options=request_options
         )
