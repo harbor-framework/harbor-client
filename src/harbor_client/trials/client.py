@@ -9,10 +9,12 @@ from ..types.trials_pause_response import TrialsPauseResponse_adapter
 from ..types.trials_list_bad_request_response import (
     TrialsListBadRequestResponse_adapter,
 )
+from ..types.operation import Operation_adapter
 from ..types import (
     BadGatewayEncoded,
     BadRequestEncoded,
     CancelTrialRequest,
+    CancelTrialsRequest,
     ConflictEncoded,
     CreatedResultTrial,
     ForbiddenEncoded,
@@ -20,13 +22,13 @@ from ..types import (
     GoneEncoded,
     InternalServerErrorEncoded,
     NotFoundEncoded,
+    Operation,
     ResultModelUsage,
     ResultTrialCreate,
     ResultTrialCreateAgent,
     RetryTrialResponse,
     RunState,
     ServiceUnavailableEncoded,
-    StorageCopyResult,
     StorageDownload,
     TooManyRequestsEncoded,
     TrialArtifactType,
@@ -40,6 +42,7 @@ from ..types import (
     TrialsGetFiltersRequestField,
     TrialsGetFiltersRequestOutcome,
     TrialsGetFiltersRequestRetried,
+    TrialsGetFiltersRequestScope,
     TrialsGetFiltersRequestTerminal,
     TrialsGetOptionsRequestAttempts,
     TrialsGetOptionsRequestFailedOnly,
@@ -49,8 +52,10 @@ from ..types import (
     TrialsListBadRequestResponse,
     TrialsListRequestAttempts,
     TrialsListRequestFailedOnly,
+    TrialsListRequestIncludeTotal,
     TrialsListRequestOutcome,
     TrialsListRequestRetried,
+    TrialsListRequestScope,
     TrialsListRequestSort,
     TrialsListRequestTerminal,
     TrialsPauseResponse,
@@ -90,6 +95,7 @@ class TrialsClient(BaseService):
         self._get_options_config: SdkConfig = {}
         self._pause_config: SdkConfig = {}
         self._resume_config: SdkConfig = {}
+        self._cancel_trials_config: SdkConfig = {}
         self._cancel_config: SdkConfig = {}
         self._retry_config: SdkConfig = {}
         self._get_artifact_download_config: SdkConfig = {}
@@ -163,6 +169,16 @@ class TrialsClient(BaseService):
         :return: The service instance for method chaining.
         """
         self._resume_config = config
+        return self
+
+    def set_cancel_trials_config(self, config: SdkConfig):
+        """
+        Sets method-level configuration for cancel_trials.
+
+        :param SdkConfig config: Configuration dictionary to override service-level defaults.
+        :return: The service instance for method chaining.
+        """
+        self._cancel_trials_config = config
         return self
 
     def set_cancel_config(self, config: SdkConfig):
@@ -292,10 +308,15 @@ class TrialsClient(BaseService):
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsListRequestScope = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: TrialsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
+        include_total: TrialsListRequestIncludeTotal = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> SyncPager[TrialSummary]:
         """list
@@ -344,6 +365,8 @@ class TrialsClient(BaseService):
         :type job_ids: List[str], optional
         :param collection_ids: collection_ids, defaults to None
         :type collection_ids: List[str], optional
+        :param scope: scope, defaults to None
+        :type scope: TrialsListRequestScope, optional
         :param page_size: page_size, defaults to None
         :type page_size: str, optional
         :param cursor: cursor, defaults to None
@@ -352,13 +375,20 @@ class TrialsClient(BaseService):
         :type sort: TrialsListRequestSort, optional
         :param reward_key: reward_key, defaults to None
         :type reward_key: str, optional
+        :param domain: domain, defaults to None
+        :type domain: List[str], optional
+        :param interface: interface, defaults to None
+        :type interface: List[str], optional
+        :param organization_id: organization_id, defaults to None
+        :type organization_id: str, optional
+        :param include_total: include_total, defaults to None
+        :type include_total: TrialsListRequestIncludeTotal, optional
         ...
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
         :return: The parsed response data.
         :rtype: SyncPager[TrialSummary]
         """
-        self = self._for_one_call()
 
         Validator(str).is_array().is_optional().validate(task, "task")
         Validator(RunState).is_array().is_optional().validate(state, "state")
@@ -394,10 +424,17 @@ class TrialsClient(BaseService):
         Validator(str).is_array().is_optional().validate(
             collection_ids, "collection_ids"
         )
+        Validator(TrialsListRequestScope).is_optional().validate(scope, "scope")
         Validator(str).is_optional().validate(page_size, "page_size")
         Validator(str).is_optional().validate(cursor, "cursor")
         Validator(TrialsListRequestSort).is_optional().validate(sort, "sort")
         Validator(str).is_optional().validate(reward_key, "reward_key")
+        Validator(str).is_array().is_optional().validate(domain, "domain")
+        Validator(str).is_array().is_optional().validate(interface, "interface")
+        Validator(str).is_optional().validate(organization_id, "organization_id")
+        Validator(TrialsListRequestIncludeTotal).is_optional().validate(
+            include_total, "include_total"
+        )
 
         resolved_config = self._get_resolved_config(self._list_config, request_options)
 
@@ -436,10 +473,15 @@ class TrialsClient(BaseService):
                     .add_query("job_id", job_id)
                     .add_query("job_ids", job_ids)
                     .add_query("collection_ids", collection_ids)
+                    .add_query("scope", scope)
                     .add_query("page_size", page_size)
                     .add_query("cursor", cursor)
                     .add_query("sort", sort)
                     .add_query("reward_key", reward_key)
+                    .add_query("domain", domain)
+                    .add_query("interface", interface)
+                    .add_query("organization_id", organization_id)
+                    .add_query("include_total", include_total)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -458,6 +500,9 @@ class TrialsClient(BaseService):
                     else construct_lenient(TrialPage, response)
                 )
                 current_page = parsed_response.items
+
+                if not current_page:
+                    break
 
                 yield current_page
 
@@ -603,7 +648,11 @@ class TrialsClient(BaseService):
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsGetFiltersRequestScope = SENTINEL,
         limit: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> TrialFilterValuesResponse:
         """get_filters
@@ -654,8 +703,16 @@ class TrialsClient(BaseService):
         :type job_ids: List[str], optional
         :param collection_ids: collection_ids, defaults to None
         :type collection_ids: List[str], optional
+        :param scope: scope, defaults to None
+        :type scope: TrialsGetFiltersRequestScope, optional
         :param limit: limit, defaults to None
         :type limit: str, optional
+        :param domain: domain, defaults to None
+        :type domain: List[str], optional
+        :param interface: interface, defaults to None
+        :type interface: List[str], optional
+        :param organization_id: organization_id, defaults to None
+        :type organization_id: str, optional
         ...
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
@@ -702,7 +759,11 @@ class TrialsClient(BaseService):
         Validator(str).is_array().is_optional().validate(
             collection_ids, "collection_ids"
         )
+        Validator(TrialsGetFiltersRequestScope).is_optional().validate(scope, "scope")
         Validator(str).is_optional().validate(limit, "limit")
+        Validator(str).is_array().is_optional().validate(domain, "domain")
+        Validator(str).is_array().is_optional().validate(interface, "interface")
+        Validator(str).is_optional().validate(organization_id, "organization_id")
 
         resolved_config = self._get_resolved_config(
             self._get_filters_config, request_options
@@ -739,8 +800,12 @@ class TrialsClient(BaseService):
             .add_query("job_id", job_id)
             .add_query("job_ids", job_ids)
             .add_query("collection_ids", collection_ids)
+            .add_query("scope", scope)
             .add_query("field", field)
             .add_query("limit", limit)
+            .add_query("domain", domain)
+            .add_query("interface", interface)
+            .add_query("organization_id", organization_id)
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
             .add_error(404, NotFoundEncoded)
@@ -1070,6 +1135,69 @@ class TrialsClient(BaseService):
         )
 
     @cast_models
+    def cancel_trials(
+        self,
+        *,
+        request: CancelTrialsRequest,
+        idempotency_key: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Operation:
+        """Cancel trials asynchronously. Supply either explicit trial IDs or a job filter. Filters apply to the latest attempt of each trial before any other conditions.
+
+        :param request_body: The request body.
+        :type request_body: CancelTrialsRequest
+        :param idempotency_key: idempotency_key, defaults to None
+        :type idempotency_key: str, optional
+        ...
+        :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+        ...
+        :return: The parsed response data.
+        :rtype: Operation
+        """
+
+        Validator(str).is_optional().validate(idempotency_key, "idempotency_key")
+
+        resolved_config = self._get_resolved_config(
+            self._cancel_trials_config, request_options
+        )
+
+        request_body = request
+        Validator(CancelTrialsRequest).validate(request_body, "request_body")
+        serialized_request = (
+            Serializer(
+                f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/trials/cancel",
+                [self.get_access_token(resolved_config)],
+                resolved_config,
+            )
+            .add_header(
+                "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+            )
+            .add_header("idempotency-key", idempotency_key)
+            .add_error(401, UnauthorizedEncoded)
+            .add_error(403, ForbiddenEncoded)
+            .add_error(404, NotFoundEncoded)
+            .add_error(429, TooManyRequestsEncoded)
+            .add_error(500, InternalServerErrorEncoded)
+            .add_error(502, BadGatewayEncoded)
+            .add_error(503, ServiceUnavailableEncoded)
+            .add_error(504, GatewayTimeoutEncoded)
+            .serialize()
+            .set_method("POST")
+            .set_body(request_body)
+        )
+
+        response, status, content = self.send_request(serialized_request)
+        return (
+            None
+            if response in (b"", "")
+            else (
+                Operation_adapter.validate_python(response)
+                if should_validate_response(resolved_config)
+                else construct_lenient(Operation, response)
+            )
+        )
+
+    @cast_models
     def cancel(
         self,
         trial_id: str,
@@ -1272,22 +1400,26 @@ class TrialsClient(BaseService):
         new_name: Union[str, None] = SENTINEL,
         overwrite: Union[bool, None] = SENTINEL,
         target_organization_id: Union[str, None] = SENTINEL,
+        idempotency_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> StorageCopyResult:
-        """copy
+    ) -> Operation:
+        """Copy the snapshot and its stored objects asynchronously. Use Idempotency-Key to retry without starting another copy after completion.
 
         :param request_body: The request body.
         :type request_body: TrialsCopyRequest
         :param source_trial_id: source_trial_id
         :type source_trial_id: str
+        :param idempotency_key: idempotency_key, defaults to None
+        :type idempotency_key: str, optional
         ...
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
         :return: The parsed response data.
-        :rtype: StorageCopyResult
+        :rtype: Operation
         """
 
         Validator(str).validate(source_trial_id, "source_trial_id")
+        Validator(str).is_optional().validate(idempotency_key, "idempotency_key")
 
         resolved_config = self._get_resolved_config(self._copy_config, request_options)
 
@@ -1314,6 +1446,7 @@ class TrialsClient(BaseService):
             .add_header(
                 "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
             )
+            .add_header("idempotency-key", idempotency_key)
             .add_path("source_trial_id", source_trial_id)
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
@@ -1333,9 +1466,9 @@ class TrialsClient(BaseService):
             None
             if response in (b"", "")
             else (
-                StorageCopyResult.model_validate(response)
+                Operation_adapter.validate_python(response)
                 if should_validate_response(resolved_config)
-                else construct_lenient(StorageCopyResult, response)
+                else construct_lenient(Operation, response)
             )
         )
 
@@ -1384,10 +1517,15 @@ class RawTrialsClient:
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsListRequestScope = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: TrialsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
+        include_total: TrialsListRequestIncludeTotal = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[SyncPager[TrialSummary]]:
         data = TrialsClient.list(
@@ -1418,10 +1556,15 @@ class RawTrialsClient:
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
                         "reward_key": reward_key,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
+                        "include_total": include_total,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -1517,7 +1660,11 @@ class RawTrialsClient:
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsGetFiltersRequestScope = SENTINEL,
         limit: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[TrialFilterValuesResponse]:
         data = TrialsClient.get_filters(
@@ -1549,7 +1696,11 @@ class RawTrialsClient:
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "limit": limit,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -1653,6 +1804,27 @@ class RawTrialsClient:
         )
         return HttpResponse(data=data, response=self._client._last_response)
 
+    def cancel_trials(
+        self,
+        *,
+        request: CancelTrialsRequest,
+        idempotency_key: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[Operation]:
+        data = TrialsClient.cancel_trials(
+            self._client,
+            request=request,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"idempotency_key": idempotency_key}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
     def cancel(
         self,
         trial_id: str,
@@ -1709,8 +1881,9 @@ class RawTrialsClient:
         new_name: Union[str, None] = SENTINEL,
         overwrite: Union[bool, None] = SENTINEL,
         target_organization_id: Union[str, None] = SENTINEL,
+        idempotency_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[StorageCopyResult]:
+    ) -> HttpResponse[Operation]:
         data = TrialsClient.copy(
             self._client,
             source_trial_id,
@@ -1721,6 +1894,7 @@ class RawTrialsClient:
                         "new_name": new_name,
                         "overwrite": overwrite,
                         "target_organization_id": target_organization_id,
+                        "idempotency_key": idempotency_key,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -1774,10 +1948,15 @@ class AsyncTrialsClient(TrialsClient):
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsListRequestScope = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: TrialsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
+        include_total: TrialsListRequestIncludeTotal = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
         sync_pager = super().list(
@@ -1807,10 +1986,15 @@ class AsyncTrialsClient(TrialsClient):
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
                         "reward_key": reward_key,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
+                        "include_total": include_total,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -1819,11 +2003,7 @@ class AsyncTrialsClient(TrialsClient):
         )
 
         async def _paginate():
-            pages = iter(sync_pager.iter_pages())
-            while True:
-                page = await to_async(next)(pages, None)
-                if page is None:
-                    break
+            for page in sync_pager.iter_pages():
                 yield page
 
         return AsyncPager(_paginate(), lambda: sync_pager.last_response)
@@ -1913,7 +2093,11 @@ class AsyncTrialsClient(TrialsClient):
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsGetFiltersRequestScope = SENTINEL,
         limit: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> Awaitable[TrialFilterValuesResponse]:  # type: ignore[override]
         return to_async(super().get_filters)(
@@ -1944,7 +2128,11 @@ class AsyncTrialsClient(TrialsClient):
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "limit": limit,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -2037,6 +2225,25 @@ class AsyncTrialsClient(TrialsClient):
             trial_id, idempotency_key=idempotency_key, request_options=request_options
         )
 
+    def cancel_trials(
+        self,
+        *,
+        request: CancelTrialsRequest,
+        idempotency_key: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[Operation]:  # type: ignore[override]
+        return to_async(super().cancel_trials)(
+            request=request,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"idempotency_key": idempotency_key}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+
     def cancel(
         self,
         trial_id: str,
@@ -2083,8 +2290,9 @@ class AsyncTrialsClient(TrialsClient):
         new_name: Union[str, None] = SENTINEL,
         overwrite: Union[bool, None] = SENTINEL,
         target_organization_id: Union[str, None] = SENTINEL,
+        idempotency_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> Awaitable[StorageCopyResult]:  # type: ignore[override]
+    ) -> Awaitable[Operation]:  # type: ignore[override]
         return to_async(super().copy)(
             source_trial_id,
             **dict[str, Any](
@@ -2094,6 +2302,7 @@ class AsyncTrialsClient(TrialsClient):
                         "new_name": new_name,
                         "overwrite": overwrite,
                         "target_organization_id": target_organization_id,
+                        "idempotency_key": idempotency_key,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -2144,10 +2353,15 @@ class AsyncRawTrialsClient:
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsListRequestScope = SENTINEL,
         page_size: str = SENTINEL,
         cursor: str = SENTINEL,
         sort: TrialsListRequestSort = SENTINEL,
         reward_key: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
+        include_total: TrialsListRequestIncludeTotal = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[AsyncPager[TrialSummary]]:
         data = AsyncTrialsClient.list(
@@ -2178,10 +2392,15 @@ class AsyncRawTrialsClient:
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "page_size": page_size,
                         "cursor": cursor,
                         "sort": sort,
                         "reward_key": reward_key,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
+                        "include_total": include_total,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -2277,7 +2496,11 @@ class AsyncRawTrialsClient:
         job_id: str = SENTINEL,
         job_ids: List[str] = SENTINEL,
         collection_ids: List[str] = SENTINEL,
+        scope: TrialsGetFiltersRequestScope = SENTINEL,
         limit: str = SENTINEL,
+        domain: List[str] = SENTINEL,
+        interface: List[str] = SENTINEL,
+        organization_id: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
     ) -> HttpResponse[TrialFilterValuesResponse]:
         data = await AsyncTrialsClient.get_filters(
@@ -2309,7 +2532,11 @@ class AsyncRawTrialsClient:
                         "job_id": job_id,
                         "job_ids": job_ids,
                         "collection_ids": collection_ids,
+                        "scope": scope,
                         "limit": limit,
+                        "domain": domain,
+                        "interface": interface,
+                        "organization_id": organization_id,
                     }.items()
                     if v is not SENTINEL
                 }
@@ -2413,6 +2640,27 @@ class AsyncRawTrialsClient:
         )
         return HttpResponse(data=data, response=self._client._last_response)
 
+    async def cancel_trials(
+        self,
+        *,
+        request: CancelTrialsRequest,
+        idempotency_key: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[Operation]:
+        data = await AsyncTrialsClient.cancel_trials(
+            self._client,
+            request=request,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"idempotency_key": idempotency_key}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
+        )
+        return HttpResponse(data=data, response=self._client._last_response)
+
     async def cancel(
         self,
         trial_id: str,
@@ -2469,8 +2717,9 @@ class AsyncRawTrialsClient:
         new_name: Union[str, None] = SENTINEL,
         overwrite: Union[bool, None] = SENTINEL,
         target_organization_id: Union[str, None] = SENTINEL,
+        idempotency_key: str = SENTINEL,
         request_options: Optional[RequestOptions] = None,
-    ) -> HttpResponse[StorageCopyResult]:
+    ) -> HttpResponse[Operation]:
         data = await AsyncTrialsClient.copy(
             self._client,
             source_trial_id,
@@ -2481,6 +2730,7 @@ class AsyncRawTrialsClient:
                         "new_name": new_name,
                         "overwrite": overwrite,
                         "target_organization_id": target_organization_id,
+                        "idempotency_key": idempotency_key,
                     }.items()
                     if v is not SENTINEL
                 }

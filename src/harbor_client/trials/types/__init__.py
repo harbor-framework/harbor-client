@@ -3,7 +3,9 @@ from .trials_list_request_retried import TrialsListRequestRetried
 from .trials_list_request_attempts import TrialsListRequestAttempts
 from .trials_list_request_failed_only import TrialsListRequestFailedOnly
 from .trials_list_request_terminal import TrialsListRequestTerminal
+from .trials_list_request_scope import TrialsListRequestScope
 from .trials_list_request_sort import TrialsListRequestSort
+from .trials_list_request_include_total import TrialsListRequestIncludeTotal
 from .trials_list_bad_request_response import (
     TrialsListBadRequestResponse,
     TrialsListBadRequestResponse_BadRequest,
@@ -15,6 +17,7 @@ from .trials_get_filters_request_retried import TrialsGetFiltersRequestRetried
 from .trials_get_filters_request_attempts import TrialsGetFiltersRequestAttempts
 from .trials_get_filters_request_failed_only import TrialsGetFiltersRequestFailedOnly
 from .trials_get_filters_request_terminal import TrialsGetFiltersRequestTerminal
+from .trials_get_filters_request_scope import TrialsGetFiltersRequestScope
 from .trials_get_filters_request_field import TrialsGetFiltersRequestField
 from .trials_get_options_request_outcome import TrialsGetOptionsRequestOutcome
 from .trials_get_options_request_retried import TrialsGetOptionsRequestRetried
@@ -32,7 +35,9 @@ __all__ = [
     "TrialsListRequestAttempts",
     "TrialsListRequestFailedOnly",
     "TrialsListRequestTerminal",
+    "TrialsListRequestScope",
     "TrialsListRequestSort",
+    "TrialsListRequestIncludeTotal",
     "TrialsListBadRequestResponse",
     "TrialsListBadRequestResponse_BadRequest",
     "TrialsListBadRequestResponse_InvalidPageSize",
@@ -42,6 +47,7 @@ __all__ = [
     "TrialsGetFiltersRequestAttempts",
     "TrialsGetFiltersRequestFailedOnly",
     "TrialsGetFiltersRequestTerminal",
+    "TrialsGetFiltersRequestScope",
     "TrialsGetFiltersRequestField",
     "TrialsGetOptionsRequestOutcome",
     "TrialsGetOptionsRequestRetried",

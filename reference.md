@@ -377,9 +377,12 @@ Deletes a version of a package the caller's organization owns, so its version ca
 
 `POST /v1/jobs/{source_job_id}/copy`
 
+Copy the snapshot and its stored objects asynchronously. Use Idempotency-Key to retry without starting another copy after completion.
+
 **Parameters:**
 
 - `source_job_id` (required)
+- `idempotency_key`
 
 ### `client.jobs.pause`
 
@@ -549,10 +552,15 @@ Returns complete matching rows with a soft target of 1000 trials per page. page_
 - `job_id`
 - `job_ids`
 - `collection_ids`
+- `scope`
 - `page_size`
 - `cursor`
 - `sort`
 - `reward_key`
+- `domain`
+- `interface`
+- `organization_id`
+- `include_total`
 
 ### `client.trials.create`
 
@@ -587,7 +595,11 @@ Returns complete matching rows with a soft target of 1000 trials per page. page_
 - `job_id`
 - `job_ids`
 - `collection_ids`
+- `scope`
 - `limit`
+- `domain`
+- `interface`
+- `organization_id`
 
 ### `client.trials.get_options`
 
@@ -643,6 +655,16 @@ Resume this trial. For an experimental snapshot trial, restore its durable pause
 - `trial_id` (required)
 - `idempotency_key` (required)
 
+### `client.trials.cancel_trials`
+
+`POST /v1/trials/cancel`
+
+Cancel trials asynchronously. Supply either explicit trial IDs or a job filter. Filters apply to the latest attempt of each trial before any other conditions.
+
+**Parameters:**
+
+- `idempotency_key`
+
 ### `client.trials.cancel`
 
 `POST /v1/trials/{trial_id}/cancel`
@@ -678,9 +700,12 @@ Retry this physical trial. Reusing the same Idempotency-Key does not reapply the
 
 `POST /v1/trials/{source_trial_id}/copy`
 
+Copy the snapshot and its stored objects asynchronously. Use Idempotency-Key to retry without starting another copy after completion.
+
 **Parameters:**
 
 - `source_trial_id` (required)
+- `idempotency_key`
 
 ## RolloutsClient
 
@@ -720,10 +745,14 @@ Retry this physical trial. Reusing the same Idempotency-Key does not reapply the
 - `job_id`
 - `job_ids`
 - `collection_ids`
+- `scope`
 - `page_size`
 - `cursor`
 - `sort`
 - `reward_key`
+- `domain`
+- `interface`
+- `include_total`
 
 ### `client.rollouts.get_filters`
 
@@ -754,7 +783,10 @@ Retry this physical trial. Reusing the same Idempotency-Key does not reapply the
 - `job_id`
 - `job_ids`
 - `collection_ids`
+- `scope`
 - `limit`
+- `domain`
+- `interface`
 
 ### `client.rollouts.get_options`
 
@@ -1209,6 +1241,52 @@ Create a personal API key using a signed-in user session. Harbor API keys and ex
 
 `POST /v1/storage/uploads/{upload_id}/complete`
 
+Queue upload verification and publication in the upload's organization. Poll for the receipt or error. Use Idempotency-Key to recover the same operation after completion.
+
 **Parameters:**
 
 - `upload_id` (required)
+- `idempotency_key`
+
+## OperationsClient
+
+### `client.operations.get`
+
+`GET /v1/operations/{id}`
+
+**Parameters:**
+
+- `id` (required)
+- `organization_id` (required)
+
+### `client.operations.delete`
+
+`DELETE /v1/operations/{id}`
+
+Forget the operation without cancelling the work.
+
+**Parameters:**
+
+- `id` (required)
+- `organization_id` (required)
+
+### `client.operations.list`
+
+`GET /v1/operations`
+
+**Parameters:**
+
+- `organization_id` (required)
+- `page_size`
+- `page_token`
+
+### `client.operations.cancel`
+
+`POST /v1/operations/{id}/cancel`
+
+Request cancellation. Once finalization begins the operation may still succeed.
+
+**Parameters:**
+
+- `id` (required)
+- `organization_id` (required)
