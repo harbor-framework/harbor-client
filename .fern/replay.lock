@@ -232,14 +232,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 6.17.0
-current_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+  - commit_sha: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
+    tree_hash: a5ea63bc23eb6127ff82c2acd29e803fc65409ad
+    timestamp: 2027-01-01T08:25:31.957Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 6.17.0
+current_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
 patches:
   - id: patch-dfc12c0a
-    content_hash: sha256:fa0e7f10c4006eecb0c6ed729eb6a89d82c1df5b9d147777182766880c73741d
+    content_hash: sha256:259ca98cf4af417e07b2cf276292049dcff4b181187dc72fa305ff6e870e6a94
     original_commit: dfc12c0a7350b8f9b13312b9009ba99c34d071a0
     original_message: Preserve SDK contract fixes and standalone package checks
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - pyproject.toml
       - src/harbor_client/api_keys/client.py
@@ -260,7 +266,7 @@ patches:
       - src/harbor_client/types/utils/cast_models.py
     patch_content: |
       diff --git a/pyproject.toml b/pyproject.toml
-      index 62c69fa..18d2372 100644
+      index 3e19ab2..64b8ff3 100644
       --- a/pyproject.toml
       +++ b/pyproject.toml
       @@ -1,3 +1,9 @@
@@ -275,7 +281,7 @@ patches:
        build-backend = "setuptools.build_meta"
       @@ -6,8 +12,8 @@ build-backend = "setuptools.build_meta"
        name = "harbor-framework-client"
-       version = "0.12.0"
+       version = "0.13.0"
        description = """Typed synchronous and asynchronous clients for the Harbor API."""
       -readme = "PyPI_README.md"
       -requires-python = ">=3.9"
@@ -352,10 +358,10 @@ patches:
            additional_headers: typing.Dict[str, typing.Any]
            additional_query_parameters: typing.Dict[str, typing.Any]
       diff --git a/src/harbor_client/jobs/client.py b/src/harbor_client/jobs/client.py
-      index 33c34aa..aa4648d 100644
+      index 28a3385..e08edee 100644
       --- a/src/harbor_client/jobs/client.py
       +++ b/src/harbor_client/jobs/client.py
-      @@ -1256,6 +1256,7 @@ class JobsClient(BaseService):
+      @@ -1262,6 +1262,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobSummary]
                """
@@ -363,7 +369,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_optional().validate(state, "state")
-      @@ -1328,9 +1329,6 @@ class JobsClient(BaseService):
+      @@ -1334,9 +1335,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -373,7 +379,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1516,6 +1514,7 @@ class JobsClient(BaseService):
+      @@ -1522,6 +1520,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobTaskSummary]
                """
@@ -381,7 +387,7 @@ patches:
        
                Validator(str).validate(job_id, "job_id")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1576,9 +1575,6 @@ class JobsClient(BaseService):
+      @@ -1582,9 +1581,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -391,7 +397,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1779,9 +1775,6 @@ class JobsClient(BaseService):
+      @@ -1785,9 +1781,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -401,7 +407,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -2692,7 +2685,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2702,7 +2695,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -414,7 +420,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2782,7 +2779,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2792,7 +2789,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -427,7 +433,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2858,7 +2859,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2868,7 +2869,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -538,7 +544,7 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/net/transport/serializer.py b/src/harbor_client/net/transport/serializer.py
-      index 97e9571..9c0e0cf 100644
+      index c9bddcf..d8b1bc6 100644
       --- a/src/harbor_client/net/transport/serializer.py
       +++ b/src/harbor_client/net/transport/serializer.py
       @@ -481,7 +481,7 @@ class Serializer:
@@ -729,10 +735,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/trials/client.py b/src/harbor_client/trials/client.py
-      index c099a83..03940d9 100644
+      index e685e4f..7700007 100644
       --- a/src/harbor_client/trials/client.py
       +++ b/src/harbor_client/trials/client.py
-      @@ -358,6 +358,7 @@ class TrialsClient(BaseService):
+      @@ -389,6 +389,7 @@ class TrialsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -740,7 +746,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -458,9 +459,6 @@ class TrialsClient(BaseService):
+      @@ -501,9 +502,6 @@ class TrialsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -750,7 +756,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1821,7 +1819,11 @@ class AsyncTrialsClient(TrialsClient):
+      @@ -2003,7 +2001,11 @@ class AsyncTrialsClient(TrialsClient):
                )
        
                async def _paginate():
@@ -904,7 +910,7 @@ patches:
 
         [project]
         name = "harbor-framework-client"
-        version = "0.12.0"
+        version = "0.13.0"
         description = """Typed synchronous and asynchronous clients for the Harbor API."""
         readme = "README.md"
         requires-python = ">=3.12"
@@ -1452,6 +1458,7 @@ patches:
         from ..types.utils.sentinel import SENTINEL
         from ..types.utils.cast_models import cast_models
         from ..types.utils.base_model import construct_lenient
+        from ..types.operation import Operation_adapter
         from ..types.jobs_submit_response import JobsSubmitResponse_adapter
         from ..types.jobs_list_tasks_bad_request_response import (
             JobsListTasksBadRequestResponse_adapter,
@@ -1500,12 +1507,12 @@ patches:
             JobTaskSummary,
             JobTrialStatusItem,
             NotFoundEncoded,
+            Operation,
             RenameJobResponse,
             ResultJobCreate,
             ResultJobCreateVisibility,
             RunState,
             ServiceUnavailableEncoded,
-            StorageCopyResult,
             StorageDownload,
             SubmitJobRequest,
             SubmitJobRequestConfig,
@@ -2381,22 +2388,26 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> StorageCopyResult:
-                """copy
+            ) -> Operation:
+                """Copy the snapshot and its stored objects asynchronously. Use Idempotency-Key to retry without starting another copy after completion.
 
                 :param request_body: The request body.
                 :type request_body: JobsCopyRequest
                 :param source_job_id: source_job_id
                 :type source_job_id: str
+                :param idempotency_key: idempotency_key, defaults to None
+                :type idempotency_key: str, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: StorageCopyResult
+                :rtype: Operation
                 """
 
                 Validator(str).validate(source_job_id, "source_job_id")
+                Validator(str).is_optional().validate(idempotency_key, "idempotency_key")
 
                 resolved_config = self._get_resolved_config(self._copy_config, request_options)
 
@@ -2423,6 +2434,7 @@ patches:
                     .add_header(
                         "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
                     )
+                    .add_header("idempotency-key", idempotency_key)
                     .add_path("source_job_id", source_job_id)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
@@ -2442,9 +2454,9 @@ patches:
                     None
                     if response in (b"", "")
                     else (
-                        StorageCopyResult.model_validate(response)
+                        Operation_adapter.validate_python(response)
                         if should_validate_response(resolved_config)
-                        else construct_lenient(StorageCopyResult, response)
+                        else construct_lenient(Operation, response)
                     )
                 )
 
@@ -3542,8 +3554,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[StorageCopyResult]:
+            ) -> HttpResponse[Operation]:
                 data = JobsClient.copy(
                     self._client,
                     source_job_id,
@@ -3554,6 +3567,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -4026,8 +4040,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> Awaitable[StorageCopyResult]:  # type: ignore[override]
+            ) -> Awaitable[Operation]:  # type: ignore[override]
                 return to_async(super().copy)(
                     source_job_id,
                     **dict[str, Any](
@@ -4037,6 +4052,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -4529,8 +4545,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[StorageCopyResult]:
+            ) -> HttpResponse[Operation]:
                 data = await AsyncJobsClient.copy(
                     self._client,
                     source_job_id,
@@ -4541,6 +4558,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -6695,14 +6713,14 @@ patches:
                 self.errors: dict[int, ApiError] = {}
                 self.config: Optional["SdkConfig"] = config
 
-                self.headers["User-Agent"] = "harbor-framework-client/0.12.0"
+                self.headers["User-Agent"] = "harbor-framework-client/0.13.0"
                 self.headers["X-Fern-Language"] = "Python"
                 self.headers["X-Fern-Runtime"] = f"python/{platform.python_version()}"
                 self.headers["X-Fern-Platform"] = (
                     f"{platform.system().lower()}/{platform.release()}"
                 )
                 self.headers["X-Fern-SDK-Name"] = "harbor-framework-client"
-                self.headers["X-Fern-SDK-Version"] = "0.12.0"
+                self.headers["X-Fern-SDK-Version"] = "0.13.0"
 
                 # Apply default headers, FIRST contributor of a header name winning (FSDK-1671).
                 #
@@ -12690,10 +12708,12 @@ patches:
         from ..types.trials_list_bad_request_response import (
             TrialsListBadRequestResponse_adapter,
         )
+        from ..types.operation import Operation_adapter
         from ..types import (
             BadGatewayEncoded,
             BadRequestEncoded,
             CancelTrialRequest,
+            CancelTrialsRequest,
             ConflictEncoded,
             CreatedResultTrial,
             ForbiddenEncoded,
@@ -12701,13 +12721,13 @@ patches:
             GoneEncoded,
             InternalServerErrorEncoded,
             NotFoundEncoded,
+            Operation,
             ResultModelUsage,
             ResultTrialCreate,
             ResultTrialCreateAgent,
             RetryTrialResponse,
             RunState,
             ServiceUnavailableEncoded,
-            StorageCopyResult,
             StorageDownload,
             TooManyRequestsEncoded,
             TrialArtifactType,
@@ -12721,6 +12741,7 @@ patches:
             TrialsGetFiltersRequestField,
             TrialsGetFiltersRequestOutcome,
             TrialsGetFiltersRequestRetried,
+            TrialsGetFiltersRequestScope,
             TrialsGetFiltersRequestTerminal,
             TrialsGetOptionsRequestAttempts,
             TrialsGetOptionsRequestFailedOnly,
@@ -12730,8 +12751,10 @@ patches:
             TrialsListBadRequestResponse,
             TrialsListRequestAttempts,
             TrialsListRequestFailedOnly,
+            TrialsListRequestIncludeTotal,
             TrialsListRequestOutcome,
             TrialsListRequestRetried,
+            TrialsListRequestScope,
             TrialsListRequestSort,
             TrialsListRequestTerminal,
             TrialsPauseResponse,
@@ -12771,6 +12794,7 @@ patches:
                 self._get_options_config: SdkConfig = {}
                 self._pause_config: SdkConfig = {}
                 self._resume_config: SdkConfig = {}
+                self._cancel_trials_config: SdkConfig = {}
                 self._cancel_config: SdkConfig = {}
                 self._retry_config: SdkConfig = {}
                 self._get_artifact_download_config: SdkConfig = {}
@@ -12844,6 +12868,16 @@ patches:
                 :return: The service instance for method chaining.
                 """
                 self._resume_config = config
+                return self
+
+            def set_cancel_trials_config(self, config: SdkConfig):
+                """
+                Sets method-level configuration for cancel_trials.
+
+                :param SdkConfig config: Configuration dictionary to override service-level defaults.
+                :return: The service instance for method chaining.
+                """
+                self._cancel_trials_config = config
                 return self
 
             def set_cancel_config(self, config: SdkConfig):
@@ -12973,10 +13007,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> SyncPager[TrialSummary]:
                 """list
@@ -13025,6 +13064,8 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: TrialsListRequestScope, optional
                 :param page_size: page_size, defaults to None
                 :type page_size: str, optional
                 :param cursor: cursor, defaults to None
@@ -13033,6 +13074,14 @@ patches:
                 :type sort: TrialsListRequestSort, optional
                 :param reward_key: reward_key, defaults to None
                 :type reward_key: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param organization_id: organization_id, defaults to None
+                :type organization_id: str, optional
+                :param include_total: include_total, defaults to None
+                :type include_total: TrialsListRequestIncludeTotal, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -13075,10 +13124,17 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(TrialsListRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(page_size, "page_size")
                 Validator(str).is_optional().validate(cursor, "cursor")
                 Validator(TrialsListRequestSort).is_optional().validate(sort, "sort")
                 Validator(str).is_optional().validate(reward_key, "reward_key")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(str).is_optional().validate(organization_id, "organization_id")
+                Validator(TrialsListRequestIncludeTotal).is_optional().validate(
+                    include_total, "include_total"
+                )
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
@@ -13117,10 +13173,15 @@ patches:
                             .add_query("job_id", job_id)
                             .add_query("job_ids", job_ids)
                             .add_query("collection_ids", collection_ids)
+                            .add_query("scope", scope)
                             .add_query("page_size", page_size)
                             .add_query("cursor", cursor)
                             .add_query("sort", sort)
                             .add_query("reward_key", reward_key)
+                            .add_query("domain", domain)
+                            .add_query("interface", interface)
+                            .add_query("organization_id", organization_id)
+                            .add_query("include_total", include_total)
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
@@ -13284,7 +13345,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> TrialFilterValuesResponse:
                 """get_filters
@@ -13335,8 +13400,16 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: TrialsGetFiltersRequestScope, optional
                 :param limit: limit, defaults to None
                 :type limit: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param organization_id: organization_id, defaults to None
+                :type organization_id: str, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -13383,7 +13456,11 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(TrialsGetFiltersRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(limit, "limit")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(str).is_optional().validate(organization_id, "organization_id")
 
                 resolved_config = self._get_resolved_config(
                     self._get_filters_config, request_options
@@ -13420,8 +13497,12 @@ patches:
                     .add_query("job_id", job_id)
                     .add_query("job_ids", job_ids)
                     .add_query("collection_ids", collection_ids)
+                    .add_query("scope", scope)
                     .add_query("field", field)
                     .add_query("limit", limit)
+                    .add_query("domain", domain)
+                    .add_query("interface", interface)
+                    .add_query("organization_id", organization_id)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -13751,6 +13832,69 @@ patches:
                 )
 
             @cast_models
+            def cancel_trials(
+                self,
+                *,
+                request: CancelTrialsRequest,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> Operation:
+                """Cancel trials asynchronously. Supply either explicit trial IDs or a job filter. Filters apply to the latest attempt of each trial before any other conditions.
+
+                :param request_body: The request body.
+                :type request_body: CancelTrialsRequest
+                :param idempotency_key: idempotency_key, defaults to None
+                :type idempotency_key: str, optional
+                ...
+                :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+                ...
+                :return: The parsed response data.
+                :rtype: Operation
+                """
+
+                Validator(str).is_optional().validate(idempotency_key, "idempotency_key")
+
+                resolved_config = self._get_resolved_config(
+                    self._cancel_trials_config, request_options
+                )
+
+                request_body = request
+                Validator(CancelTrialsRequest).validate(request_body, "request_body")
+                serialized_request = (
+                    Serializer(
+                        f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/trials/cancel",
+                        [self.get_access_token(resolved_config)],
+                        resolved_config,
+                    )
+                    .add_header(
+                        "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+                    )
+                    .add_header("idempotency-key", idempotency_key)
+                    .add_error(401, UnauthorizedEncoded)
+                    .add_error(403, ForbiddenEncoded)
+                    .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
+                    .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
+                    .serialize()
+                    .set_method("POST")
+                    .set_body(request_body)
+                )
+
+                response, status, content = self.send_request(serialized_request)
+                return (
+                    None
+                    if response in (b"", "")
+                    else (
+                        Operation_adapter.validate_python(response)
+                        if should_validate_response(resolved_config)
+                        else construct_lenient(Operation, response)
+                    )
+                )
+
+            @cast_models
             def cancel(
                 self,
                 trial_id: str,
@@ -13953,22 +14097,26 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> StorageCopyResult:
-                """copy
+            ) -> Operation:
+                """Copy the snapshot and its stored objects asynchronously. Use Idempotency-Key to retry without starting another copy after completion.
 
                 :param request_body: The request body.
                 :type request_body: TrialsCopyRequest
                 :param source_trial_id: source_trial_id
                 :type source_trial_id: str
+                :param idempotency_key: idempotency_key, defaults to None
+                :type idempotency_key: str, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: StorageCopyResult
+                :rtype: Operation
                 """
 
                 Validator(str).validate(source_trial_id, "source_trial_id")
+                Validator(str).is_optional().validate(idempotency_key, "idempotency_key")
 
                 resolved_config = self._get_resolved_config(self._copy_config, request_options)
 
@@ -13995,6 +14143,7 @@ patches:
                     .add_header(
                         "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
                     )
+                    .add_header("idempotency-key", idempotency_key)
                     .add_path("source_trial_id", source_trial_id)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
@@ -14014,9 +14163,9 @@ patches:
                     None
                     if response in (b"", "")
                     else (
-                        StorageCopyResult.model_validate(response)
+                        Operation_adapter.validate_python(response)
                         if should_validate_response(resolved_config)
-                        else construct_lenient(StorageCopyResult, response)
+                        else construct_lenient(Operation, response)
                     )
                 )
 
@@ -14065,10 +14214,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[SyncPager[TrialSummary]]:
                 data = TrialsClient.list(
@@ -14099,10 +14253,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14198,7 +14357,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = TrialsClient.get_filters(
@@ -14230,7 +14393,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14334,6 +14501,27 @@ patches:
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
+            def cancel_trials(
+                self,
+                *,
+                request: CancelTrialsRequest,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[Operation]:
+                data = TrialsClient.cancel_trials(
+                    self._client,
+                    request=request,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"idempotency_key": idempotency_key}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
+
             def cancel(
                 self,
                 trial_id: str,
@@ -14390,8 +14578,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[StorageCopyResult]:
+            ) -> HttpResponse[Operation]:
                 data = TrialsClient.copy(
                     self._client,
                     source_trial_id,
@@ -14402,6 +14591,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14455,10 +14645,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
@@ -14488,10 +14683,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14594,7 +14794,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> Awaitable[TrialFilterValuesResponse]:  # type: ignore[override]
                 return to_async(super().get_filters)(
@@ -14625,7 +14829,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14718,6 +14926,25 @@ patches:
                     trial_id, idempotency_key=idempotency_key, request_options=request_options
                 )
 
+            def cancel_trials(
+                self,
+                *,
+                request: CancelTrialsRequest,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> Awaitable[Operation]:  # type: ignore[override]
+                return to_async(super().cancel_trials)(
+                    request=request,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"idempotency_key": idempotency_key}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+
             def cancel(
                 self,
                 trial_id: str,
@@ -14764,8 +14991,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> Awaitable[StorageCopyResult]:  # type: ignore[override]
+            ) -> Awaitable[Operation]:  # type: ignore[override]
                 return to_async(super().copy)(
                     source_trial_id,
                     **dict[str, Any](
@@ -14775,6 +15003,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14825,10 +15054,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[AsyncPager[TrialSummary]]:
                 data = AsyncTrialsClient.list(
@@ -14859,10 +15093,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -14958,7 +15197,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = await AsyncTrialsClient.get_filters(
@@ -14990,7 +15233,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -15094,6 +15341,27 @@ patches:
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
+            async def cancel_trials(
+                self,
+                *,
+                request: CancelTrialsRequest,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[Operation]:
+                data = await AsyncTrialsClient.cancel_trials(
+                    self._client,
+                    request=request,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"idempotency_key": idempotency_key}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
+
             async def cancel(
                 self,
                 trial_id: str,
@@ -15150,8 +15418,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[StorageCopyResult]:
+            ) -> HttpResponse[Operation]:
                 data = await AsyncTrialsClient.copy(
                     self._client,
                     source_trial_id,
@@ -15162,6 +15431,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -16506,11 +16776,11 @@ patches:
             return cast(F, wrapper)
     user_owned: true
   - id: patch-54e30fcc
-    content_hash: sha256:a7c1f0a152995c2601518fa17c98884f94f47aa50fb3812e60f1b5831323d6e7
+    content_hash: sha256:6d2d774beb9737767d406f9bca9860263fbe895c4f847a30bf23f1faf32478bd
     original_commit: 54e30fcc2e70a5a25ca8ce220dff7fec9d3ac537
     original_message: Align typed execution controls and rollout cursor behavior
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/types/jobs_submit_response.py
@@ -16518,10 +16788,10 @@ patches:
       - src/harbor_client/types/trial_detail.py
     patch_content: |
       diff --git a/src/harbor_client/rollouts/client.py b/src/harbor_client/rollouts/client.py
-      index c555f8b..057870d 100644
+      index d780b56..e061bde 100644
       --- a/src/harbor_client/rollouts/client.py
       +++ b/src/harbor_client/rollouts/client.py
-      @@ -313,6 +313,7 @@ class RolloutsClient(BaseService):
+      @@ -328,6 +328,7 @@ class RolloutsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -16529,7 +16799,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -413,9 +414,6 @@ class RolloutsClient(BaseService):
+      @@ -438,9 +439,6 @@ class RolloutsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -16539,7 +16809,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1431,7 +1429,11 @@ class AsyncRolloutsClient(RolloutsClient):
+      @@ -1493,7 +1491,11 @@ class AsyncRolloutsClient(RolloutsClient):
                )
        
                async def _paginate():
@@ -16624,6 +16894,7 @@ patches:
             RolloutsGetFiltersRequestField,
             RolloutsGetFiltersRequestOutcome,
             RolloutsGetFiltersRequestRetried,
+            RolloutsGetFiltersRequestScope,
             RolloutsGetFiltersRequestTerminal,
             RolloutsGetOptionsRequestAttempts,
             RolloutsGetOptionsRequestFailedOnly,
@@ -16633,8 +16904,10 @@ patches:
             RolloutsListBadRequestResponse,
             RolloutsListRequestAttempts,
             RolloutsListRequestFailedOnly,
+            RolloutsListRequestIncludeTotal,
             RolloutsListRequestOutcome,
             RolloutsListRequestRetried,
+            RolloutsListRequestScope,
             RolloutsListRequestSort,
             RolloutsListRequestTerminal,
             RunState,
@@ -16847,10 +17120,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> SyncPager[TrialSummary]:
                 """list
@@ -16899,6 +17176,8 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: RolloutsListRequestScope, optional
                 :param page_size: page_size, defaults to None
                 :type page_size: str, optional
                 :param cursor: cursor, defaults to None
@@ -16907,6 +17186,12 @@ patches:
                 :type sort: RolloutsListRequestSort, optional
                 :param reward_key: reward_key, defaults to None
                 :type reward_key: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param include_total: include_total, defaults to None
+                :type include_total: RolloutsListRequestIncludeTotal, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -16949,10 +17234,16 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(RolloutsListRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(page_size, "page_size")
                 Validator(str).is_optional().validate(cursor, "cursor")
                 Validator(RolloutsListRequestSort).is_optional().validate(sort, "sort")
                 Validator(str).is_optional().validate(reward_key, "reward_key")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(RolloutsListRequestIncludeTotal).is_optional().validate(
+                    include_total, "include_total"
+                )
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
@@ -16991,10 +17282,14 @@ patches:
                             .add_query("job_id", job_id)
                             .add_query("job_ids", job_ids)
                             .add_query("collection_ids", collection_ids)
+                            .add_query("scope", scope)
                             .add_query("page_size", page_size)
                             .add_query("cursor", cursor)
                             .add_query("sort", sort)
                             .add_query("reward_key", reward_key)
+                            .add_query("domain", domain)
+                            .add_query("interface", interface)
+                            .add_query("include_total", include_total)
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
@@ -17051,7 +17346,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> TrialFilterValuesResponse:
                 """get_filters
@@ -17102,8 +17400,14 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: RolloutsGetFiltersRequestScope, optional
                 :param limit: limit, defaults to None
                 :type limit: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -17150,7 +17454,10 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(RolloutsGetFiltersRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(limit, "limit")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
 
                 resolved_config = self._get_resolved_config(
                     self._get_filters_config, request_options
@@ -17187,8 +17494,11 @@ patches:
                     .add_query("job_id", job_id)
                     .add_query("job_ids", job_ids)
                     .add_query("collection_ids", collection_ids)
+                    .add_query("scope", scope)
                     .add_query("field", field)
                     .add_query("limit", limit)
+                    .add_query("domain", domain)
+                    .add_query("interface", interface)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -17697,10 +18007,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[SyncPager[TrialSummary]]:
                 data = RolloutsClient.list(
@@ -17731,10 +18045,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -17769,7 +18087,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = RolloutsClient.get_filters(
@@ -17801,7 +18122,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -17984,10 +18308,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
@@ -18017,10 +18345,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -18064,7 +18396,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> Awaitable[TrialFilterValuesResponse]:  # type: ignore[override]
                 return to_async(super().get_filters)(
@@ -18095,7 +18430,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -18259,10 +18597,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[AsyncPager[TrialSummary]]:
                 data = AsyncRolloutsClient.list(
@@ -18293,10 +18635,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -18331,7 +18677,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = await AsyncRolloutsClient.get_filters(
@@ -18363,7 +18712,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -18664,7 +19016,7 @@ patches:
     original_commit: 7c950c27c3f8157028cedf5326ca844a31a54e66
     original_message: Preserve nullable reward-map entries in execution responses
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/types/trial_detail.py
       - src/harbor_client/types/trial_summary.py
@@ -18914,7 +19266,7 @@ patches:
     original_commit: 081259ba6a8b25cae8c12b2fec964f9eaacab618
     original_message: Preserve nullable RewardValue exports and package typing marker
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/types/reward_value.py
     patch_content: |
@@ -18934,21 +19286,21 @@ patches:
         RewardValue = Optional[float]
     user_owned: true
   - id: patch-bcfdf292
-    content_hash: sha256:21a718e229486be94839739869f5d26549a03d8f98911b3c42ec06b85d56a601
+    content_hash: sha256:e331b48933c2736e3c45704c0b32e23242aae6bbd4261867c7ed38ed367a2c87
     original_commit: bcfdf29264deb0ec4b0f35fdda0a397f93913e94
     original_message: Keep native service ordering and limit Replay edits to pager fixes
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/jobs/client.py
       - src/harbor_client/rollouts/client.py
       - src/harbor_client/trials/client.py
     patch_content: |
       diff --git a/src/harbor_client/jobs/client.py b/src/harbor_client/jobs/client.py
-      index 33c34aa..aa4648d 100644
+      index 28a3385..e08edee 100644
       --- a/src/harbor_client/jobs/client.py
       +++ b/src/harbor_client/jobs/client.py
-      @@ -1256,6 +1256,7 @@ class JobsClient(BaseService):
+      @@ -1262,6 +1262,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobSummary]
                """
@@ -18956,7 +19308,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_optional().validate(state, "state")
-      @@ -1328,9 +1329,6 @@ class JobsClient(BaseService):
+      @@ -1334,9 +1335,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -18966,7 +19318,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1516,6 +1514,7 @@ class JobsClient(BaseService):
+      @@ -1522,6 +1520,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobTaskSummary]
                """
@@ -18974,7 +19326,7 @@ patches:
        
                Validator(str).validate(job_id, "job_id")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1576,9 +1575,6 @@ class JobsClient(BaseService):
+      @@ -1582,9 +1581,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -18984,7 +19336,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1779,9 +1775,6 @@ class JobsClient(BaseService):
+      @@ -1785,9 +1781,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -18994,7 +19346,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -2692,7 +2685,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2702,7 +2695,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -19007,7 +19359,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2782,7 +2779,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2792,7 +2789,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -19020,7 +19372,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2858,7 +2859,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2868,7 +2869,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -19034,10 +19386,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/rollouts/client.py b/src/harbor_client/rollouts/client.py
-      index c555f8b..057870d 100644
+      index d780b56..e061bde 100644
       --- a/src/harbor_client/rollouts/client.py
       +++ b/src/harbor_client/rollouts/client.py
-      @@ -313,6 +313,7 @@ class RolloutsClient(BaseService):
+      @@ -328,6 +328,7 @@ class RolloutsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -19045,7 +19397,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -413,9 +414,6 @@ class RolloutsClient(BaseService):
+      @@ -438,9 +439,6 @@ class RolloutsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -19055,7 +19407,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1431,7 +1429,11 @@ class AsyncRolloutsClient(RolloutsClient):
+      @@ -1493,7 +1491,11 @@ class AsyncRolloutsClient(RolloutsClient):
                )
        
                async def _paginate():
@@ -19069,10 +19421,10 @@ patches:
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
       diff --git a/src/harbor_client/trials/client.py b/src/harbor_client/trials/client.py
-      index c099a83..03940d9 100644
+      index e685e4f..7700007 100644
       --- a/src/harbor_client/trials/client.py
       +++ b/src/harbor_client/trials/client.py
-      @@ -358,6 +358,7 @@ class TrialsClient(BaseService):
+      @@ -389,6 +389,7 @@ class TrialsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[TrialSummary]
                """
@@ -19080,7 +19432,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_array().is_optional().validate(state, "state")
-      @@ -458,9 +459,6 @@ class TrialsClient(BaseService):
+      @@ -501,9 +502,6 @@ class TrialsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -19090,7 +19442,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1821,7 +1819,11 @@ class AsyncTrialsClient(TrialsClient):
+      @@ -2003,7 +2001,11 @@ class AsyncTrialsClient(TrialsClient):
                )
        
                async def _paginate():
@@ -19111,6 +19463,7 @@ patches:
         from ..types.utils.sentinel import SENTINEL
         from ..types.utils.cast_models import cast_models
         from ..types.utils.base_model import construct_lenient
+        from ..types.operation import Operation_adapter
         from ..types.jobs_submit_response import JobsSubmitResponse_adapter
         from ..types.jobs_list_tasks_bad_request_response import (
             JobsListTasksBadRequestResponse_adapter,
@@ -19159,12 +19512,12 @@ patches:
             JobTaskSummary,
             JobTrialStatusItem,
             NotFoundEncoded,
+            Operation,
             RenameJobResponse,
             ResultJobCreate,
             ResultJobCreateVisibility,
             RunState,
             ServiceUnavailableEncoded,
-            StorageCopyResult,
             StorageDownload,
             SubmitJobRequest,
             SubmitJobRequestConfig,
@@ -20040,22 +20393,26 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> StorageCopyResult:
-                """copy
+            ) -> Operation:
+                """Copy the snapshot and its stored objects asynchronously. Use Idempotency-Key to retry without starting another copy after completion.
 
                 :param request_body: The request body.
                 :type request_body: JobsCopyRequest
                 :param source_job_id: source_job_id
                 :type source_job_id: str
+                :param idempotency_key: idempotency_key, defaults to None
+                :type idempotency_key: str, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: StorageCopyResult
+                :rtype: Operation
                 """
 
                 Validator(str).validate(source_job_id, "source_job_id")
+                Validator(str).is_optional().validate(idempotency_key, "idempotency_key")
 
                 resolved_config = self._get_resolved_config(self._copy_config, request_options)
 
@@ -20082,6 +20439,7 @@ patches:
                     .add_header(
                         "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
                     )
+                    .add_header("idempotency-key", idempotency_key)
                     .add_path("source_job_id", source_job_id)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
@@ -20101,9 +20459,9 @@ patches:
                     None
                     if response in (b"", "")
                     else (
-                        StorageCopyResult.model_validate(response)
+                        Operation_adapter.validate_python(response)
                         if should_validate_response(resolved_config)
-                        else construct_lenient(StorageCopyResult, response)
+                        else construct_lenient(Operation, response)
                     )
                 )
 
@@ -21201,8 +21559,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[StorageCopyResult]:
+            ) -> HttpResponse[Operation]:
                 data = JobsClient.copy(
                     self._client,
                     source_job_id,
@@ -21213,6 +21572,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -21685,8 +22045,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> Awaitable[StorageCopyResult]:  # type: ignore[override]
+            ) -> Awaitable[Operation]:  # type: ignore[override]
                 return to_async(super().copy)(
                     source_job_id,
                     **dict[str, Any](
@@ -21696,6 +22057,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -22188,8 +22550,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[StorageCopyResult]:
+            ) -> HttpResponse[Operation]:
                 data = await AsyncJobsClient.copy(
                     self._client,
                     source_job_id,
@@ -22200,6 +22563,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -22525,6 +22889,7 @@ patches:
             RolloutsGetFiltersRequestField,
             RolloutsGetFiltersRequestOutcome,
             RolloutsGetFiltersRequestRetried,
+            RolloutsGetFiltersRequestScope,
             RolloutsGetFiltersRequestTerminal,
             RolloutsGetOptionsRequestAttempts,
             RolloutsGetOptionsRequestFailedOnly,
@@ -22534,8 +22899,10 @@ patches:
             RolloutsListBadRequestResponse,
             RolloutsListRequestAttempts,
             RolloutsListRequestFailedOnly,
+            RolloutsListRequestIncludeTotal,
             RolloutsListRequestOutcome,
             RolloutsListRequestRetried,
+            RolloutsListRequestScope,
             RolloutsListRequestSort,
             RolloutsListRequestTerminal,
             RunState,
@@ -22748,10 +23115,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> SyncPager[TrialSummary]:
                 """list
@@ -22800,6 +23171,8 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: RolloutsListRequestScope, optional
                 :param page_size: page_size, defaults to None
                 :type page_size: str, optional
                 :param cursor: cursor, defaults to None
@@ -22808,6 +23181,12 @@ patches:
                 :type sort: RolloutsListRequestSort, optional
                 :param reward_key: reward_key, defaults to None
                 :type reward_key: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param include_total: include_total, defaults to None
+                :type include_total: RolloutsListRequestIncludeTotal, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -22850,10 +23229,16 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(RolloutsListRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(page_size, "page_size")
                 Validator(str).is_optional().validate(cursor, "cursor")
                 Validator(RolloutsListRequestSort).is_optional().validate(sort, "sort")
                 Validator(str).is_optional().validate(reward_key, "reward_key")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(RolloutsListRequestIncludeTotal).is_optional().validate(
+                    include_total, "include_total"
+                )
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
@@ -22892,10 +23277,14 @@ patches:
                             .add_query("job_id", job_id)
                             .add_query("job_ids", job_ids)
                             .add_query("collection_ids", collection_ids)
+                            .add_query("scope", scope)
                             .add_query("page_size", page_size)
                             .add_query("cursor", cursor)
                             .add_query("sort", sort)
                             .add_query("reward_key", reward_key)
+                            .add_query("domain", domain)
+                            .add_query("interface", interface)
+                            .add_query("include_total", include_total)
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
@@ -22952,7 +23341,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> TrialFilterValuesResponse:
                 """get_filters
@@ -23003,8 +23395,14 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: RolloutsGetFiltersRequestScope, optional
                 :param limit: limit, defaults to None
                 :type limit: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -23051,7 +23449,10 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(RolloutsGetFiltersRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(limit, "limit")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
 
                 resolved_config = self._get_resolved_config(
                     self._get_filters_config, request_options
@@ -23088,8 +23489,11 @@ patches:
                     .add_query("job_id", job_id)
                     .add_query("job_ids", job_ids)
                     .add_query("collection_ids", collection_ids)
+                    .add_query("scope", scope)
                     .add_query("field", field)
                     .add_query("limit", limit)
+                    .add_query("domain", domain)
+                    .add_query("interface", interface)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -23598,10 +24002,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[SyncPager[TrialSummary]]:
                 data = RolloutsClient.list(
@@ -23632,10 +24040,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -23670,7 +24082,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = RolloutsClient.get_filters(
@@ -23702,7 +24117,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -23885,10 +24303,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
@@ -23918,10 +24340,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -23965,7 +24391,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> Awaitable[TrialFilterValuesResponse]:  # type: ignore[override]
                 return to_async(super().get_filters)(
@@ -23996,7 +24425,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -24160,10 +24592,14 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: RolloutsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                include_total: RolloutsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[AsyncPager[TrialSummary]]:
                 data = AsyncRolloutsClient.list(
@@ -24194,10 +24630,14 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -24232,7 +24672,10 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: RolloutsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = await AsyncRolloutsClient.get_filters(
@@ -24264,7 +24707,10 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -24413,10 +24859,12 @@ patches:
         from ..types.trials_list_bad_request_response import (
             TrialsListBadRequestResponse_adapter,
         )
+        from ..types.operation import Operation_adapter
         from ..types import (
             BadGatewayEncoded,
             BadRequestEncoded,
             CancelTrialRequest,
+            CancelTrialsRequest,
             ConflictEncoded,
             CreatedResultTrial,
             ForbiddenEncoded,
@@ -24424,13 +24872,13 @@ patches:
             GoneEncoded,
             InternalServerErrorEncoded,
             NotFoundEncoded,
+            Operation,
             ResultModelUsage,
             ResultTrialCreate,
             ResultTrialCreateAgent,
             RetryTrialResponse,
             RunState,
             ServiceUnavailableEncoded,
-            StorageCopyResult,
             StorageDownload,
             TooManyRequestsEncoded,
             TrialArtifactType,
@@ -24444,6 +24892,7 @@ patches:
             TrialsGetFiltersRequestField,
             TrialsGetFiltersRequestOutcome,
             TrialsGetFiltersRequestRetried,
+            TrialsGetFiltersRequestScope,
             TrialsGetFiltersRequestTerminal,
             TrialsGetOptionsRequestAttempts,
             TrialsGetOptionsRequestFailedOnly,
@@ -24453,8 +24902,10 @@ patches:
             TrialsListBadRequestResponse,
             TrialsListRequestAttempts,
             TrialsListRequestFailedOnly,
+            TrialsListRequestIncludeTotal,
             TrialsListRequestOutcome,
             TrialsListRequestRetried,
+            TrialsListRequestScope,
             TrialsListRequestSort,
             TrialsListRequestTerminal,
             TrialsPauseResponse,
@@ -24494,6 +24945,7 @@ patches:
                 self._get_options_config: SdkConfig = {}
                 self._pause_config: SdkConfig = {}
                 self._resume_config: SdkConfig = {}
+                self._cancel_trials_config: SdkConfig = {}
                 self._cancel_config: SdkConfig = {}
                 self._retry_config: SdkConfig = {}
                 self._get_artifact_download_config: SdkConfig = {}
@@ -24567,6 +25019,16 @@ patches:
                 :return: The service instance for method chaining.
                 """
                 self._resume_config = config
+                return self
+
+            def set_cancel_trials_config(self, config: SdkConfig):
+                """
+                Sets method-level configuration for cancel_trials.
+
+                :param SdkConfig config: Configuration dictionary to override service-level defaults.
+                :return: The service instance for method chaining.
+                """
+                self._cancel_trials_config = config
                 return self
 
             def set_cancel_config(self, config: SdkConfig):
@@ -24696,10 +25158,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> SyncPager[TrialSummary]:
                 """list
@@ -24748,6 +25215,8 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: TrialsListRequestScope, optional
                 :param page_size: page_size, defaults to None
                 :type page_size: str, optional
                 :param cursor: cursor, defaults to None
@@ -24756,6 +25225,14 @@ patches:
                 :type sort: TrialsListRequestSort, optional
                 :param reward_key: reward_key, defaults to None
                 :type reward_key: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param organization_id: organization_id, defaults to None
+                :type organization_id: str, optional
+                :param include_total: include_total, defaults to None
+                :type include_total: TrialsListRequestIncludeTotal, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -24798,10 +25275,17 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(TrialsListRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(page_size, "page_size")
                 Validator(str).is_optional().validate(cursor, "cursor")
                 Validator(TrialsListRequestSort).is_optional().validate(sort, "sort")
                 Validator(str).is_optional().validate(reward_key, "reward_key")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(str).is_optional().validate(organization_id, "organization_id")
+                Validator(TrialsListRequestIncludeTotal).is_optional().validate(
+                    include_total, "include_total"
+                )
 
                 resolved_config = self._get_resolved_config(self._list_config, request_options)
 
@@ -24840,10 +25324,15 @@ patches:
                             .add_query("job_id", job_id)
                             .add_query("job_ids", job_ids)
                             .add_query("collection_ids", collection_ids)
+                            .add_query("scope", scope)
                             .add_query("page_size", page_size)
                             .add_query("cursor", cursor)
                             .add_query("sort", sort)
                             .add_query("reward_key", reward_key)
+                            .add_query("domain", domain)
+                            .add_query("interface", interface)
+                            .add_query("organization_id", organization_id)
+                            .add_query("include_total", include_total)
                             .add_error(401, UnauthorizedEncoded)
                             .add_error(403, ForbiddenEncoded)
                             .add_error(404, NotFoundEncoded)
@@ -25007,7 +25496,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> TrialFilterValuesResponse:
                 """get_filters
@@ -25058,8 +25551,16 @@ patches:
                 :type job_ids: List[str], optional
                 :param collection_ids: collection_ids, defaults to None
                 :type collection_ids: List[str], optional
+                :param scope: scope, defaults to None
+                :type scope: TrialsGetFiltersRequestScope, optional
                 :param limit: limit, defaults to None
                 :type limit: str, optional
+                :param domain: domain, defaults to None
+                :type domain: List[str], optional
+                :param interface: interface, defaults to None
+                :type interface: List[str], optional
+                :param organization_id: organization_id, defaults to None
+                :type organization_id: str, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
@@ -25106,7 +25607,11 @@ patches:
                 Validator(str).is_array().is_optional().validate(
                     collection_ids, "collection_ids"
                 )
+                Validator(TrialsGetFiltersRequestScope).is_optional().validate(scope, "scope")
                 Validator(str).is_optional().validate(limit, "limit")
+                Validator(str).is_array().is_optional().validate(domain, "domain")
+                Validator(str).is_array().is_optional().validate(interface, "interface")
+                Validator(str).is_optional().validate(organization_id, "organization_id")
 
                 resolved_config = self._get_resolved_config(
                     self._get_filters_config, request_options
@@ -25143,8 +25648,12 @@ patches:
                     .add_query("job_id", job_id)
                     .add_query("job_ids", job_ids)
                     .add_query("collection_ids", collection_ids)
+                    .add_query("scope", scope)
                     .add_query("field", field)
                     .add_query("limit", limit)
+                    .add_query("domain", domain)
+                    .add_query("interface", interface)
+                    .add_query("organization_id", organization_id)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
                     .add_error(404, NotFoundEncoded)
@@ -25474,6 +25983,69 @@ patches:
                 )
 
             @cast_models
+            def cancel_trials(
+                self,
+                *,
+                request: CancelTrialsRequest,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> Operation:
+                """Cancel trials asynchronously. Supply either explicit trial IDs or a job filter. Filters apply to the latest attempt of each trial before any other conditions.
+
+                :param request_body: The request body.
+                :type request_body: CancelTrialsRequest
+                :param idempotency_key: idempotency_key, defaults to None
+                :type idempotency_key: str, optional
+                ...
+                :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
+                ...
+                :return: The parsed response data.
+                :rtype: Operation
+                """
+
+                Validator(str).is_optional().validate(idempotency_key, "idempotency_key")
+
+                resolved_config = self._get_resolved_config(
+                    self._cancel_trials_config, request_options
+                )
+
+                request_body = request
+                Validator(CancelTrialsRequest).validate(request_body, "request_body")
+                serialized_request = (
+                    Serializer(
+                        f"{self._resolve_base_url(resolved_config) or HarborApiClientEnvironment.DEFAULT.url}/v1/trials/cancel",
+                        [self.get_access_token(resolved_config)],
+                        resolved_config,
+                    )
+                    .add_header(
+                        "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
+                    )
+                    .add_header("idempotency-key", idempotency_key)
+                    .add_error(401, UnauthorizedEncoded)
+                    .add_error(403, ForbiddenEncoded)
+                    .add_error(404, NotFoundEncoded)
+                    .add_error(429, TooManyRequestsEncoded)
+                    .add_error(500, InternalServerErrorEncoded)
+                    .add_error(502, BadGatewayEncoded)
+                    .add_error(503, ServiceUnavailableEncoded)
+                    .add_error(504, GatewayTimeoutEncoded)
+                    .serialize()
+                    .set_method("POST")
+                    .set_body(request_body)
+                )
+
+                response, status, content = self.send_request(serialized_request)
+                return (
+                    None
+                    if response in (b"", "")
+                    else (
+                        Operation_adapter.validate_python(response)
+                        if should_validate_response(resolved_config)
+                        else construct_lenient(Operation, response)
+                    )
+                )
+
+            @cast_models
             def cancel(
                 self,
                 trial_id: str,
@@ -25676,22 +26248,26 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> StorageCopyResult:
-                """copy
+            ) -> Operation:
+                """Copy the snapshot and its stored objects asynchronously. Use Idempotency-Key to retry without starting another copy after completion.
 
                 :param request_body: The request body.
                 :type request_body: TrialsCopyRequest
                 :param source_trial_id: source_trial_id
                 :type source_trial_id: str
+                :param idempotency_key: idempotency_key, defaults to None
+                :type idempotency_key: str, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: StorageCopyResult
+                :rtype: Operation
                 """
 
                 Validator(str).validate(source_trial_id, "source_trial_id")
+                Validator(str).is_optional().validate(idempotency_key, "idempotency_key")
 
                 resolved_config = self._get_resolved_config(self._copy_config, request_options)
 
@@ -25718,6 +26294,7 @@ patches:
                     .add_header(
                         "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
                     )
+                    .add_header("idempotency-key", idempotency_key)
                     .add_path("source_trial_id", source_trial_id)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
@@ -25737,9 +26314,9 @@ patches:
                     None
                     if response in (b"", "")
                     else (
-                        StorageCopyResult.model_validate(response)
+                        Operation_adapter.validate_python(response)
                         if should_validate_response(resolved_config)
-                        else construct_lenient(StorageCopyResult, response)
+                        else construct_lenient(Operation, response)
                     )
                 )
 
@@ -25788,10 +26365,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[SyncPager[TrialSummary]]:
                 data = TrialsClient.list(
@@ -25822,10 +26404,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -25921,7 +26508,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = TrialsClient.get_filters(
@@ -25953,7 +26544,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26057,6 +26652,27 @@ patches:
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
+            def cancel_trials(
+                self,
+                *,
+                request: CancelTrialsRequest,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[Operation]:
+                data = TrialsClient.cancel_trials(
+                    self._client,
+                    request=request,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"idempotency_key": idempotency_key}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
+
             def cancel(
                 self,
                 trial_id: str,
@@ -26113,8 +26729,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[StorageCopyResult]:
+            ) -> HttpResponse[Operation]:
                 data = TrialsClient.copy(
                     self._client,
                     source_trial_id,
@@ -26125,6 +26742,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26178,10 +26796,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> AsyncPager[TrialSummary]:  # type: ignore[override]
                 sync_pager = super().list(
@@ -26211,10 +26834,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26317,7 +26945,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> Awaitable[TrialFilterValuesResponse]:  # type: ignore[override]
                 return to_async(super().get_filters)(
@@ -26348,7 +26980,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26441,6 +27077,25 @@ patches:
                     trial_id, idempotency_key=idempotency_key, request_options=request_options
                 )
 
+            def cancel_trials(
+                self,
+                *,
+                request: CancelTrialsRequest,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> Awaitable[Operation]:  # type: ignore[override]
+                return to_async(super().cancel_trials)(
+                    request=request,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"idempotency_key": idempotency_key}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+
             def cancel(
                 self,
                 trial_id: str,
@@ -26487,8 +27142,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> Awaitable[StorageCopyResult]:  # type: ignore[override]
+            ) -> Awaitable[Operation]:  # type: ignore[override]
                 return to_async(super().copy)(
                     source_trial_id,
                     **dict[str, Any](
@@ -26498,6 +27154,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26548,10 +27205,15 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsListRequestScope = SENTINEL,
                 page_size: str = SENTINEL,
                 cursor: str = SENTINEL,
                 sort: TrialsListRequestSort = SENTINEL,
                 reward_key: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
+                include_total: TrialsListRequestIncludeTotal = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[AsyncPager[TrialSummary]]:
                 data = AsyncTrialsClient.list(
@@ -26582,10 +27244,15 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "page_size": page_size,
                                 "cursor": cursor,
                                 "sort": sort,
                                 "reward_key": reward_key,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
+                                "include_total": include_total,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26681,7 +27348,11 @@ patches:
                 job_id: str = SENTINEL,
                 job_ids: List[str] = SENTINEL,
                 collection_ids: List[str] = SENTINEL,
+                scope: TrialsGetFiltersRequestScope = SENTINEL,
                 limit: str = SENTINEL,
+                domain: List[str] = SENTINEL,
+                interface: List[str] = SENTINEL,
+                organization_id: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
             ) -> HttpResponse[TrialFilterValuesResponse]:
                 data = await AsyncTrialsClient.get_filters(
@@ -26713,7 +27384,11 @@ patches:
                                 "job_id": job_id,
                                 "job_ids": job_ids,
                                 "collection_ids": collection_ids,
+                                "scope": scope,
                                 "limit": limit,
+                                "domain": domain,
+                                "interface": interface,
+                                "organization_id": organization_id,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26817,6 +27492,27 @@ patches:
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
+            async def cancel_trials(
+                self,
+                *,
+                request: CancelTrialsRequest,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[Operation]:
+                data = await AsyncTrialsClient.cancel_trials(
+                    self._client,
+                    request=request,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"idempotency_key": idempotency_key}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
+                )
+                return HttpResponse(data=data, response=self._client._last_response)
+
             async def cancel(
                 self,
                 trial_id: str,
@@ -26873,8 +27569,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[StorageCopyResult]:
+            ) -> HttpResponse[Operation]:
                 data = await AsyncTrialsClient.copy(
                     self._client,
                     source_trial_id,
@@ -26885,6 +27582,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -26894,16 +27592,16 @@ patches:
                 return HttpResponse(data=data, response=self._client._last_response)
     user_owned: true
   - id: patch-d332059a
-    content_hash: sha256:84035b96a87deb2aaa3157ff76ac556f67bd9ad8384ef62bb23b908e30d1fef3
+    content_hash: sha256:cd16e4224d3385f3e375aad405ee1468a04f5848d3dba50ccc32d2c793a9f492
     original_commit: d332059a9eac2c02fb2fc3b50005cdea1c8b04ad
     original_message: Use one checked public client over Fern generated bases
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/base_client.py
     patch_content: |
       diff --git a/src/harbor_client/base_client.py b/src/harbor_client/base_client.py
-      index 1569fc2..436f124 100644
+      index f1251fc..f21a465 100644
       --- a/src/harbor_client/base_client.py
       +++ b/src/harbor_client/base_client.py
       @@ -1,13 +1,15 @@
@@ -26923,7 +27621,7 @@ patches:
            from .organizations.client import OrganizationsClient, AsyncOrganizationsClient
            from .packages.client import PackagesClient, AsyncPackagesClient
            from .jobs.client import JobsClient, AsyncJobsClient
-      @@ -36,8 +38,8 @@ class BaseHarborAPIClient(BaseService):
+      @@ -37,8 +39,8 @@ class BaseHarborAPIClient(BaseService):
                *,
                token: Optional[Union[str, Callable[[], str]]] = None,
                harbor_api_version: str,
@@ -26934,7 +27632,7 @@ patches:
                headers: Optional[Dict[str, str]] = None,
                timeout: Optional[float] = None,
                timeout_ms: Optional[int] = None,
-      @@ -54,7 +56,7 @@ class BaseHarborAPIClient(BaseService):
+      @@ -55,7 +57,7 @@ class BaseHarborAPIClient(BaseService):
                    base_url = environment
                _resolved_url = (
                    base_url.value
@@ -26943,7 +27641,7 @@ patches:
                    else base_url
                )
                super().__init__(
-      @@ -121,7 +123,33 @@ class BaseHarborAPIClient(BaseService):
+      @@ -123,7 +125,33 @@ class BaseHarborAPIClient(BaseService):
                        }
                    )
        
@@ -26978,7 +27676,7 @@ patches:
                """
                Sets the base URL for the whole SDK, including every resource client already built.
        
-      @@ -131,7 +159,7 @@ class BaseHarborAPIClient(BaseService):
+      @@ -133,7 +161,7 @@ class BaseHarborAPIClient(BaseService):
                sending that child's requests to the previous server, silently and with no error. Each
                child forwards to its own sub-resources in turn.
        
@@ -26987,14 +27685,16 @@ patches:
                :return: The SDK instance.
                """
                super().set_base_url(base_url)
-      @@ -649,16 +677,16 @@ class BaseHarborAPIClient(BaseService):
+      @@ -665,7 +693,7 @@ class BaseHarborAPIClient(BaseService):
                return self._storage
        
            @property
-      -    def with_raw_response(self) -> "RawBaseHarborAPIClient":
+      -    def operations(self) -> "OperationsClient":
       +    def with_raw_response(self) -> "RawHarborAPIClient":
-               """
-               Returns a raw-response client whose methods mirror this client's ROOT endpoints but return
+               """Lazily construct and return the operations resource client."""
+               if self._operations is None:
+                   from .operations.client import OperationsClient
+      @@ -689,10 +717,10 @@ class BaseHarborAPIClient(BaseService):
                ``HttpResponse[T]`` (parsed body plus the raw status code and headers) instead of the bare
                deserialized body. Resource clients expose their own `with_raw_response`.
                """
@@ -27007,7 +27707,7 @@ patches:
            """
            Raw-response client for BaseHarborAPIClient's root endpoints.
        
-      @@ -683,8 +711,8 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
+      @@ -717,8 +745,8 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
                *,
                token: Optional[Union[str, Callable[[], str]]] = None,
                harbor_api_version: str,
@@ -27018,7 +27718,7 @@ patches:
                headers: Optional[Dict[str, str]] = None,
                timeout: Optional[float] = None,
                timeout_ms: Optional[int] = None,
-      @@ -717,6 +745,25 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
+      @@ -751,6 +779,25 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
                    max_stream_reconnection_attempts=max_stream_reconnection_attempts,
                )
        
@@ -27044,13 +27744,16 @@ patches:
            @property
            def organizations(self) -> "AsyncOrganizationsClient":
                """Lazily construct and return the async organizations resource client."""
-      @@ -952,15 +999,15 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
+      @@ -986,7 +1033,7 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
                return self._storage
        
            @property
-      -    def with_raw_response(self) -> "AsyncRawBaseHarborAPIClient":  # type: ignore[override]
+      -    def operations(self) -> "AsyncOperationsClient":
       +    def with_raw_response(self) -> "AsyncRawHarborAPIClient":  # type: ignore[override]
-               """
+               """Lazily construct and return the async operations resource client."""
+               if self._operations is None:
+                   from .operations.client import AsyncOperationsClient
+      @@ -1009,10 +1056,10 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
                Returns an async raw-response client whose methods mirror this client's ROOT endpoints but
                return ``HttpResponse[T]`` (parsed body plus the raw status code and headers).
                """
@@ -27090,6 +27793,7 @@ patches:
             from .sessions.client import SessionsClient, AsyncSessionsClient
             from .secrets.client import SecretsClient, AsyncSecretsClient
             from .storage.client import StorageClient, AsyncStorageClient
+            from .operations.client import OperationsClient, AsyncOperationsClient
 
 
         class BaseHarborAPIClient(BaseService):
@@ -27145,6 +27849,7 @@ patches:
                 self._sessions: Any = None
                 self._secrets: Any = None
                 self._storage: Any = None
+                self._operations: Any = None
                 self.set_access_token(token)
                 self._global_headers["Harbor-API-Version"] = harbor_api_version
                 if httpx_client is not None:
@@ -27256,6 +27961,8 @@ patches:
                     self._secrets.set_base_url(base_url)
                 if self._storage is not None:
                     self._storage.set_base_url(base_url)
+                if self._operations is not None:
+                    self._operations.set_base_url(base_url)
 
                 return self
 
@@ -27303,6 +28010,8 @@ patches:
                     self._secrets.set_config(config)
                 if self._storage is not None:
                     self._storage.set_config(config)
+                if self._operations is not None:
+                    self._operations.set_config(config)
 
                 return self
 
@@ -27344,6 +28053,8 @@ patches:
                     self._secrets.set_timeout(timeout)
                 if self._storage is not None:
                     self._storage.set_timeout(timeout)
+                if self._operations is not None:
+                    self._operations.set_timeout(timeout)
 
                 return self
 
@@ -27387,6 +28098,8 @@ patches:
                     self._secrets.set_http_client(http_client)
                 if self._storage is not None:
                     self._storage.set_http_client(http_client)
+                if self._operations is not None:
+                    self._operations.set_http_client(http_client)
 
                 return self
 
@@ -27425,6 +28138,8 @@ patches:
                     self._secrets.set_follow_redirects(follow_redirects)
                 if self._storage is not None:
                     self._storage.set_follow_redirects(follow_redirects)
+                if self._operations is not None:
+                    self._operations.set_follow_redirects(follow_redirects)
 
                 return self
 
@@ -27464,6 +28179,8 @@ patches:
                     self._secrets.set_logging(logger)
                 if self._storage is not None:
                     self._storage.set_logging(logger)
+                if self._operations is not None:
+                    self._operations.set_logging(logger)
 
                 return self
 
@@ -27506,6 +28223,8 @@ patches:
                     self._secrets.set_access_token(access_token)
                 if self._storage is not None:
                     self._storage.set_access_token(access_token)
+                if self._operations is not None:
+                    self._operations.set_access_token(access_token)
 
                 return self
 
@@ -27745,6 +28464,24 @@ patches:
 
             @property
             def with_raw_response(self) -> "RawHarborAPIClient":
+                """Lazily construct and return the operations resource client."""
+                if self._operations is None:
+                    from .operations.client import OperationsClient
+
+                    _child = OperationsClient(base_url=self.base_url)
+                    _child._default_headers = self._default_headers.copy()
+                    _child._global_headers = self._global_headers
+                    _child._timeout = self._timeout
+                    _child._http_client = self._http_client
+                    _child._follow_redirects = self._follow_redirects
+                    _child._logger = self._logger
+                    _child._service_config = self._service_config
+                    _child._update_request_handler()
+                    self._operations = _child
+                return self._operations
+
+            @property
+            def with_raw_response(self) -> "RawBaseHarborAPIClient":
                 """
                 Returns a raw-response client whose methods mirror this client's ROOT endpoints but return
                 ``HttpResponse[T]`` (parsed body plus the raw status code and headers) instead of the bare
@@ -28067,6 +28804,24 @@ patches:
 
             @property
             def with_raw_response(self) -> "AsyncRawHarborAPIClient":  # type: ignore[override]
+                """Lazily construct and return the async operations resource client."""
+                if self._operations is None:
+                    from .operations.client import AsyncOperationsClient
+
+                    _child = AsyncOperationsClient(base_url=self.base_url)
+                    _child._default_headers = self._default_headers.copy()
+                    _child._global_headers = self._global_headers
+                    _child._timeout = self._timeout
+                    _child._http_client = self._http_client
+                    _child._follow_redirects = self._follow_redirects
+                    _child._logger = self._logger
+                    _child._service_config = self._service_config
+                    _child._update_request_handler()
+                    self._operations = _child
+                return self._operations
+
+            @property
+            def with_raw_response(self) -> "AsyncRawBaseHarborAPIClient":  # type: ignore[override]
                 """
                 Returns an async raw-response client whose methods mirror this client's ROOT endpoints but
                 return ``HttpResponse[T]`` (parsed body plus the raw status code and headers).
@@ -28087,7 +28842,7 @@ patches:
     original_commit: aff4821ec02f05f786650e9cb1c1594b8cb29cb0
     original_message: Preserve public exports and verify both client entry paths
     original_author: Sam Vance <samvance243@gmail.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/__init__.py
       - src/harbor_client/environment.py
@@ -28237,7 +28992,7 @@ patches:
     original_commit: 0aef99d6d3a1dfae76a69853bea5de3c5c30b72b
     original_message: Keep response headers out of ApiError strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/net/transport/api_error.py
     patch_content: |
@@ -28382,7 +29137,7 @@ patches:
     original_commit: 554b6f7e83a0b97433dd5adf9e834ba71bd37e4a
     original_message: Keep credentials out of Request and Response strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/net/transport/request.py
       - src/harbor_client/net/transport/response.py
@@ -29070,7 +29825,7 @@ patches:
     original_commit: a8e5d1c2ba71ee2b477ffd7ff0568a31840cb2ac
     original_message: Show problem detail in typed API error strings
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/types/utils/base_error.py
     patch_content: |
@@ -29232,7 +29987,7 @@ patches:
     original_commit: e990fe29ca45dcbbbb59479ddefefb19b175fe4a
     original_message: Keep paging past empty batches on the new memberships and tags pagers
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -33855,7 +34610,7 @@ patches:
     original_commit: 6455e14b954f8d3650a761ecb1534d8f42e55c44
     original_message: Restore the memberships and tags pager fixes Replay dropped
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/account/client.py
       - src/harbor_client/packages/client.py
@@ -38478,7 +39233,7 @@ patches:
     original_commit: eb035e11c4b376748ccd2a10e5f2d3efb2506ec8
     original_message: Fix the new registry-credentials pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/secrets/client.py
     patch_content: |
@@ -39948,19 +40703,19 @@ patches:
                 return HttpResponse(data=data, response=self._client._last_response)
     user_owned: true
   - id: patch-1347619e
-    content_hash: sha256:b3b3ca1b561a8a5cf9cc28d0ed823bcb7b585836ab6b2eb8f03011da3ff903a4
+    content_hash: sha256:a83c6ad19b2c2d1d36ac6a47aaf521a512c0413c81ade8d4fbd30488b2a6523d
     original_commit: 1347619e6ff1701dddd7b8bb6766cc1044fa5a06
     original_message: Fix the new job-outcomes pager like the other cursor lists
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/jobs/client.py
     patch_content: |
       diff --git a/src/harbor_client/jobs/client.py b/src/harbor_client/jobs/client.py
-      index 33c34aa..aa4648d 100644
+      index 28a3385..e08edee 100644
       --- a/src/harbor_client/jobs/client.py
       +++ b/src/harbor_client/jobs/client.py
-      @@ -1256,6 +1256,7 @@ class JobsClient(BaseService):
+      @@ -1262,6 +1262,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobSummary]
                """
@@ -39968,7 +40723,7 @@ patches:
        
                Validator(str).is_array().is_optional().validate(task, "task")
                Validator(RunState).is_optional().validate(state, "state")
-      @@ -1328,9 +1329,6 @@ class JobsClient(BaseService):
+      @@ -1334,9 +1335,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -39978,7 +40733,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1516,6 +1514,7 @@ class JobsClient(BaseService):
+      @@ -1522,6 +1520,7 @@ class JobsClient(BaseService):
                :return: The parsed response data.
                :rtype: SyncPager[JobTaskSummary]
                """
@@ -39986,7 +40741,7 @@ patches:
        
                Validator(str).validate(job_id, "job_id")
                Validator(str).is_optional().validate(page_size, "page_size")
-      @@ -1576,9 +1575,6 @@ class JobsClient(BaseService):
+      @@ -1582,9 +1581,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -39996,7 +40751,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -1779,9 +1775,6 @@ class JobsClient(BaseService):
+      @@ -1785,9 +1781,6 @@ class JobsClient(BaseService):
                        )
                        current_page = parsed_response.items
        
@@ -40006,7 +40761,7 @@ patches:
                        yield current_page
        
                        next_cursor = parsed_response.next_cursor
-      @@ -2692,7 +2685,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2702,7 +2695,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -40019,7 +40774,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2782,7 +2779,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2792,7 +2789,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -40032,7 +40787,7 @@ patches:
                        yield page
        
                return AsyncPager(_paginate(), lambda: sync_pager.last_response)
-      @@ -2858,7 +2859,11 @@ class AsyncJobsClient(JobsClient):
+      @@ -2868,7 +2869,11 @@ class AsyncJobsClient(JobsClient):
                )
        
                async def _paginate():
@@ -40053,6 +40808,7 @@ patches:
         from ..types.utils.sentinel import SENTINEL
         from ..types.utils.cast_models import cast_models
         from ..types.utils.base_model import construct_lenient
+        from ..types.operation import Operation_adapter
         from ..types.jobs_submit_response import JobsSubmitResponse_adapter
         from ..types.jobs_list_tasks_bad_request_response import (
             JobsListTasksBadRequestResponse_adapter,
@@ -40101,12 +40857,12 @@ patches:
             JobTaskSummary,
             JobTrialStatusItem,
             NotFoundEncoded,
+            Operation,
             RenameJobResponse,
             ResultJobCreate,
             ResultJobCreateVisibility,
             RunState,
             ServiceUnavailableEncoded,
-            StorageCopyResult,
             StorageDownload,
             SubmitJobRequest,
             SubmitJobRequestConfig,
@@ -40982,22 +41738,26 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> StorageCopyResult:
-                """copy
+            ) -> Operation:
+                """Copy the snapshot and its stored objects asynchronously. Use Idempotency-Key to retry without starting another copy after completion.
 
                 :param request_body: The request body.
                 :type request_body: JobsCopyRequest
                 :param source_job_id: source_job_id
                 :type source_job_id: str
+                :param idempotency_key: idempotency_key, defaults to None
+                :type idempotency_key: str, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: StorageCopyResult
+                :rtype: Operation
                 """
 
                 Validator(str).validate(source_job_id, "source_job_id")
+                Validator(str).is_optional().validate(idempotency_key, "idempotency_key")
 
                 resolved_config = self._get_resolved_config(self._copy_config, request_options)
 
@@ -41024,6 +41784,7 @@ patches:
                     .add_header(
                         "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
                     )
+                    .add_header("idempotency-key", idempotency_key)
                     .add_path("source_job_id", source_job_id)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
@@ -41043,9 +41804,9 @@ patches:
                     None
                     if response in (b"", "")
                     else (
-                        StorageCopyResult.model_validate(response)
+                        Operation_adapter.validate_python(response)
                         if should_validate_response(resolved_config)
-                        else construct_lenient(StorageCopyResult, response)
+                        else construct_lenient(Operation, response)
                     )
                 )
 
@@ -42143,8 +42904,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[StorageCopyResult]:
+            ) -> HttpResponse[Operation]:
                 data = JobsClient.copy(
                     self._client,
                     source_job_id,
@@ -42155,6 +42917,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -42627,8 +43390,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> Awaitable[StorageCopyResult]:  # type: ignore[override]
+            ) -> Awaitable[Operation]:  # type: ignore[override]
                 return to_async(super().copy)(
                     source_job_id,
                     **dict[str, Any](
@@ -42638,6 +43402,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -43130,8 +43895,9 @@ patches:
                 new_name: Union[str, None] = SENTINEL,
                 overwrite: Union[bool, None] = SENTINEL,
                 target_organization_id: Union[str, None] = SENTINEL,
+                idempotency_key: str = SENTINEL,
                 request_options: Optional[RequestOptions] = None,
-            ) -> HttpResponse[StorageCopyResult]:
+            ) -> HttpResponse[Operation]:
                 data = await AsyncJobsClient.copy(
                     self._client,
                     source_job_id,
@@ -43142,6 +43908,7 @@ patches:
                                 "new_name": new_name,
                                 "overwrite": overwrite,
                                 "target_organization_id": target_organization_id,
+                                "idempotency_key": idempotency_key,
                             }.items()
                             if v is not SENTINEL
                         }
@@ -43446,7 +44213,7 @@ patches:
     original_commit: 72527e2029d744bee83dbd312e69ea1bc28e3ee0
     original_message: Fix the new collection pagers and nullable delete like the other operations
     original_author: Amp <amp@ampcode.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/collections/client.py
     patch_content: |
@@ -46257,11 +47024,11 @@ patches:
                 return HttpResponse(data=data, response_source=lambda: data.last_response)
     user_owned: true
   - id: patch-f3bdccc0
-    content_hash: sha256:ad7e8f798bc4a38653adb4a3dbea3ad065ec0ac6b769d28bfd0b995381af2005
+    content_hash: sha256:8d0db94b8ed686a266676efe50f791e4949d95ebe7f02df6fc6c6d53fde0a194
     original_commit: f3bdccc00ced6554fb091e7e36d6a13e58a0ca03
     original_message: Honor Retry-After for API reads and upload retries
     original_author: Sam Vance <sam@harborframework.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/net/request_chain/handlers/http_handler.py
       - src/harbor_client/storage/client.py
@@ -46283,10 +47050,10 @@ patches:
                    return response, None
                # FSDK-1585: a timeout is its own type, carrying no status. It used to be reported as
       diff --git a/src/harbor_client/storage/client.py b/src/harbor_client/storage/client.py
-      index cb9b647..d3e49d4 100644
+      index aa48cfe..7f777e1 100644
       --- a/src/harbor_client/storage/client.py
       +++ b/src/harbor_client/storage/client.py
-      @@ -93,6 +93,10 @@ class StorageClient(BaseService):
+      @@ -95,6 +95,10 @@ class StorageClient(BaseService):
                resolved_config = self._get_resolved_config(
                    self._create_upload_config, request_options
                )
@@ -46297,7 +47064,7 @@ patches:
        
                request_body = request
                Validator(StorageUploadCreate).validate(request_body, "request_body")
-      @@ -149,6 +153,10 @@ class StorageClient(BaseService):
+      @@ -158,6 +162,10 @@ class StorageClient(BaseService):
                resolved_config = self._get_resolved_config(
                    self._complete_upload_config, request_options
                )
@@ -46924,8 +47691,10 @@ patches:
         from typing import Any, Optional, Union
         from ..services.utils.validator import Validator
         from ..services.utils.base_service import BaseService
+        from ..types.utils.sentinel import SENTINEL
         from ..types.utils.cast_models import cast_models
         from ..types.utils.base_model import construct_lenient
+        from ..types.operation import Operation_adapter
         from ..types import (
             BadGatewayEncoded,
             BadRequestEncoded,
@@ -46934,9 +47703,9 @@ patches:
             GatewayTimeoutEncoded,
             InternalServerErrorEncoded,
             NotFoundEncoded,
+            Operation,
             ServiceUnavailableEncoded,
             StorageUploadCreate,
-            StorageUploadReceipt,
             StorageUploadSession,
             TooManyRequestsEncoded,
             UnauthorizedEncoded,
@@ -47058,20 +47827,27 @@ patches:
 
             @cast_models
             def complete_upload(
-                self, upload_id: str, *, request_options: Optional[RequestOptions] = None
-            ) -> StorageUploadReceipt:
-                """complete_upload
+                self,
+                upload_id: str,
+                *,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> Operation:
+                """Queue upload verification and publication in the upload's organization. Poll for the receipt or error. Use Idempotency-Key to recover the same operation after completion.
 
                 :param upload_id: upload_id
                 :type upload_id: str
+                :param idempotency_key: idempotency_key, defaults to None
+                :type idempotency_key: str, optional
                 ...
                 :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
                 ...
                 :return: The parsed response data.
-                :rtype: StorageUploadReceipt
+                :rtype: Operation
                 """
 
                 Validator(str).validate(upload_id, "upload_id")
+                Validator(str).is_optional().validate(idempotency_key, "idempotency_key")
 
                 resolved_config = self._get_resolved_config(
                     self._complete_upload_config, request_options
@@ -47090,6 +47866,7 @@ patches:
                     .add_header(
                         "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
                     )
+                    .add_header("idempotency-key", idempotency_key)
                     .add_path("upload_id", upload_id)
                     .add_error(401, UnauthorizedEncoded)
                     .add_error(403, ForbiddenEncoded)
@@ -47108,9 +47885,9 @@ patches:
                     None
                     if response in (b"", "")
                     else (
-                        StorageUploadReceipt.model_validate(response)
+                        Operation_adapter.validate_python(response)
                         if should_validate_response(resolved_config)
-                        else construct_lenient(StorageUploadReceipt, response)
+                        else construct_lenient(Operation, response)
                     )
                 )
 
@@ -47140,10 +47917,23 @@ patches:
                 return HttpResponse(data=data, response=self._client._last_response)
 
             def complete_upload(
-                self, upload_id: str, *, request_options: Optional[RequestOptions] = None
-            ) -> HttpResponse[StorageUploadReceipt]:
+                self,
+                upload_id: str,
+                *,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[Operation]:
                 data = StorageClient.complete_upload(
-                    self._client, upload_id, request_options=request_options
+                    self._client,
+                    upload_id,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"idempotency_key": idempotency_key}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
 
@@ -47173,10 +47963,22 @@ patches:
                 )
 
             def complete_upload(
-                self, upload_id: str, *, request_options: Optional[RequestOptions] = None
-            ) -> Awaitable[StorageUploadReceipt]:  # type: ignore[override]
+                self,
+                upload_id: str,
+                *,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> Awaitable[Operation]:  # type: ignore[override]
                 return to_async(super().complete_upload)(
-                    upload_id, request_options=request_options
+                    upload_id,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"idempotency_key": idempotency_key}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
 
 
@@ -47201,10 +48003,23 @@ patches:
                 return HttpResponse(data=data, response=self._client._last_response)
 
             async def complete_upload(
-                self, upload_id: str, *, request_options: Optional[RequestOptions] = None
-            ) -> HttpResponse[StorageUploadReceipt]:
+                self,
+                upload_id: str,
+                *,
+                idempotency_key: str = SENTINEL,
+                request_options: Optional[RequestOptions] = None,
+            ) -> HttpResponse[Operation]:
                 data = await AsyncStorageClient.complete_upload(
-                    self._client, upload_id, request_options=request_options
+                    self._client,
+                    upload_id,
+                    **dict[str, Any](
+                        {
+                            k: v
+                            for k, v in {"idempotency_key": idempotency_key}.items()
+                            if v is not SENTINEL
+                        }
+                    ),
+                    request_options=request_options,
                 )
                 return HttpResponse(data=data, response=self._client._last_response)
     user_owned: true
@@ -47213,7 +48028,7 @@ patches:
     original_commit: f1bde96ec05a2ab20840423fe96f7e4aa4e78454
     original_message: Accept a null creator on organization grants like public grants
     original_author: Sam Vance <sam@harborframework.com>
-    base_generation: 85b1d080201cf47d3762e6925b4b17130918f678
+    base_generation: 5d8913ddc4f60db600428e68a5d5acb7bfda6d27
     files:
       - src/harbor_client/types/package_organization_grant.py
     patch_content: |
@@ -47275,6 +48090,7 @@ patches:
             created_by_user: Optional[PackageAccessGrantCreator]
             created_at: str
             recipient_organization: PackageAccessOrganizationSummary
+    user_owned: true
 dismissals:
   - patch_id: patch-1ca0ca5e
     original_commit: 1ca0ca5efc2d21a821fc189acd0fad4c40c5d374

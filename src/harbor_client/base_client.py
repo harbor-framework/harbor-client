@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from .sessions.client import SessionsClient, AsyncSessionsClient
     from .secrets.client import SecretsClient, AsyncSecretsClient
     from .storage.client import StorageClient, AsyncStorageClient
+    from .operations.client import OperationsClient, AsyncOperationsClient
 
 
 class BaseHarborAPIClient(BaseService):
@@ -78,6 +79,7 @@ class BaseHarborAPIClient(BaseService):
         self._sessions: Any = None
         self._secrets: Any = None
         self._storage: Any = None
+        self._operations: Any = None
         self.set_access_token(token)
         self._global_headers["Harbor-API-Version"] = harbor_api_version
         if httpx_client is not None:
@@ -189,6 +191,8 @@ class BaseHarborAPIClient(BaseService):
             self._secrets.set_base_url(base_url)
         if self._storage is not None:
             self._storage.set_base_url(base_url)
+        if self._operations is not None:
+            self._operations.set_base_url(base_url)
 
         return self
 
@@ -236,6 +240,8 @@ class BaseHarborAPIClient(BaseService):
             self._secrets.set_config(config)
         if self._storage is not None:
             self._storage.set_config(config)
+        if self._operations is not None:
+            self._operations.set_config(config)
 
         return self
 
@@ -277,6 +283,8 @@ class BaseHarborAPIClient(BaseService):
             self._secrets.set_timeout(timeout)
         if self._storage is not None:
             self._storage.set_timeout(timeout)
+        if self._operations is not None:
+            self._operations.set_timeout(timeout)
 
         return self
 
@@ -320,6 +328,8 @@ class BaseHarborAPIClient(BaseService):
             self._secrets.set_http_client(http_client)
         if self._storage is not None:
             self._storage.set_http_client(http_client)
+        if self._operations is not None:
+            self._operations.set_http_client(http_client)
 
         return self
 
@@ -358,6 +368,8 @@ class BaseHarborAPIClient(BaseService):
             self._secrets.set_follow_redirects(follow_redirects)
         if self._storage is not None:
             self._storage.set_follow_redirects(follow_redirects)
+        if self._operations is not None:
+            self._operations.set_follow_redirects(follow_redirects)
 
         return self
 
@@ -397,6 +409,8 @@ class BaseHarborAPIClient(BaseService):
             self._secrets.set_logging(logger)
         if self._storage is not None:
             self._storage.set_logging(logger)
+        if self._operations is not None:
+            self._operations.set_logging(logger)
 
         return self
 
@@ -439,6 +453,8 @@ class BaseHarborAPIClient(BaseService):
             self._secrets.set_access_token(access_token)
         if self._storage is not None:
             self._storage.set_access_token(access_token)
+        if self._operations is not None:
+            self._operations.set_access_token(access_token)
 
         return self
 
@@ -678,6 +694,24 @@ class BaseHarborAPIClient(BaseService):
 
     @property
     def with_raw_response(self) -> "RawHarborAPIClient":
+        """Lazily construct and return the operations resource client."""
+        if self._operations is None:
+            from .operations.client import OperationsClient
+
+            _child = OperationsClient(base_url=self.base_url)
+            _child._default_headers = self._default_headers.copy()
+            _child._global_headers = self._global_headers
+            _child._timeout = self._timeout
+            _child._http_client = self._http_client
+            _child._follow_redirects = self._follow_redirects
+            _child._logger = self._logger
+            _child._service_config = self._service_config
+            _child._update_request_handler()
+            self._operations = _child
+        return self._operations
+
+    @property
+    def with_raw_response(self) -> "RawBaseHarborAPIClient":
         """
         Returns a raw-response client whose methods mirror this client's ROOT endpoints but return
         ``HttpResponse[T]`` (parsed body plus the raw status code and headers) instead of the bare
@@ -1000,6 +1034,24 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
 
     @property
     def with_raw_response(self) -> "AsyncRawHarborAPIClient":  # type: ignore[override]
+        """Lazily construct and return the async operations resource client."""
+        if self._operations is None:
+            from .operations.client import AsyncOperationsClient
+
+            _child = AsyncOperationsClient(base_url=self.base_url)
+            _child._default_headers = self._default_headers.copy()
+            _child._global_headers = self._global_headers
+            _child._timeout = self._timeout
+            _child._http_client = self._http_client
+            _child._follow_redirects = self._follow_redirects
+            _child._logger = self._logger
+            _child._service_config = self._service_config
+            _child._update_request_handler()
+            self._operations = _child
+        return self._operations
+
+    @property
+    def with_raw_response(self) -> "AsyncRawBaseHarborAPIClient":  # type: ignore[override]
         """
         Returns an async raw-response client whose methods mirror this client's ROOT endpoints but
         return ``HttpResponse[T]`` (parsed body plus the raw status code and headers).

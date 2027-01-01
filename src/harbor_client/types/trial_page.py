@@ -13,8 +13,8 @@ class TrialPage(BaseModel):
 
     :param items: items
     :type items: List[TrialSummary]
-    :param total: total
-    :type total: int
+    :param total: Every trial the list matches, at most 10,000. Only with include_total=true., defaults to None
+    :type total: int, optional
     :param next_cursor: Opaque cursor for the next page, or null on the last page. Pass it back unchanged as cursor; its contents and format may change without notice.
     :type next_cursor: str
     :param prev_cursor: Opaque cursor for the previous page, or null on the first page. Pass it back unchanged as cursor; its contents and format may change without notice.
@@ -22,7 +22,10 @@ class TrialPage(BaseModel):
     """
 
     items: List[TrialSummary]
-    total: int
+    total: Optional[int] = Field(
+        default=None,
+        description="Every trial the list matches, at most 10,000. Only with include_total=true.",
+    )
     next_cursor: Optional[str] = Field(
         description="Opaque cursor for the next page, or null on the last page. Pass it back unchanged as cursor; its contents and format may change without notice."
     )

@@ -1,8 +1,10 @@
 from typing import Any, Optional, Union
 from ..services.utils.validator import Validator
 from ..services.utils.base_service import BaseService
+from ..types.utils.sentinel import SENTINEL
 from ..types.utils.cast_models import cast_models
 from ..types.utils.base_model import construct_lenient
+from ..types.operation import Operation_adapter
 from ..types import (
     BadGatewayEncoded,
     BadRequestEncoded,
@@ -11,9 +13,9 @@ from ..types import (
     GatewayTimeoutEncoded,
     InternalServerErrorEncoded,
     NotFoundEncoded,
+    Operation,
     ServiceUnavailableEncoded,
     StorageUploadCreate,
-    StorageUploadReceipt,
     StorageUploadSession,
     TooManyRequestsEncoded,
     UnauthorizedEncoded,
@@ -135,20 +137,27 @@ class StorageClient(BaseService):
 
     @cast_models
     def complete_upload(
-        self, upload_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> StorageUploadReceipt:
-        """complete_upload
+        self,
+        upload_id: str,
+        *,
+        idempotency_key: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Operation:
+        """Queue upload verification and publication in the upload's organization. Poll for the receipt or error. Use Idempotency-Key to recover the same operation after completion.
 
         :param upload_id: upload_id
         :type upload_id: str
+        :param idempotency_key: idempotency_key, defaults to None
+        :type idempotency_key: str, optional
         ...
         :raises RequestError: Raised when a request fails, with optional HTTP status code and details.
         ...
         :return: The parsed response data.
-        :rtype: StorageUploadReceipt
+        :rtype: Operation
         """
 
         Validator(str).validate(upload_id, "upload_id")
+        Validator(str).is_optional().validate(idempotency_key, "idempotency_key")
 
         resolved_config = self._get_resolved_config(
             self._complete_upload_config, request_options
@@ -167,6 +176,7 @@ class StorageClient(BaseService):
             .add_header(
                 "Harbor-API-Version", self._global_headers.get("Harbor-API-Version")
             )
+            .add_header("idempotency-key", idempotency_key)
             .add_path("upload_id", upload_id)
             .add_error(401, UnauthorizedEncoded)
             .add_error(403, ForbiddenEncoded)
@@ -185,9 +195,9 @@ class StorageClient(BaseService):
             None
             if response in (b"", "")
             else (
-                StorageUploadReceipt.model_validate(response)
+                Operation_adapter.validate_python(response)
                 if should_validate_response(resolved_config)
-                else construct_lenient(StorageUploadReceipt, response)
+                else construct_lenient(Operation, response)
             )
         )
 
@@ -217,10 +227,23 @@ class RawStorageClient:
         return HttpResponse(data=data, response=self._client._last_response)
 
     def complete_upload(
-        self, upload_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[StorageUploadReceipt]:
+        self,
+        upload_id: str,
+        *,
+        idempotency_key: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[Operation]:
         data = StorageClient.complete_upload(
-            self._client, upload_id, request_options=request_options
+            self._client,
+            upload_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"idempotency_key": idempotency_key}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
 
@@ -250,10 +273,22 @@ class AsyncStorageClient(StorageClient):
         )
 
     def complete_upload(
-        self, upload_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> Awaitable[StorageUploadReceipt]:  # type: ignore[override]
+        self,
+        upload_id: str,
+        *,
+        idempotency_key: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Awaitable[Operation]:  # type: ignore[override]
         return to_async(super().complete_upload)(
-            upload_id, request_options=request_options
+            upload_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"idempotency_key": idempotency_key}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
 
 
@@ -278,9 +313,22 @@ class AsyncRawStorageClient:
         return HttpResponse(data=data, response=self._client._last_response)
 
     async def complete_upload(
-        self, upload_id: str, *, request_options: Optional[RequestOptions] = None
-    ) -> HttpResponse[StorageUploadReceipt]:
+        self,
+        upload_id: str,
+        *,
+        idempotency_key: str = SENTINEL,
+        request_options: Optional[RequestOptions] = None,
+    ) -> HttpResponse[Operation]:
         data = await AsyncStorageClient.complete_upload(
-            self._client, upload_id, request_options=request_options
+            self._client,
+            upload_id,
+            **dict[str, Any](
+                {
+                    k: v
+                    for k, v in {"idempotency_key": idempotency_key}.items()
+                    if v is not SENTINEL
+                }
+            ),
+            request_options=request_options,
         )
         return HttpResponse(data=data, response=self._client._last_response)
