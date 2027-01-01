@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Harbor API",
-    "version": "2026-12-21.version-unpublish",
-    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-21.version-unpublish` header with every request. This is the latest version."
+    "version": "2026-12-31.trial-cancellation",
+    "description": "To use this version of the API, send the `Harbor-API-Version: 2026-12-31.trial-cancellation` header with every request. This is the latest version."
   },
   "paths": {
     "/v1/organizations/{organization_id}": {
@@ -29,9 +29,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -174,9 +174,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -321,9 +321,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -460,9 +460,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -605,9 +605,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -748,9 +748,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -953,9 +953,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -1158,9 +1158,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -1313,9 +1313,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -1510,9 +1510,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -1694,9 +1694,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -1860,9 +1860,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -2023,9 +2023,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -2187,9 +2187,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -2360,9 +2360,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -2540,9 +2540,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -2742,9 +2742,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -2891,9 +2891,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -3056,9 +3056,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -3240,9 +3240,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -3401,9 +3401,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -3605,9 +3605,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -3829,9 +3829,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -4045,9 +4045,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -4230,9 +4230,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -4382,9 +4382,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -4593,9 +4593,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -4748,9 +4748,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -4925,9 +4925,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -5097,9 +5097,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -5263,9 +5263,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -5412,9 +5412,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -5549,9 +5549,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -5707,9 +5707,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -5845,9 +5845,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -5984,9 +5984,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -6374,6 +6374,18 @@
             "required": false
           },
           {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public"
+              ],
+              "description": "public: trials of public jobs only, from every organization, for signed-out callers too, instead of the trials of jobs the caller created, owns or had shared. Combined with job_id, job_ids and collection_ids by intersection. Without them, lists sort by created_at or id and filter only by agent_name, model_name, reasoning_effort, source, task, state, domain, interface, created_after, created_before, attempts and q of 3 or more characters; filter values cover agent_name, model_name, reasoning_effort, source and task, narrowed only by each other and attempts, with each count capped at 10,000."
+            },
+            "required": false
+          },
+          {
             "name": "page_size",
             "in": "query",
             "schema": {
@@ -6465,15 +6477,64 @@
             "required": false
           },
           {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content has any of these domains, such as law, as its domain or second domain. Repeat for several; any of them matches. Unlabeled content matches no domain."
+            },
+            "required": false
+          },
+          {
+            "name": "interface",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content needs any of these interfaces, such as browser. Repeat for several; any of them matches. Combined with domain by AND. Unlabeled content matches no interface."
+            },
+            "required": false
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+              "description": "Keep only trials of jobs this organization owns. Excludes jobs shared with the organization and intersects with all other filters. Supports sorting and filter counts within the caller's accessible trials."
+            },
+            "required": false
+          },
+          {
+            "name": "include_total",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "true: also count every trial the list matches, as `total`, capped at 10,000. Without it the page has no `total`."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -6614,9 +6675,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -7023,6 +7084,18 @@
             "required": false
           },
           {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public"
+              ],
+              "description": "public: trials of public jobs only, from every organization, for signed-out callers too, instead of the trials of jobs the caller created, owns or had shared. Combined with job_id, job_ids and collection_ids by intersection. Without them, lists sort by created_at or id and filter only by agent_name, model_name, reasoning_effort, source, task, state, domain, interface, created_after, created_before, attempts and q of 3 or more characters; filter values cover agent_name, model_name, reasoning_effort, source and task, narrowed only by each other and attempts, with each count capped at 10,000."
+            },
+            "required": false
+          },
+          {
             "name": "page_size",
             "in": "query",
             "schema": {
@@ -7114,15 +7187,54 @@
             "required": false
           },
           {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content has any of these domains, such as law, as its domain or second domain. Repeat for several; any of them matches. Unlabeled content matches no domain."
+            },
+            "required": false
+          },
+          {
+            "name": "interface",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content needs any of these interfaces, such as browser. Repeat for several; any of them matches. Combined with domain by AND. Unlabeled content matches no interface."
+            },
+            "required": false
+          },
+          {
+            "name": "include_total",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "true: also count every trial the list matches, as `total`, capped at 10,000. Without it the page has no `total`."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -7525,6 +7637,18 @@
             "required": false
           },
           {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public"
+              ],
+              "description": "public: trials of public jobs only, from every organization, for signed-out callers too, instead of the trials of jobs the caller created, owns or had shared. Combined with job_id, job_ids and collection_ids by intersection. Without them, lists sort by created_at or id and filter only by agent_name, model_name, reasoning_effort, source, task, state, domain, interface, created_after, created_before, attempts and q of 3 or more characters; filter values cover agent_name, model_name, reasoning_effort, source and task, narrowed only by each other and attempts, with each count capped at 10,000."
+            },
+            "required": false
+          },
+          {
             "name": "field",
             "in": "query",
             "schema": {
@@ -7552,15 +7676,51 @@
             "required": false
           },
           {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content has any of these domains, such as law, as its domain or second domain. Repeat for several; any of them matches. Unlabeled content matches no domain."
+            },
+            "required": false
+          },
+          {
+            "name": "interface",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content needs any of these interfaces, such as browser. Repeat for several; any of them matches. Combined with domain by AND. Unlabeled content matches no interface."
+            },
+            "required": false
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+              "description": "Keep only trials of jobs this organization owns. Excludes jobs shared with the organization and intersects with all other filters. Supports sorting and filter counts within the caller's accessible trials."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -7948,6 +8108,18 @@
             "required": false
           },
           {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "public"
+              ],
+              "description": "public: trials of public jobs only, from every organization, for signed-out callers too, instead of the trials of jobs the caller created, owns or had shared. Combined with job_id, job_ids and collection_ids by intersection. Without them, lists sort by created_at or id and filter only by agent_name, model_name, reasoning_effort, source, task, state, domain, interface, created_after, created_before, attempts and q of 3 or more characters; filter values cover agent_name, model_name, reasoning_effort, source and task, narrowed only by each other and attempts, with each count capped at 10,000."
+            },
+            "required": false
+          },
+          {
             "name": "field",
             "in": "query",
             "schema": {
@@ -7975,15 +8147,41 @@
             "required": false
           },
           {
+            "name": "domain",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content has any of these domains, such as law, as its domain or second domain. Repeat for several; any of them matches. Unlabeled content matches no domain."
+            },
+            "required": false
+          },
+          {
+            "name": "interface",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 100,
+              "description": "Trials whose task content needs any of these interfaces, such as browser. Repeat for several; any of them matches. Combined with domain by AND. Unlabeled content matches no interface."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -8385,9 +8583,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -8790,9 +8988,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -8939,9 +9137,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -9115,9 +9313,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -9274,9 +9472,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -9450,9 +9648,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -9576,6 +9774,167 @@
         "description": "Resume this physical rollout. Reusing the same Idempotency-Key does not reapply the command."
       }
     },
+    "/v1/trials/cancel": {
+      "post": {
+        "tags": [
+          "trials"
+        ],
+        "operationId": "cancelTrials",
+        "parameters": [
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "A nonblank key for retrying this start. Reuse it with the same inputs to recover the retained operation, even after completion. Different inputs return 409. Without a key, only running work is reused."
+            },
+            "required": false
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-31.trial-cancellation"
+              ],
+              "default": "2026-12-31.trial-cancellation"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Poll GET /v1/{name}?organization_id={org_id} until done. Completed operations remain available for 30 days.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Cancel trials asynchronously. Supply either explicit trial IDs or a job filter. Filters apply to the latest attempt of each trial before any other conditions.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelTrialsRequest"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/v1/trials/{trial_id}/cancel": {
       "post": {
         "tags": [
@@ -9609,9 +9968,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -9778,9 +10137,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -9947,9 +10306,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -10116,9 +10475,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -10266,9 +10625,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -10474,9 +10833,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -10628,9 +10987,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -10905,9 +11264,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -11059,9 +11418,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -11238,9 +11597,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -11384,9 +11743,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -11523,9 +11882,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -11695,9 +12054,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -11873,9 +12232,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -12074,9 +12433,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -12239,9 +12598,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -12428,9 +12787,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -12579,9 +12938,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -12737,9 +13096,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -12882,9 +13241,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -13011,9 +13370,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -13188,9 +13547,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -13366,9 +13725,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -13533,9 +13892,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -13687,9 +14046,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -13816,9 +14175,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -13954,9 +14313,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -14105,9 +14464,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -14242,9 +14601,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -14417,9 +14776,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -14574,9 +14933,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -14722,9 +15081,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -14888,9 +15247,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -15046,9 +15405,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -15222,15 +15581,26 @@
             "required": true
           },
           {
+            "name": "idempotency-key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "A nonblank key for retrying this start. Reuse it with the same inputs to recover the retained operation, even after completion. Different inputs return 409. Without a key, only running work is reused."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -15241,11 +15611,11 @@
         ],
         "responses": {
           "200": {
-            "description": "StorageCopyResult",
+            "description": "Poll GET /v1/{name}?organization_id={org_id} until done. Completed operations remain available for 30 days.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StorageCopyResult"
+                  "$ref": "#/components/schemas/Operation"
                 }
               }
             }
@@ -15351,6 +15721,7 @@
             }
           }
         },
+        "description": "Copy the snapshot and its stored objects asynchronously. Use Idempotency-Key to retry without starting another copy after completion.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -15414,15 +15785,26 @@
             "required": true
           },
           {
+            "name": "idempotency-key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "A nonblank key for retrying this start. Reuse it with the same inputs to recover the retained operation, even after completion. Different inputs return 409. Without a key, only running work is reused."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -15433,11 +15815,11 @@
         ],
         "responses": {
           "200": {
-            "description": "StorageCopyResult",
+            "description": "Poll GET /v1/{name}?organization_id={org_id} until done. Completed operations remain available for 30 days.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StorageCopyResult"
+                  "$ref": "#/components/schemas/Operation"
                 }
               }
             }
@@ -15543,6 +15925,7 @@
             }
           }
         },
+        "description": "Copy the snapshot and its stored objects asynchronously. Use Idempotency-Key to retry without starting another copy after completion.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -15622,9 +16005,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -15780,9 +16163,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -15938,9 +16321,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -16272,9 +16655,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -16583,9 +16966,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -16848,9 +17231,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -16993,9 +17376,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -17260,9 +17643,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -18172,9 +18555,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -18979,9 +19362,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -19125,9 +19508,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -19264,9 +19647,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -19401,9 +19784,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -19734,9 +20117,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -19873,9 +20256,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -20066,9 +20449,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -20247,9 +20630,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -20390,9 +20773,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -20659,9 +21042,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -20813,9 +21196,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -20943,9 +21326,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -21092,9 +21475,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -21250,9 +21633,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -21388,9 +21771,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -21592,9 +21975,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -21744,9 +22127,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -21968,9 +22351,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -22196,9 +22579,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -22474,9 +22857,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -22652,9 +23035,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -22829,9 +23212,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -22958,9 +23341,9 @@
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -23110,15 +23493,26 @@
             "required": true
           },
           {
+            "name": "idempotency-key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "A nonblank key for retrying this start. Reuse it with the same inputs to recover the retained operation, even after completion. Different inputs return 409. Without a key, only running work is reused."
+            },
+            "required": false
+          },
+          {
             "name": "Harbor-API-Version",
             "in": "header",
             "required": true,
             "schema": {
               "type": "string",
               "enum": [
-                "2026-12-21.version-unpublish"
+                "2026-12-31.trial-cancellation"
               ],
-              "default": "2026-12-21.version-unpublish"
+              "default": "2026-12-31.trial-cancellation"
             }
           }
         ],
@@ -23129,11 +23523,11 @@
         ],
         "responses": {
           "200": {
-            "description": "StorageUploadReceipt",
+            "description": "Poll GET /v1/{name}?organization_id={org_id} until done. Completed operations remain available for 30 days.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StorageUploadReceipt"
+                  "$ref": "#/components/schemas/Operation"
                 }
               }
             }
@@ -23238,7 +23632,608 @@
               }
             }
           }
+        },
+        "description": "Queue upload verification and publication in the upload's organization. Poll for the receipt or error. Use Idempotency-Key to recover the same operation after completion."
+      }
+    },
+    "/v1/operations/{id}": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "operationId": "operations.get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-31.trial-cancellation"
+              ],
+              "default": "2026-12-31.trial-cancellation"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Poll GET /v1/{name}?organization_id={org_id} until done. Completed operations remain available for 30 days.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
         }
+      },
+      "delete": {
+        "tags": [
+          "operations"
+        ],
+        "operationId": "operations.delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-31.trial-cancellation"
+              ],
+              "default": "2026-12-31.trial-cancellation"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OperationAcknowledgement",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationAcknowledgement"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Forget the operation without cancelling the work."
+      }
+    },
+    "/v1/operations": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "operationId": "operations.list",
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Rows per page. Defaults to 50 when omitted or 0; the maximum is 100, and larger values return 100 rows. Negative values are rejected.",
+              "default": "50"
+            },
+            "required": false
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Opaque token from next_page_token."
+            },
+            "required": false
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-31.trial-cancellation"
+              ],
+              "default": "2026-12-31.trial-cancellation"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OperationPage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/operations/{id}/cancel": {
+      "post": {
+        "tags": [
+          "operations"
+        ],
+        "operationId": "operations.cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "required": true
+          },
+          {
+            "name": "Harbor-API-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "2026-12-31.trial-cancellation"
+              ],
+              "default": "2026-12-31.trial-cancellation"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OperationAcknowledgement",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationAcknowledgement"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "BadRequest",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundEncoded"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TooManyRequests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TooManyRequestsEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "InternalServerError",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "BadGateway",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadGatewayEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "GatewayTimeout",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayTimeoutEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Request cancellation. Once finalization begins the operation may still succeed."
       }
     }
   },
@@ -23309,6 +24304,86 @@
             "type": "number",
             "enum": [
               502
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "_tag",
+          "type",
+          "title",
+          "status",
+          "detail"
+        ],
+        "additionalProperties": false
+      },
+      "TooManyRequestsEncoded": {
+        "type": "object",
+        "properties": {
+          "_tag": {
+            "type": "string",
+            "enum": [
+              "TooManyRequests"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "about:blank"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "Too Many Requests"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              429
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "_tag",
+          "type",
+          "title",
+          "status",
+          "detail"
+        ],
+        "additionalProperties": false
+      },
+      "ForbiddenEncoded": {
+        "type": "object",
+        "properties": {
+          "_tag": {
+            "type": "string",
+            "enum": [
+              "Forbidden"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "about:blank"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "Forbidden"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              403
             ]
           },
           "detail": {
@@ -23447,46 +24522,6 @@
         ],
         "additionalProperties": false
       },
-      "TooManyRequestsEncoded": {
-        "type": "object",
-        "properties": {
-          "_tag": {
-            "type": "string",
-            "enum": [
-              "TooManyRequests"
-            ]
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "about:blank"
-            ]
-          },
-          "title": {
-            "type": "string",
-            "enum": [
-              "Too Many Requests"
-            ]
-          },
-          "status": {
-            "type": "number",
-            "enum": [
-              429
-            ]
-          },
-          "detail": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "_tag",
-          "type",
-          "title",
-          "status",
-          "detail"
-        ],
-        "additionalProperties": false
-      },
       "NotFoundEncoded": {
         "type": "object",
         "properties": {
@@ -23512,86 +24547,6 @@
             "type": "number",
             "enum": [
               404
-            ]
-          },
-          "detail": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "_tag",
-          "type",
-          "title",
-          "status",
-          "detail"
-        ],
-        "additionalProperties": false
-      },
-      "ForbiddenEncoded": {
-        "type": "object",
-        "properties": {
-          "_tag": {
-            "type": "string",
-            "enum": [
-              "Forbidden"
-            ]
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "about:blank"
-            ]
-          },
-          "title": {
-            "type": "string",
-            "enum": [
-              "Forbidden"
-            ]
-          },
-          "status": {
-            "type": "number",
-            "enum": [
-              403
-            ]
-          },
-          "detail": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "_tag",
-          "type",
-          "title",
-          "status",
-          "detail"
-        ],
-        "additionalProperties": false
-      },
-      "ConflictEncoded": {
-        "type": "object",
-        "properties": {
-          "_tag": {
-            "type": "string",
-            "enum": [
-              "Conflict"
-            ]
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "about:blank"
-            ]
-          },
-          "title": {
-            "type": "string",
-            "enum": [
-              "Conflict"
-            ]
-          },
-          "status": {
-            "type": "number",
-            "enum": [
-              409
             ]
           },
           "detail": {
@@ -23644,6 +24599,792 @@
           "title",
           "status",
           "detail"
+        ],
+        "additionalProperties": false
+      },
+      "OperationAcknowledgement": {
+        "not": {
+          "type": "null"
+        }
+      },
+      "OperationPage": {
+        "type": "object",
+        "properties": {
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Operation"
+            }
+          },
+          "next_page_token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Opaque token from next_page_token."
+          }
+        },
+        "required": [
+          "operations"
+        ],
+        "additionalProperties": false
+      },
+      "Operation": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/RunningOperation"
+          },
+          {
+            "$ref": "#/components/schemas/SuccessfulOperation"
+          },
+          {
+            "$ref": "#/components/schemas/FailedOperation"
+          },
+          {
+            "$ref": "#/components/schemas/RunningCopyOperation"
+          },
+          {
+            "$ref": "#/components/schemas/SuccessfulCopyOperation"
+          },
+          {
+            "$ref": "#/components/schemas/FailedCopyOperation"
+          },
+          {
+            "$ref": "#/components/schemas/RunningCancelOperation"
+          },
+          {
+            "$ref": "#/components/schemas/SuccessfulCancelOperation"
+          },
+          {
+            "$ref": "#/components/schemas/FailedCancelOperation"
+          }
+        ],
+        "description": "Poll GET /v1/{name}?organization_id={org_id} until done. Completed operations remain available for 30 days."
+      },
+      "FailedCancelOperation": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "done": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "cancel"
+                ]
+              },
+              "changed": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "skipped": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "failed",
+                  "cancelled"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "changed",
+              "skipped",
+              "failed",
+              "total",
+              "phase"
+            ],
+            "additionalProperties": false
+          },
+          "error": {
+            "$ref": "#/components/schemas/OperationError"
+          }
+        },
+        "required": [
+          "name",
+          "org_id",
+          "done",
+          "metadata",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "OperationError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Canonical gRPC status code, including 1 for cancellation."
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "SuccessfulCancelOperation": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "done": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "cancel"
+                ]
+              },
+              "changed": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "skipped": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "succeeded"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "changed",
+              "skipped",
+              "failed",
+              "total",
+              "phase"
+            ],
+            "additionalProperties": false
+          },
+          "response": {
+            "$ref": "#/components/schemas/CancelTrialsResult"
+          }
+        },
+        "required": [
+          "name",
+          "org_id",
+          "done",
+          "metadata",
+          "response"
+        ],
+        "additionalProperties": false
+      },
+      "CancelTrialsResult": {
+        "type": "object",
+        "properties": {
+          "changed": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "skipped": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "changed",
+          "skipped",
+          "failed",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "RunningCancelOperation": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "done": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "cancel"
+                ]
+              },
+              "changed": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "skipped": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "queued",
+                  "selecting",
+                  "applying",
+                  "cancelling"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "changed",
+              "skipped",
+              "failed",
+              "total",
+              "phase"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "org_id",
+          "done",
+          "metadata"
+        ],
+        "additionalProperties": false
+      },
+      "FailedCopyOperation": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "done": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "copy"
+                ]
+              },
+              "source_kind": {
+                "type": "string",
+                "enum": [
+                  "job",
+                  "trial"
+                ]
+              },
+              "source_id": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "objects_done": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "objects_total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "failed",
+                  "cancelled"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "source_kind",
+              "source_id",
+              "objects_done",
+              "objects_total",
+              "phase"
+            ],
+            "additionalProperties": false
+          },
+          "error": {
+            "$ref": "#/components/schemas/OperationError"
+          }
+        },
+        "required": [
+          "name",
+          "org_id",
+          "done",
+          "metadata",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "SuccessfulCopyOperation": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "done": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "copy"
+                ]
+              },
+              "source_kind": {
+                "type": "string",
+                "enum": [
+                  "job",
+                  "trial"
+                ]
+              },
+              "source_id": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "objects_done": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "objects_total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "succeeded"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "source_kind",
+              "source_id",
+              "objects_done",
+              "objects_total",
+              "phase"
+            ],
+            "additionalProperties": false
+          },
+          "response": {
+            "$ref": "#/components/schemas/StorageCopyResult"
+          }
+        },
+        "required": [
+          "name",
+          "org_id",
+          "done",
+          "metadata",
+          "response"
+        ],
+        "additionalProperties": false
+      },
+      "StorageCopyResult": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "job_name": {
+            "type": "string"
+          },
+          "already_existed": {
+            "type": "boolean"
+          },
+          "overwritten": {
+            "type": "boolean"
+          },
+          "n_trials": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "n_trials_skipped": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "n_objects_total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "n_objects_done": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "trial_id": {
+            "type": "string"
+          },
+          "trial_name": {
+            "type": "string"
+          },
+          "n_objects": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "n_copied": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "n_already_copied": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "n_failed": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "n_remaining": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "complete": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "job_id",
+          "job_name",
+          "already_existed",
+          "overwritten",
+          "n_trials",
+          "n_trials_skipped",
+          "n_objects_total",
+          "n_objects_done",
+          "n_objects",
+          "n_copied",
+          "n_already_copied",
+          "n_failed",
+          "n_remaining",
+          "complete"
+        ],
+        "additionalProperties": false
+      },
+      "RunningCopyOperation": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "done": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "copy"
+                ]
+              },
+              "source_kind": {
+                "type": "string",
+                "enum": [
+                  "job",
+                  "trial"
+                ]
+              },
+              "source_id": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "objects_done": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "objects_total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "queued",
+                  "copying",
+                  "cancelling"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "source_kind",
+              "source_id",
+              "objects_done",
+              "objects_total",
+              "phase"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "org_id",
+          "done",
+          "metadata"
+        ],
+        "additionalProperties": false
+      },
+      "FailedOperation": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "done": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "upload"
+                ]
+              },
+              "upload_id": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "verified_files": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "total_files": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "failed",
+                  "cancelled"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "upload_id",
+              "verified_files",
+              "total_files",
+              "phase"
+            ],
+            "additionalProperties": false
+          },
+          "error": {
+            "$ref": "#/components/schemas/OperationError"
+          }
+        },
+        "required": [
+          "name",
+          "org_id",
+          "done",
+          "metadata",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "SuccessfulOperation": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "done": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "upload"
+                ]
+              },
+              "upload_id": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "verified_files": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "total_files": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "succeeded"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "upload_id",
+              "verified_files",
+              "total_files",
+              "phase"
+            ],
+            "additionalProperties": false
+          },
+          "response": {
+            "$ref": "#/components/schemas/StorageUploadReceipt"
+          }
+        },
+        "required": [
+          "name",
+          "org_id",
+          "done",
+          "metadata",
+          "response"
         ],
         "additionalProperties": false
       },
@@ -23844,6 +25585,112 @@
           "visibility",
           "created",
           "task_version_id"
+        ],
+        "additionalProperties": false
+      },
+      "RunningOperation": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "done": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "metadata": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "upload"
+                ]
+              },
+              "upload_id": {
+                "type": "string",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+              },
+              "verified_files": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "total_files": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "queued",
+                  "verifying",
+                  "finalizing"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "upload_id",
+              "verified_files",
+              "total_files",
+              "phase"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "org_id",
+          "done",
+          "metadata"
+        ],
+        "additionalProperties": false
+      },
+      "ConflictEncoded": {
+        "type": "object",
+        "properties": {
+          "_tag": {
+            "type": "string",
+            "enum": [
+              "Conflict"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "about:blank"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "enum": [
+              "Conflict"
+            ]
+          },
+          "status": {
+            "type": "number",
+            "enum": [
+              409
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "_tag",
+          "type",
+          "title",
+          "status",
+          "detail"
         ],
         "additionalProperties": false
       },
@@ -30278,94 +32125,6 @@
         },
         "additionalProperties": false
       },
-      "StorageCopyResult": {
-        "type": "object",
-        "properties": {
-          "job_id": {
-            "type": "string"
-          },
-          "job_name": {
-            "type": "string"
-          },
-          "already_existed": {
-            "type": "boolean"
-          },
-          "overwritten": {
-            "type": "boolean"
-          },
-          "n_trials": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "n_trials_skipped": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "n_objects_total": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "n_objects_done": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "trial_id": {
-            "type": "string"
-          },
-          "trial_name": {
-            "type": "string"
-          },
-          "n_objects": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "n_copied": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "n_already_copied": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "n_failed": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "n_remaining": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "complete": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "job_id",
-          "job_name",
-          "already_existed",
-          "overwritten",
-          "n_trials",
-          "n_trials_skipped",
-          "n_objects_total",
-          "n_objects_done",
-          "n_objects",
-          "n_copied",
-          "n_already_copied",
-          "n_failed",
-          "n_remaining",
-          "complete"
-        ],
-        "additionalProperties": false
-      },
       "TransferJobResponse": {
         "type": "object",
         "properties": {
@@ -33597,6 +35356,232 @@
         ],
         "additionalProperties": false
       },
+      "CancelTrialsRequest": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CancelTrialsByIdRequest"
+          },
+          {
+            "$ref": "#/components/schemas/CancelTrialsByFilterRequest"
+          }
+        ]
+      },
+      "CancelTrialsByFilterRequest": {
+        "type": "object",
+        "properties": {
+          "running": {
+            "type": "string",
+            "enum": [
+              "stop",
+              "finish",
+              "leave"
+            ],
+            "description": "Stop running attempts, let them finish, or leave them unchanged."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "filter": {
+            "$ref": "#/components/schemas/CancelTrialsFilter"
+          }
+        },
+        "required": [
+          "running",
+          "filter"
+        ],
+        "additionalProperties": false
+      },
+      "CancelTrialsFilter": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+          },
+          "attempts": {
+            "type": "string",
+            "enum": [
+              "latest"
+            ],
+            "default": "latest"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunState"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/RunState"
+                },
+                "minItems": 1,
+                "maxItems": 6
+              }
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "errored"
+            ],
+            "description": "Finished trials by outcome: errored have a recorded error other than CancelledError (the errors a job's n_errors counts); completed have none."
+          },
+          "retried": {
+            "type": "string",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "description": "True selects trials whose logical trial has more than one readable attempt; false, exactly one."
+          },
+          "terminal": {
+            "type": "string",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "description": "True selects finished/cancelled trials; false selects queued, paused, running or cancelling trials."
+          },
+          "failed_only": {
+            "type": "string",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "description": "Select trials with a recorded error when true."
+          },
+          "task": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "option": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 4096
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "error_type": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "agent_name": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "agent_version": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "model_name": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "model_provider": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "reasoning_effort": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "source": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "q": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "created_after": {
+            "type": "string",
+            "description": "ISO datetime; an omitted timezone means UTC"
+          },
+          "created_before": {
+            "type": "string",
+            "description": "ISO datetime; an omitted timezone means UTC"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      },
+      "CancelTrialsByIdRequest": {
+        "type": "object",
+        "properties": {
+          "running": {
+            "type": "string",
+            "enum": [
+              "stop",
+              "finish",
+              "leave"
+            ],
+            "description": "Stop running attempts, let them finish, or leave them unchanged."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "trial_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "minItems": 1,
+            "maxItems": 10000
+          }
+        },
+        "required": [
+          "running",
+          "trial_ids"
+        ],
+        "additionalProperties": false
+      },
       "TrialOptionsResponse": {
         "type": "object",
         "properties": {
@@ -33712,7 +35697,8 @@
           "total": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "Every trial the list matches, at most 10,000. Only with include_total=true."
           },
           "next_cursor": {
             "anyOf": [
@@ -33739,7 +35725,6 @@
         },
         "required": [
           "items",
-          "total",
           "next_cursor",
           "prev_cursor"
         ],
@@ -35131,6 +37116,17 @@
               "private"
             ]
           },
+          "classification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TaskClassification"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until the task classifier labels this content."
+          },
           "files": {
             "type": "array",
             "items": {
@@ -35167,9 +37163,44 @@
           "yanked_by",
           "yanked_reason",
           "visibility",
+          "classification",
           "files"
         ],
         "additionalProperties": false
+      },
+      "TaskClassification": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "The subject area the task tests, such as coding, science or law."
+          },
+          "second_domain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A runner-up domain nearly tied with domain, or null."
+          },
+          "interfaces": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the agent must use to succeed, such as terminal or browser."
+          }
+        },
+        "required": [
+          "domain",
+          "second_domain",
+          "interfaces"
+        ],
+        "additionalProperties": false,
+        "description": "Labels of the task's content, shared by every version with the same content_hash."
       },
       "ResolvedTaskStep": {
         "type": "object",
@@ -35660,6 +37691,17 @@
               "public",
               "private"
             ]
+          },
+          "classification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TaskClassification"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null until the task classifier labels this content."
           }
         },
         "required": [
@@ -35690,7 +37732,8 @@
           "yanked_at",
           "yanked_by",
           "yanked_reason",
-          "visibility"
+          "visibility",
+          "classification"
         ],
         "additionalProperties": false
       },
@@ -36458,6 +38501,9 @@
     },
     {
       "name": "storage"
+    },
+    {
+      "name": "operations"
     }
   ],
   "servers": [
