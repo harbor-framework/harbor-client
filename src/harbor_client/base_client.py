@@ -1,13 +1,15 @@
 import warnings
 import requests
 import logging
+import asyncio
 from typing import Any, Callable, Dict, Optional, TYPE_CHECKING, Union
-from .net.environment import HarborApiClientEnvironment
+from .net.environment import HarborAPIClientEnvironment
 from .services.utils.base_service import BaseService
 from .net.sdk_config import SdkConfig, RetryConfig
 from typing import Awaitable
 
 if TYPE_CHECKING:
+    from .transfers import AsyncStorageTransfers, StorageTransfers
     from .organizations.client import OrganizationsClient, AsyncOrganizationsClient
     from .packages.client import PackagesClient, AsyncPackagesClient
     from .jobs.client import JobsClient, AsyncJobsClient
@@ -37,8 +39,8 @@ class BaseHarborAPIClient(BaseService):
         *,
         token: Optional[Union[str, Callable[[], str]]] = None,
         harbor_api_version: str,
-        base_url: Union[HarborApiClientEnvironment, str, None] = None,
-        environment: Optional[HarborApiClientEnvironment] = None,
+        base_url: Union[HarborAPIClientEnvironment, str, None] = None,
+        environment: Optional[HarborAPIClientEnvironment] = None,
         headers: Optional[Dict[str, str]] = None,
         timeout: Optional[float] = None,
         timeout_ms: Optional[int] = None,
@@ -55,7 +57,7 @@ class BaseHarborAPIClient(BaseService):
             base_url = environment
         _resolved_url = (
             base_url.value
-            if isinstance(base_url, HarborApiClientEnvironment)
+            if isinstance(base_url, HarborAPIClientEnvironment)
             else base_url
         )
         super().__init__(
@@ -123,7 +125,33 @@ class BaseHarborAPIClient(BaseService):
                 }
             )
 
-    def set_base_url(self, base_url: Union[HarborApiClientEnvironment, str]):
+        self._owned_http_client: Optional[requests.Session] = None
+        if http_client is None and httpx_client is None:
+            self._owned_http_client = requests.Session()
+            self.set_http_client(self._owned_http_client)
+
+    def close(self) -> None:
+        """Release this client's default pool; supplied transports remain caller-owned."""
+        owned, self._owned_http_client = self._owned_http_client, None
+        if owned is not None:
+            owned.close()
+
+    def __enter__(self) -> "BaseHarborAPIClient":
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.close()
+
+    @property
+    def transfers(self) -> "StorageTransfers":
+        """Run signed upload, download, and copy workflows."""
+        from .transfers import StorageTransfers
+
+        if not hasattr(self, "_storage_transfers"):
+            self._storage_transfers = StorageTransfers(self)
+        return self._storage_transfers
+
+    def set_base_url(self, base_url: Union[HarborAPIClientEnvironment, str]):
         """
         Sets the base URL for the whole SDK, including every resource client already built.
 
@@ -133,7 +161,7 @@ class BaseHarborAPIClient(BaseService):
         sending that child's requests to the previous server, silently and with no error. Each
         child forwards to its own sub-resources in turn.
 
-        :param base_url: The base URL to be set, as a string or an HarborApiClientEnvironment enum member.
+        :param base_url: The base URL to be set, as a string or an HarborAPIClientEnvironment enum member.
         :return: The SDK instance.
         """
         super().set_base_url(base_url)
@@ -665,7 +693,7 @@ class BaseHarborAPIClient(BaseService):
         return self._storage
 
     @property
-    def operations(self) -> "OperationsClient":
+    def with_raw_response(self) -> "RawHarborAPIClient":
         """Lazily construct and return the operations resource client."""
         if self._operations is None:
             from .operations.client import OperationsClient
@@ -689,10 +717,10 @@ class BaseHarborAPIClient(BaseService):
         ``HttpResponse[T]`` (parsed body plus the raw status code and headers) instead of the bare
         deserialized body. Resource clients expose their own `with_raw_response`.
         """
-        return RawBaseHarborAPIClient(self)
+        return RawHarborAPIClient(self)
 
 
-class RawBaseHarborAPIClient:
+class RawHarborAPIClient:
     """
     Raw-response client for BaseHarborAPIClient's root endpoints.
 
@@ -717,8 +745,8 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
         *,
         token: Optional[Union[str, Callable[[], str]]] = None,
         harbor_api_version: str,
-        base_url: Union[HarborApiClientEnvironment, str, None] = None,
-        environment: Optional[HarborApiClientEnvironment] = None,
+        base_url: Union[HarborAPIClientEnvironment, str, None] = None,
+        environment: Optional[HarborAPIClientEnvironment] = None,
         headers: Optional[Dict[str, str]] = None,
         timeout: Optional[float] = None,
         timeout_ms: Optional[int] = None,
@@ -750,6 +778,25 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
             stream_reconnection_enabled=stream_reconnection_enabled,
             max_stream_reconnection_attempts=max_stream_reconnection_attempts,
         )
+
+    async def aclose(self) -> None:
+        """Release the default pool used by Fern's native asynchronous wrappers."""
+        await asyncio.to_thread(self.close)
+
+    async def __aenter__(self) -> "AsyncBaseHarborAPIClient":
+        return self
+
+    async def __aexit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        await self.aclose()
+
+    @property
+    def transfers(self) -> "AsyncStorageTransfers":
+        """Run signed upload, download, and copy workflows asynchronously."""
+        from .transfers import AsyncStorageTransfers
+
+        if not hasattr(self, "_async_storage_transfers"):
+            self._async_storage_transfers = AsyncStorageTransfers(self)
+        return self._async_storage_transfers
 
     @property
     def organizations(self) -> "AsyncOrganizationsClient":
@@ -986,7 +1033,7 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
         return self._storage
 
     @property
-    def operations(self) -> "AsyncOperationsClient":
+    def with_raw_response(self) -> "AsyncRawHarborAPIClient":  # type: ignore[override]
         """Lazily construct and return the async operations resource client."""
         if self._operations is None:
             from .operations.client import AsyncOperationsClient
@@ -1009,10 +1056,10 @@ class AsyncBaseHarborAPIClient(BaseHarborAPIClient):
         Returns an async raw-response client whose methods mirror this client's ROOT endpoints but
         return ``HttpResponse[T]`` (parsed body plus the raw status code and headers).
         """
-        return AsyncRawBaseHarborAPIClient(self)
+        return AsyncRawHarborAPIClient(self)
 
 
-class AsyncRawBaseHarborAPIClient:
+class AsyncRawHarborAPIClient:
     """
     Async raw-response client for AsyncBaseHarborAPIClient's root endpoints.
     """
